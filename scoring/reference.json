@@ -56,6 +56,9 @@
         }
       },
       "results": {
+        "full_graph_baseline": {
+          "type": "baseline"
+        },
         "reveal": {
           "type": "proposed",
           "ppg_top1_accuracy": 1.0,
@@ -65,6 +68,12 @@
           "fsa_top3_accuracy": 0.98,
           "architecture_top1_accuracy": 0.85,
           "evaluated_cases": 64
+        },
+        "reveal_no_cone_extraction": {
+          "type": "baseline"
+        },
+        "reveal_no_word_features": {
+          "type": "baseline"
         }
       }
     },
@@ -90,10 +99,19 @@
         }
       },
       "results": {
+        "full_graph_baseline": {
+          "type": "baseline"
+        },
         "reveal": {
           "type": "proposed",
           "template_verification_success": 0.996,
           "evaluated_cases": 256
+        },
+        "reveal_no_cone_extraction": {
+          "type": "baseline"
+        },
+        "reveal_no_word_features": {
+          "type": "baseline"
         }
       }
     }
