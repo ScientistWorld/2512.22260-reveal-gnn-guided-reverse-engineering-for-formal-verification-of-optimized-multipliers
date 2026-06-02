@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run the split evaluation on the compute node.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added rank-sensitive FSA scoring, macro group architecture scoring, worst-optimization verification scoring, slice markers, and required metric descriptions. Notes: see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh over saved prediction artifacts in results/; populate scoring/scores_{train,test}.json for all discovered methods."
