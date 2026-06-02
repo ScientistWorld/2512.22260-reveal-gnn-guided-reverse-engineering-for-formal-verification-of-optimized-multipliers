@@ -25,5 +25,10 @@
 - Current results do not yet support `core_claim`: PPA inference and template verification remain near the simple baselines.
 - Added richer PPA structural graph summaries and an auxiliary PPA graph-attribute classifier, preserving the cone extraction, word-level feature encoding, and directional GraphSAGE method path.
 
+### [2026-06-02 06:35] - method_runs
+- Audited the continuation workspace after milestone reset. The implementation contains the paper's recognizable scaled computation path: critical cones, word-level feature flags, PPG analysis, bidirectional GraphSAGE, hierarchical FSA heads, and artifact-based evaluation.
+- Restored `method_runs` based on prior completed compute execution, but did not claim `core_claim` because current scores still show weak PPA/template performance.
+- Resubmitting the revised PPA run because the previous action did not produce new artifacts in this workspace.
+
 ## Stop Justification
 - Not stopped.

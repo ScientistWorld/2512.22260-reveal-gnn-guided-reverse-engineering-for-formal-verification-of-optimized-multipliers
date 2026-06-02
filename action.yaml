@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Run revised scaled ReVEAL reproduction with richer PPA structural summaries and auxiliary PPA loss; evaluate method and ablations."
+notes: "Continuation audit restored method_runs; run the revised scaled ReVEAL reproduction with PPA fixes and evaluate method plus ablations."

@@ -17,12 +17,13 @@
 
 ## Remaining
 
-- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, richer reduction-structure graph summaries, auxiliary PPA structural loss, PPA loss weighting, and longer normal-job epochs.
+- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, richer reduction-structure graph summaries, auxiliary PPA structural loss, PPA loss weighting, and longer normal-job epochs. The prior submitted action did not produce fresh artifacts before this continuation turn.
 - Inspect whether PPA and template verification rise above the full-graph and no-feature ablations; only then update to `core_claim`.
 - If the revised run is still collapsed to one PPA class, add diagnostics for per-class logits and consider a wider train/test split while preserving the paper's procedure.
 
 ## Issues
 
+- Continuation audit reset the effective milestone to `none`; after review, `method_runs` is restored because the prior container job produced method and ablation artifacts through the evaluator. The current numerical result is still below `core_claim`.
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
 - The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.
