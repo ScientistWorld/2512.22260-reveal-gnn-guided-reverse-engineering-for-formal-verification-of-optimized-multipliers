@@ -4,13 +4,17 @@
 
 - Paper analysis and benchmark packaging are complete for a scaled reproduction of ReVEAL.
 - `data/circuit_graph.py` generates deterministic gate-level multiplier DAGs across PPG/PPA/FSA choices and local optimization settings.
-- `method/features.py` implements LSB/MSB cone extraction, PPG analysis, word-level primitive flags, graph-level features, and full sample featurization.
+- `method/features.py` implements LSB/MSB cone extraction, PPG analysis, cut-style word-level primitive flags, graph-level features, and full sample featurization.
 - `method/model.py` and `method/train.py` implement the bidirectional GraphSAGE encoder and hierarchical PPA/FSA training/inference path.
 - `eval/evaluate.py` reads prediction artifacts from `results/` and writes `scoring/scores.json` without importing from `method/`.
 - Continuation audit confirmed the method code implements the paper-specific
   computation path rather than a generic surrogate: critical cone extraction,
   word-level primitive encoding, bidirectional GraphSAGE, and hierarchical FSA
   classification are all present.
+- A stricter integrity audit found the current benchmark and verification proxy
+  are still scaled substitutes for the paper's Yosys/ABC AIG and SAT/CEC flow,
+  so the current claimed milestone has been downgraded to `method_runs` until
+  a fresh job result can be reviewed.
 
 ## Results
 
@@ -57,10 +61,14 @@
   the official score contract covers only the paper-comparable architecture
   inference and verification-proxy experiments. `python validate.py --compare`
   now passes.
+- Current turn: `method/features.py` was updated to detect XOR/MAJ roots from
+  small feasible cuts and truth-table matching, then mark covered HA/FA nodes.
+  This is closer to the paper's word-level feature extraction than direct
+  opcode/fanin pairing. A fresh job will regenerate scores from scratch.
 
 ## Issues
 
-- Continuation audit reset the effective milestone to `none`; after review and subsequent jobs, the workspace now reaches `core_claim_plus` on the scaled reproduction.
+- Continuation audit reset the effective milestone to `none`; after review and subsequent jobs, the workspace reached a scaled synthetic result, but the current integrity audit downgrades the active milestone to `method_runs` pending a fresh result from the more faithful feature extractor.
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
 - The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.

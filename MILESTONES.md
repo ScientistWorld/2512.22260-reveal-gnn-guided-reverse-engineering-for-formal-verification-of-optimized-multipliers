@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
+### [2026-06-02 07:17] - method_runs
+- Implemented a scaled ReVEAL-style pipeline with critical LSB/MSB cone extraction, cut-style word-level XOR/MAJ/HA/FA feature detection, bidirectional GraphSAGE, and hierarchical architecture prediction.
+- Prior promoted artifacts supported a scaled synthetic claim, but an integrity audit found the benchmark and verification proxy are not faithful enough to keep claiming `core_claim` before rerunning and reviewing the improved method.
+- Prepared a fresh end-to-end job to regenerate method, ablation, evaluation, and validation artifacts from scratch.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped. A fresh method job is being submitted; do not treat the current state as final.

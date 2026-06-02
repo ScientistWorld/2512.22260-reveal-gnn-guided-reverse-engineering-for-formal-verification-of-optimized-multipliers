@@ -10,13 +10,13 @@ set -e
 
 cd /home/user
 
-EPOCHS="${EPOCHS:-12}"
+EPOCHS="${EPOCHS:-40}"
 python -m method.train \
   --name reveal \
   --epochs "$EPOCHS" \
   --hidden "${HIDDEN:-48}" \
-  --train-widths "${TRAIN_WIDTHS:-8,10,12,14}" \
-  --test-widths "${TEST_WIDTHS:-16,24}" \
+  --train-widths "${TRAIN_WIDTHS:-8,10,12}" \
+  --test-widths "${TEST_WIDTHS:-14,16}" \
   --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" \
   --results-dir results
 if [ "${EVALUATE_AFTER_RUN:-1}" = "1" ]; then

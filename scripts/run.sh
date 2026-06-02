@@ -13,5 +13,10 @@ set -e
 
 cd /home/user
 
-bash scripts/evaluate.sh results
+EPOCHS=40 \
+ABLATION_EPOCHS=8 \
+TRAIN_WIDTHS=8,10,12 \
+TEST_WIDTHS=14,16 \
+OPTIMIZATIONS=dc2,resyn3 \
+bash scripts/reproduce.sh
 python validate.py --compare

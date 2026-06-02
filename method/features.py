@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 import math
-from typing import Dict, Iterable, List, Sequence, Set, Tuple
+from itertools import product
+from typing import Dict, FrozenSet, Iterable, List, Sequence, Set, Tuple
 
 
 def _fanin(nodes: Sequence[Dict], roots: Sequence[int], max_depth: int | None = None) -> Set[int]:
@@ -92,31 +93,115 @@ def detect_ppg(circuit: Dict) -> str:
     return "SP"
 
 
+def _eval_node(nodes: Sequence[Dict], node_id: int, assignment: Dict[int, int], memo: Dict[int, int]) -> int:
+    if node_id in memo:
+        return memo[node_id]
+    node = nodes[node_id]
+    fanins = node.get("fanins", [])
+    if node["op"] == "CONST0":
+        value = 0
+    elif node["op"] == "PI":
+        value = assignment.get(node_id, 0)
+    elif node_id in assignment:
+        value = assignment[node_id]
+    elif node["op"] == "AND":
+        value = 1
+        for src in fanins:
+            value &= _eval_node(nodes, src, assignment, memo)
+    elif node["op"] == "XOR":
+        value = 0
+        for src in fanins:
+            value ^= _eval_node(nodes, src, assignment, memo)
+    elif node["op"] == "MAJ":
+        value = 1 if sum(_eval_node(nodes, src, assignment, memo) for src in fanins) >= 2 else 0
+    else:
+        value = 0
+    memo[node_id] = value
+    return value
+
+
+def _truth_table(nodes: Sequence[Dict], root: int, leaves: Tuple[int, ...]) -> Tuple[int, ...]:
+    table = []
+    for bits in product([0, 1], repeat=len(leaves)):
+        assignment = dict(zip(leaves, bits))
+        table.append(_eval_node(nodes, root, assignment, {}))
+    return tuple(table)
+
+
+def _classify_truth(table: Tuple[int, ...], arity: int) -> str | None:
+    xor_tt = tuple(sum(bits) % 2 for bits in product([0, 1], repeat=arity))
+    if table == xor_tt or table == tuple(1 - x for x in xor_tt):
+        return "xor"
+    if arity == 2:
+        and_tt = tuple(1 if sum(bits) == 2 else 0 for bits in product([0, 1], repeat=arity))
+        if table == and_tt or table == tuple(1 - x for x in and_tt):
+            return "maj"
+    if arity == 3:
+        maj_tt = tuple(1 if sum(bits) >= 2 else 0 for bits in product([0, 1], repeat=arity))
+        if table == maj_tt or table == tuple(1 - x for x in maj_tt):
+            return "maj"
+    return None
+
+
+def _small_cuts(nodes: Sequence[Dict], root: int, memo: Dict[int, Set[FrozenSet[int]]], max_size: int = 3) -> Set[FrozenSet[int]]:
+    if root in memo:
+        return memo[root]
+    node = nodes[root]
+    if node["op"] in {"PI", "CONST0"} or not node.get("fanins"):
+        memo[root] = {frozenset([root])}
+        return memo[root]
+    cuts: Set[FrozenSet[int]] = {frozenset([root])}
+    fanin_cuts = [_small_cuts(nodes, src, memo, max_size) for src in node.get("fanins", [])]
+    for combo in product(*fanin_cuts):
+        merged = frozenset().union(*combo)
+        if len(merged) <= max_size:
+            cuts.add(merged)
+    memo[root] = cuts
+    return cuts
+
+
+def _covered_nodes(nodes: Sequence[Dict], root: int, leaves: Set[int]) -> Set[int]:
+    covered: Set[int] = set()
+    stack = [root]
+    while stack:
+        idx = stack.pop()
+        if idx in covered or idx in leaves:
+            continue
+        covered.add(idx)
+        stack.extend(nodes[idx].get("fanins", []))
+    return covered
+
+
 def _primitive_flags(nodes: Sequence[Dict]) -> Tuple[Set[int], Set[int], Set[int], Set[int], Set[int]]:
-    xor_roots, maj_roots = set(), set()
+    candidates: Dict[Tuple[int, ...], Dict[str, List[int]]] = defaultdict(lambda: {"xor": [], "maj": []})
+    cut_memo: Dict[int, Set[FrozenSet[int]]] = {}
     for node in nodes:
-        if node["op"] == "XOR" and 2 <= len(node.get("fanins", [])) <= 3:
-            xor_roots.add(node["id"])
-        if node["op"] == "MAJ" and len(node.get("fanins", [])) == 3:
-            maj_roots.add(node["id"])
-        if node["op"] == "AND" and len(node.get("fanins", [])) == 2:
-            # AND is MAJ2-equivalent for HA carry.
-            maj_roots.add(node["id"])
+        idx = node["id"]
+        if node["op"] in {"PI", "CONST0"}:
+            continue
+        for cut in _small_cuts(nodes, idx, cut_memo):
+            leaves = tuple(sorted(cut))
+            if not (2 <= len(leaves) <= 3) or idx in cut:
+                continue
+            kind = _classify_truth(_truth_table(nodes, idx, leaves), len(leaves))
+            if kind is None:
+                continue
+            candidates[leaves][kind].append(idx)
 
-    by_inputs: Dict[Tuple[int, ...], Dict[str, List[int]]] = defaultdict(lambda: {"xor": [], "maj": []})
-    for idx in xor_roots:
-        by_inputs[tuple(sorted(nodes[idx].get("fanins", [])))]["xor"].append(idx)
-    for idx in maj_roots:
-        by_inputs[tuple(sorted(nodes[idx].get("fanins", [])))]["maj"].append(idx)
-
-    ha_nodes, fa_nodes = set(), set()
-    for inputs, groups in by_inputs.items():
-        if groups["xor"] and groups["maj"]:
-            covered = set(groups["xor"] + groups["maj"])
-            if len(inputs) == 2:
-                ha_nodes |= covered
-            elif len(inputs) == 3:
-                fa_nodes |= covered
+    ha_nodes, fa_nodes, maj_roots = set(), set(), set()
+    xor_roots = {idx for groups in candidates.values() for idx in groups["xor"]}
+    for leaves, groups in candidates.items():
+        maj_roots.update(groups["maj"])
+        if not groups["xor"] or not groups["maj"]:
+            continue
+        roots = set(groups["xor"] + groups["maj"])
+        covered = set(roots)
+        for root in roots:
+            covered |= _covered_nodes(nodes, root, set(leaves))
+        if len(leaves) == 2:
+            ha_nodes |= covered
+        elif len(leaves) == 3:
+            fa_nodes |= covered
     xor_remaining = xor_roots - ha_nodes - fa_nodes
     and_remaining = {n["id"] for n in nodes if n["op"] == "AND"} - ha_nodes - fa_nodes
     return ha_nodes, fa_nodes, xor_remaining, and_remaining, maj_roots
