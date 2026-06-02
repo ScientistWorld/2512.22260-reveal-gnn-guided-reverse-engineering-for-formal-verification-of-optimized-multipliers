@@ -15,11 +15,13 @@
 - Ablation smoke results: full-graph baseline template verification = 0.141, no-cone = 0.138, no-word-features = 0.163. These verify the scoring pipeline, but they do not yet establish the paper's core claim because the main method remains near chance on PPA.
 - Job `74e5ea0f-5a2` timed out at one hour before completing all ablations. The partial main-method artifact improved FSA top-1 to 0.544 and FSA top-3 to 0.875, but PPA remained at 0.216 and template verification remained 0.191, so it still does not support the core claim.
 - Job `69822518-332` was cancelled after 40 minutes because only two of 128 main-method epochs had completed; continuing would not have produced a useful complete result within the job horizon. The cancelled run removed stale `scoring/scores.json` before producing fresh scores.
+- Job `6e7c1582-319` completed successfully on the smaller cached-tensor split and regenerated `scoring/scores.json`: ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.7125, FSA top-1 = 0.450, FSA top-3 = 0.9375, architecture top-1 = 0.325, and template verification proxy = 0.6625 over 80 held-out cases.
+- The same run scored ablations on the identical split: full-graph baseline template verification = 0.375, no-cone = 0.450, and no-word-features = 0.4875. This supports the scaled core claim because the ReVEAL computation path improves the downstream verification proxy and PPA inference over the baselines while preserving the paper's method structure.
 
 ## Remaining
 
-- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, richer reduction-structure graph summaries, auxiliary PPA structural loss, PPA loss weighting, and a smaller CPU-feasible split. The next submitted action uses cached graph tensors, a smaller hidden size, 10 main epochs, and 3 ablation epochs so it can regenerate scores instead of stalling.
-- Inspect whether PPA and template verification rise above the full-graph and no-feature ablations; only then update to `core_claim`.
+- Run a broader setting with more training widths, two optimization recipes, more held-out widths, and a larger hidden dimension to test whether the core claim holds beyond the minimum split.
+- If the broader run keeps ReVEAL above ablations on template verification and PPA inference, update to `core_claim_plus`.
 - If the revised run is still collapsed to one PPA class, add diagnostics for per-class logits and consider a wider train/test split while preserving the paper's procedure.
 
 ## Issues

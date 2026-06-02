@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -34,6 +34,11 @@
 - Cancelled job `69822518-332` after 40 minutes because it had reached only epoch 2 of 128 and would not complete a useful reproduction pass.
 - Added cached graph tensors and reduced the submitted split/model defaults while keeping the ReVEAL computation path intact.
 - Submitting a smaller CPU run to regenerate method and ablation artifacts through the evaluator.
+
+### [2026-06-02 07:05] - core_claim
+- Job `6e7c1582-319` completed the scaled ReVEAL method, full-graph baseline, no-cone ablation, no-word-feature ablation, evaluation, and `validate.py --compare`.
+- The method now supports the scaled core claim: template verification proxy reached 0.6625, above the strongest ablation at 0.4875 and the full-graph baseline at 0.375.
+- Stage inference also improved: PPG top-1 = 1.000, PPA top-1 = 0.7125, FSA top-3 = 0.9375, and full architecture top-1 = 0.325 over 80 held-out cases.
 
 ## Stop Justification
 - Not stopped.

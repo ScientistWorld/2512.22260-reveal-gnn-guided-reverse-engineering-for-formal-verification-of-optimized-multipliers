@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 0
+gpus: 1
 test: false
-milestone: method_runs
-notes: "Run the smaller cached-tensor scaled ReVEAL job after cancelling the 128-epoch CPU run; regenerate method, ablation, and evaluation artifacts."
+milestone: core_claim
+notes: "Run a broader scaled ReVEAL reproduction with more widths, two optimization recipes, 40 method epochs, and 8-epoch ablations to test core_claim_plus."
