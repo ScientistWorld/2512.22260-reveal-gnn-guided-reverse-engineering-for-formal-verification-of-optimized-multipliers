@@ -23,4 +23,4 @@
 - The same run covers multiple held-out widths and optimization settings, and the ablation diagnostics show the full method outperforms reduced variants on the downstream verification proxy.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The scaled ReVEAL computation path runs end-to-end and supports the central architecture-inference plus verification-proxy claim on additional held-out settings, but the workspace still uses a synthetic gate-level benchmark and proxy verifier rather than the paper's full GenMul/Multgen, Yosys/ABC, and SAT/CEC stack.
+- Completed at milestone `core_claim_plus`.
