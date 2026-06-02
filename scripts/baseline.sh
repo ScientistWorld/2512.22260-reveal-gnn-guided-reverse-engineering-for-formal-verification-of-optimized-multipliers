@@ -17,4 +17,23 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-baseline_full_graph}"
+EPOCHS="${EPOCHS:-8}"
+
+case "$NAME" in
+  baseline_full_graph)
+    python -m baseline.full_graph_sage --name baseline_full_graph --epochs "$EPOCHS" --no-cones --no-word-features --results-dir results
+    ;;
+  reveal_no_cone)
+    python -m method.train --name reveal_no_cone --epochs "$EPOCHS" --no-cones --results-dir results
+    ;;
+  reveal_no_word_features)
+    python -m method.train --name reveal_no_word_features --epochs "$EPOCHS" --no-word-features --results-dir results
+    ;;
+  *)
+    echo "Unknown baseline/ablation: $NAME" >&2
+    exit 2
+    ;;
+esac
+
+bash scripts/evaluate.sh results

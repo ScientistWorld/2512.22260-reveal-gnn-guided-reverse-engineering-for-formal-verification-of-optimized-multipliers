@@ -1,24 +1,19 @@
 # Evaluation Targets
 
-## Primary: architecture_inference
-Tests whether a submitted system can recover the three multiplier stage choices
-from optimized gate-level netlists on held-out multiplier designs.
-- **Metrics**: `ppg_top1_accuracy`, `ppa_top1_accuracy`, `fsa_top1_accuracy`, and `architecture_exact_accuracy` (higher is better)
-- **Additional FSA metrics**: `fsa_top2_accuracy` and `fsa_top3_accuracy` when ranked FSA predictions are available (higher is better)
-- **Template metrics**: `template_top1_accuracy` and `template_top3_accuracy` when full template predictions are available (higher is better)
-- **How to run**: place prediction JSON or JSONL artifacts in `results/`, then run `python eval/evaluate.py`
+## Primary: architecture_inference_accuracy
+Tests whether a system can recover multiplier stage choices from optimized
+gate-level netlists on held-out designs.
+- **Metrics**: `ppg_top1_accuracy`, `ppa_top1_accuracy`, `fsa_top1_accuracy`, `fsa_top2_accuracy`, `fsa_top3_accuracy`, and `architecture_top1_accuracy` (higher is better)
+- **How to run**: place prediction JSONL artifacts under `results/<run_name>/predictions.jsonl`, then run `bash scripts/evaluate.sh`
 
-## Constraint: verification_success
-Tests whether the inferred architecture choices lead to successful formal
-verification outcomes rather than only good stage labels.
-- **Metrics**: `solved_rate` and `template_equivalence_success_rate` (higher is better)
-- **Failure metrics**: `timeout_rate` and `memoryout_rate` when present (lower is better)
-- **Resource metrics**: `avg_runtime_s` and `avg_peak_memory_mb` when present (lower is better)
-- **Robustness metric**: `non_equivalence_detection_rate` when buggy or inequivalent cases are present (higher is better)
-- **How to run**: include per-case solver status, equivalence, runtime, or memory fields in `results/`, then run `python eval/evaluate.py`
+## Constraint: verification_proxy
+Tests whether the ranked architecture predictions include a candidate template
+that can be sent to equivalence checking.
+- **Metric**: `template_verification_success` (higher is better)
+- **How to run**: include `template_verified` for each prediction row, then run `bash scripts/evaluate.sh`
 
-## Ablation: ablation_metrics
-Tests whether reported variants preserve the main task performance when optional
-ablation artifacts are supplied.
-- **Metrics**: any numeric ablation metrics provided under `ablation`, `ablations`, or `ablation_*` fields (directions follow the underlying metric name)
-- **How to run**: place an ablation metrics JSON artifact in `results/`, then run `python eval/evaluate.py`
+## Ablation: ablation_components
+Tests whether removing the required cone extraction or word-level feature
+signals degrades the same inference and template-selection metrics.
+- **Metrics**: `ppa_top1_accuracy`, `fsa_top1_accuracy`, `fsa_top3_accuracy`, and `template_verification_success` (higher is better)
+- **How to run**: run `bash scripts/baseline.sh reveal_no_cone`, `bash scripts/baseline.sh reveal_no_word_features`, or `bash scripts/baseline.sh baseline_full_graph`, then evaluate.

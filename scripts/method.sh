@@ -10,5 +10,6 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+EPOCHS="${EPOCHS:-12}"
+python -m method.train --name reveal --epochs "$EPOCHS" --results-dir results
+bash scripts/evaluate.sh results

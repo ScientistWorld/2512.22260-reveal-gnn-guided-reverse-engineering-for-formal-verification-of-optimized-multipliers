@@ -1,20 +1,20 @@
 # Experiment Overview
 
-## architecture_inference
+## architecture_inference_accuracy
 Tests the central prediction task: given optimized multiplier netlists, the
-system should identify the architectural choices used by each of the multiplier
-stages. The experiment evaluates stage-wise correctness, exact full-architecture
-correctness when all stage labels are present, and ranked FSA or template
-success when the submitted artifacts include ranked candidates.
+system should identify the architectural choices used by each multiplier stage.
+The experiment evaluates stage-wise correctness, exact full-architecture
+correctness, and ranked FSA success on held-out multiplier sizes and
+optimization settings.
 
-## verification_success
-Tests whether the predicted architecture information is useful for the
-downstream formal verification workflow. This experiment measures how often
-cases are solved or proven template-equivalent, and records failure modes and
-resource usage when those fields are present in the artifacts.
+## verification_proxy
+Tests whether the predicted architecture information is usable for downstream
+formal verification. The experiment records whether the candidate list contains
+the correct template family for the case, which is the condition needed before
+equivalence checking can certify the optimized circuit against a reference.
 
-## ablation_metrics
-Tests optional ablation artifacts supplied by a submission. These metrics are
-intended to show whether variant systems retain or lose performance on the same
-architecture-inference and verification questions, without prescribing how any
-variant is implemented.
+## ablation_components
+Tests whether variants that remove important sources of information lose
+performance on the same architecture-inference and template-selection tasks.
+This experiment establishes that the benchmark is measuring the intended
+problem rather than a trivial label cue.

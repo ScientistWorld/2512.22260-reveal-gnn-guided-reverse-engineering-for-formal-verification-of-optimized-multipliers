@@ -18,7 +18,8 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+EPOCHS="${EPOCHS:-12}" bash scripts/method.sh
+EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh baseline_full_graph
+EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh reveal_no_cone
+EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh reveal_no_word_features
+bash scripts/evaluate.sh results

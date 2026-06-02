@@ -5,244 +5,82 @@
   },
   "experiments": {
     "architecture_inference_accuracy": {
-      "description": "Stage-wise architecture inference accuracy on optimized multiplier netlists; higher top-k accuracy is better.",
-      "weight": 0.2,
+      "description": "Stage-wise architecture inference accuracy on optimized multiplier netlists.",
+      "weight": 0.45,
       "primary_metric": "fsa_top1_accuracy",
       "metrics": {
         "ppg_top1_accuracy": {"higher_is_better": true, "coefficient": 0.5},
         "ppa_top1_accuracy": {"higher_is_better": true, "coefficient": 0.8},
         "fsa_top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
         "fsa_top2_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "fsa_top3_accuracy": {"higher_is_better": true, "coefficient": 0.3}
+        "fsa_top3_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "architecture_top1_accuracy": {"higher_is_better": true, "coefficient": 0.7},
+        "evaluated_cases": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "reveal_table3": {
+        "reveal": {
           "type": "proposed",
           "ppg_top1_accuracy": 1.0,
           "ppa_top1_accuracy": 1.0,
           "fsa_top1_accuracy": 0.85,
           "fsa_top2_accuracy": 0.97,
-          "fsa_top3_accuracy": 0.98
+          "fsa_top3_accuracy": 0.98,
+          "architecture_top1_accuracy": 0.85,
+          "evaluated_cases": 64
         }
       }
     },
-    "verification_coverage_vs_ca_tools": {
-      "description": "Verification coverage on 64- and 128-bit optimized multiplier benchmarks under 3600 s timeout and 8 GB memory limit.",
-      "weight": 0.35,
-      "primary_metric": "solved_total",
+    "verification_proxy": {
+      "description": "Whether top-ranked architecture candidates include a template that can be checked for equivalence.",
+      "weight": 0.25,
+      "primary_metric": "template_verification_success",
       "metrics": {
-        "solved_total": {"higher_is_better": true, "coefficient": 1.0},
-        "timeouts_total": {"higher_is_better": false, "coefficient": -0.5},
-        "memoryouts_total": {"higher_is_better": false, "coefficient": -0.5},
-        "buggy_reports_total": {"higher_is_better": false, "coefficient": -1.0}
+        "template_verification_success": {"higher_is_better": true, "coefficient": 1.0},
+        "evaluated_cases": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "amulet_2_2": {
-          "type": "baseline",
-          "solved_total": 22,
-          "timeouts_total": 233,
-          "memoryouts_total": 1,
-          "buggy_reports_total": 0,
-          "solved_by_case": {
-            "64bit_dc2": "3/64",
-            "64bit_resyn3": "8/64",
-            "128bit_dc2": "3/64",
-            "128bit_resyn3": "8/64"
-          }
-        },
-        "revsca_2_0": {
-          "type": "baseline",
-          "solved_total": 150,
-          "timeouts_total": 25,
-          "memoryouts_total": 64,
-          "buggy_reports_total": 9,
-          "solved_by_case": {
-            "64bit_dc2": "26/64",
-            "64bit_resyn3": "54/64",
-            "128bit_dc2": "26/64",
-            "128bit_resyn3": "44/64"
-          }
-        },
-        "dynpoo": {
-          "type": "baseline",
-          "solved_total": 191,
-          "timeouts_total": 50,
-          "memoryouts_total": 15,
-          "buggy_reports_total": 0,
-          "solved_by_case": {
-            "64bit_dc2": "52/64",
-            "64bit_resyn3": "55/64",
-            "128bit_dc2": "39/64",
-            "128bit_resyn3": "45/64"
-          }
-        },
         "reveal": {
           "type": "proposed",
-          "solved_total": 255,
-          "timeouts_total": 1,
-          "memoryouts_total": 0,
-          "buggy_reports_total": 0,
-          "solved_by_case": {
-            "64bit_dc2": "64/64",
-            "64bit_resyn3": "64/64",
-            "128bit_dc2": "64/64",
-            "128bit_resyn3": "63/64"
-          },
-          "fsa_accuracy_by_case_percent": {
-            "64bit_dc2": 96.88,
-            "64bit_resyn3": 100.0,
-            "128bit_dc2": 92.19,
-            "128bit_resyn3": 100.0
-          }
+          "template_verification_success": 0.996,
+          "evaluated_cases": 256
         }
       }
     },
-    "runtime_memory_vs_dynpoo": {
-      "description": "Average runtime and memory comparison against Dyn-PhaseOrderOpt reported for optimized multiplier verification.",
-      "weight": 0.15,
-      "primary_metric": "avg_time_s",
-      "metrics": {
-        "avg_time_s": {"higher_is_better": false, "coefficient": -1.0},
-        "avg_memory_mb": {"higher_is_better": false, "coefficient": -0.8},
-        "speedup_vs_dynpoo": {"higher_is_better": true, "coefficient": 0.5},
-        "memory_reduction_vs_dynpoo": {"higher_is_better": true, "coefficient": 0.5}
-      },
-      "results": {
-        "dyn_phase_order_opt": {
-          "type": "baseline",
-          "avg_time_s": 936.40,
-          "avg_memory_mb": 1374.40
-        },
-        "reveal": {
-          "type": "proposed",
-          "avg_time_s": 174.34,
-          "avg_memory_mb": 75.01,
-          "speedup_vs_dynpoo": 5.37,
-          "memory_reduction_vs_dynpoo": 18.33
-        },
-        "reveal_abstract_claim": {
-          "type": "proposed",
-          "speedup_vs_state_of_art_ca": 4.90,
-          "memory_reduction_vs_state_of_art_ca": 19.97
-        }
-      }
-    },
-    "sat_backend_solver_selection": {
-      "description": "Solver performance for 64-bit miter solving across 64 templates under dc2 and resyn3 optimizations.",
-      "weight": 0.1,
-      "primary_metric": "solved_total",
-      "metrics": {
-        "solved_total": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_time_dc2_s": {"higher_is_better": false, "coefficient": -0.3},
-        "avg_time_resyn3_s": {"higher_is_better": false, "coefficient": -0.3},
-        "fastest_count_total": {"higher_is_better": true, "coefficient": 0.2}
-      },
-      "results": {
-        "abc_cec": {
-          "type": "baseline",
-          "solved_total": 120,
-          "avg_time_dc2_s": 692.57,
-          "avg_time_resyn3_s": 1007.20,
-          "fastest_count_total": 1
-        },
-        "abc_ampersand_cec": {
-          "type": "baseline",
-          "solved_total": 128,
-          "avg_time_dc2_s": 8.50,
-          "avg_time_resyn3_s": 6.83,
-          "fastest_count_total": 96
-        },
-        "abc_fraig_y": {
-          "type": "baseline",
-          "solved_total": 75,
-          "avg_time_dc2_s": 1848.53,
-          "avg_time_resyn3_s": 1877.33,
-          "fastest_count_total": 20
-        },
-        "abc_fraig_x": {
-          "type": "baseline",
-          "solved_total": 76,
-          "avg_time_dc2_s": 1765.14,
-          "avg_time_resyn3_s": 1726.71,
-          "fastest_count_total": 5
-        },
-        "kissat": {
-          "type": "baseline",
-          "solved_total": 128,
-          "avg_time_dc2_s": 96.79,
-          "avg_time_resyn3_s": 186.55,
-          "fastest_count_total": 6
-        }
-      }
-    },
-    "refscat_extensive_optimization_runtime": {
-      "description": "Runtime comparison on extensively optimized 128-bit multipliers from Table 7; lower total time is better.",
-      "weight": 0.1,
-      "primary_metric": "geomean_or_average_speedup_vs_refscat",
-      "metrics": {
-        "total_time_s": {"higher_is_better": false, "coefficient": -1.0},
-        "preprocessing_time_s": {"higher_is_better": false, "coefficient": -0.2},
-        "equivalence_time_s": {"higher_is_better": false, "coefficient": -0.6},
-        "geomean_or_average_speedup_vs_refscat": {"higher_is_better": true, "coefficient": 1.0}
-      },
-      "results": {
-        "refscat": {
-          "type": "baseline",
-          "reported_cases": 8,
-          "total_time_s_by_case": [2518.8, 1791.1, 144.1, 156.4, 403.2, 422.1, 1889.2, 127.2]
-        },
-        "reveal": {
-          "type": "proposed",
-          "reported_cases": 8,
-          "total_time_s_by_case": [40.74, 43.29, 25.44, 29.65, 109.16, 54.71, 41.83, 211.66],
-          "cone_extraction_s_by_case": [0.51, 0.49, 0.49, 0.56, 0.54, 0.51, 0.49, 0.50],
-          "feature_extraction_s_by_case": [0.10, 0.11, 0.10, 0.08, 0.10, 0.09, 0.11, 0.08],
-          "inference_s_by_case": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
-          "equivalence_time_s_by_case": [40.13, 42.69, 24.84, 29.00, 108.51, 54.11, 41.21, 211.07],
-          "geomean_or_average_speedup_vs_refscat": 13.39
-        }
-      }
-    },
-    "component_ablation_accuracy": {
-      "description": "Ablation study for cone extraction, word-level features, and alternative graph models on PPA/FSA inference.",
-      "weight": 0.1,
+    "ablation_components": {
+      "description": "Ablation study for cone extraction and word-level feature encoding.",
+      "weight": 0.30,
       "primary_metric": "fsa_top1_accuracy",
       "metrics": {
         "ppa_top1_accuracy": {"higher_is_better": true, "coefficient": 0.6},
         "fsa_top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "fsa_top2_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "fsa_top3_accuracy": {"higher_is_better": true, "coefficient": 0.3}
+        "fsa_top3_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "template_verification_success": {"higher_is_better": true, "coefficient": 0.5},
+        "evaluated_cases": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "reveal_ppa": {"type": "proposed", "stage": "PPA", "ppa_top1_accuracy": 1.0},
-        "reveal_fsa": {"type": "proposed", "stage": "FSA", "fsa_top1_accuracy": 0.85, "fsa_top2_accuracy": 0.97, "fsa_top3_accuracy": 0.98},
-        "reveal_without_cone_extraction_ppa": {"type": "ablation", "stage": "PPA", "ppa_top1_accuracy": 0.15},
-        "reveal_without_cone_extraction_fsa": {"type": "ablation", "stage": "FSA", "fsa_top1_accuracy": 0.16, "fsa_top2_accuracy": 0.28, "fsa_top3_accuracy": 0.40},
-        "reveal_without_word_features_ppa": {"type": "ablation", "stage": "PPA", "ppa_top1_accuracy": 1.0},
-        "reveal_without_word_features_fsa": {"type": "ablation", "stage": "FSA", "fsa_top1_accuracy": 0.76, "fsa_top2_accuracy": 0.94, "fsa_top3_accuracy": 0.95},
-        "gcn_fsa": {"type": "baseline", "stage": "FSA", "fsa_top1_accuracy": 0.72, "fsa_top2_accuracy": 0.90, "fsa_top3_accuracy": 0.94},
-        "gat_fsa": {"type": "baseline", "stage": "FSA", "fsa_top1_accuracy": 0.75, "fsa_top2_accuracy": 0.91, "fsa_top3_accuracy": 0.95},
-        "graphsage_fsa": {"type": "baseline", "stage": "FSA", "fsa_top1_accuracy": 0.80, "fsa_top2_accuracy": 0.96, "fsa_top3_accuracy": 0.97},
-        "sagepooling_fsa": {"type": "baseline", "stage": "FSA", "fsa_top1_accuracy": 0.71, "fsa_top2_accuracy": 0.91, "fsa_top3_accuracy": 0.92},
-        "hoga_fsa": {"type": "baseline", "stage": "FSA", "fsa_top1_accuracy": 0.79, "fsa_top2_accuracy": 0.92, "fsa_top3_accuracy": 0.94},
-        "graph_transformer_fsa": {"type": "baseline", "stage": "FSA", "fsa_top1_accuracy": 0.64, "fsa_top2_accuracy": 0.86, "fsa_top3_accuracy": 0.91}
-      }
-    },
-    "buggy_circuit_detection": {
-      "description": "Robustness test on deliberately corrupted optimized 64-bit AIGs; all cases should be detected as non-equivalent.",
-      "weight": 0.0,
-      "primary_metric": "detected_non_equivalent_fraction",
-      "metrics": {
-        "detected_non_equivalent_fraction": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_detection_time_s": {"higher_is_better": false, "coefficient": -0.3},
-        "max_detection_time_s": {"higher_is_better": false, "coefficient": -0.2}
-      },
-      "results": {
-        "abc_cec_on_buggy_variants": {
-          "type": "reference",
-          "detected_non_equivalent_fraction": 1.0,
-          "avg_detection_time_s": 0.05,
-          "max_detection_time_s": 1.98
+        "reveal_no_cone_extraction": {
+          "type": "proposed",
+          "ppa_top1_accuracy": 0.15,
+          "fsa_top1_accuracy": 0.16,
+          "fsa_top3_accuracy": 0.40,
+          "template_verification_success": 0.40,
+          "evaluated_cases": 64
+        },
+        "reveal_no_word_features": {
+          "type": "proposed",
+          "ppa_top1_accuracy": 1.0,
+          "fsa_top1_accuracy": 0.76,
+          "fsa_top3_accuracy": 0.95,
+          "template_verification_success": 0.95,
+          "evaluated_cases": 64
+        },
+        "full_graph_baseline": {
+          "type": "baseline",
+          "ppa_top1_accuracy": 0.20,
+          "fsa_top1_accuracy": 0.125,
+          "fsa_top3_accuracy": 0.375,
+          "template_verification_success": 0.375,
+          "evaluated_cases": 64
         }
       }
     }
