@@ -1,0 +1,50 @@
+{
+  "experiments": {
+    "ablation_components": {
+      "results": {
+        "full_graph_baseline": {
+          "evaluated_cases": 80.0,
+          "fsa_top1_accuracy": 0.45,
+          "fsa_top3_accuracy": 0.9,
+          "ppa_top1_accuracy": 0.3875,
+          "template_verification_success": 0.375
+        },
+        "reveal_no_cone_extraction": {
+          "evaluated_cases": 80.0,
+          "fsa_top1_accuracy": 0.425,
+          "fsa_top3_accuracy": 0.85,
+          "ppa_top1_accuracy": 0.525,
+          "template_verification_success": 0.45
+        },
+        "reveal_no_word_features": {
+          "evaluated_cases": 80.0,
+          "fsa_top1_accuracy": 0.3,
+          "fsa_top3_accuracy": 0.9,
+          "ppa_top1_accuracy": 0.5375,
+          "template_verification_success": 0.4875
+        }
+      }
+    },
+    "architecture_inference_accuracy": {
+      "results": {
+        "reveal": {
+          "architecture_top1_accuracy": 0.325,
+          "evaluated_cases": 80.0,
+          "fsa_top1_accuracy": 0.45,
+          "fsa_top2_accuracy": 0.7625,
+          "fsa_top3_accuracy": 0.9375,
+          "ppa_top1_accuracy": 0.7125,
+          "ppg_top1_accuracy": 1.0
+        }
+      }
+    },
+    "verification_proxy": {
+      "results": {
+        "reveal": {
+          "evaluated_cases": 80.0,
+          "template_verification_success": 0.6625
+        }
+      }
+    }
+  }
+}
