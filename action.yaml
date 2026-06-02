@@ -1,6 +1,2 @@
-# Split evaluation completed.
 action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Validation passed. Deterministic stratified train/test split over saved prediction artifacts; 48 scored train values and 48 scored test values across 4 methods and 2 experiments. Train/test gaps are moderate: reveal architecture_top1 0.55→0.51875 and template_success 0.88125→0.89375. Caveat handled: ppg_top1 saturated at 1.0 for all methods, so its reference coefficient is now 0 audit-only."
+notes: "Packaging audit complete: no external artifacts required; download.sh creates data/downloads and all needed data is generated from tracked code."
