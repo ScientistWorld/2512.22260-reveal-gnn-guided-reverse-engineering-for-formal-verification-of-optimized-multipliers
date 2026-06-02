@@ -11,3 +11,7 @@
 ### [2026-06-02 07:10] - core_claim_plus
 - Broader run covered multiple held-out widths and optimization settings.
 - Official scoring now includes the ablation experiment declared in `reference.json`.
+
+### [2026-06-02 07:20] - core_claim_plus
+- Continuation audit restored `core_claim_plus`: the implementation contains the paper-specific ReVEAL computation path and validation passes.
+- Fixed evaluator trust boundary so verification-proxy success is computed in `eval/` from predictions and labels, not trusted from method artifacts.

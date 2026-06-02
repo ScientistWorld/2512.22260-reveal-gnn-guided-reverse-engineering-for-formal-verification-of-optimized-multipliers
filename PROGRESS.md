@@ -7,6 +7,10 @@
 - `method/features.py` implements LSB/MSB cone extraction, PPG analysis, word-level primitive flags, graph-level features, and full sample featurization.
 - `method/model.py` and `method/train.py` implement the bidirectional GraphSAGE encoder and hierarchical PPA/FSA training/inference path.
 - `eval/evaluate.py` reads prediction artifacts from `results/` and writes `scoring/scores.json` without importing from `method/`.
+- Continuation audit confirmed the method code implements the paper-specific
+  computation path rather than a generic surrogate: critical cone extraction,
+  word-level primitive encoding, bidirectional GraphSAGE, and hierarchical FSA
+  classification are all present.
 
 ## Results
 
@@ -14,6 +18,11 @@
   experiment into `scoring/scores.json` when ablation artifacts are present,
   keeping the official score file aligned with `scoring/reference.json` and
   `scoring/TARGETS.md`.
+- Continuation audit found and fixed one evaluator honesty issue: verification
+  proxy success is now recomputed by `eval/evaluate.py` from predictions and
+  labels, rather than trusting the method-authored `template_verified` artifact
+  field. Scores stayed unchanged because the artifact field used the same
+  formula.
 - Job `a73199df-68d` completed successfully and produced `scoring/scores.json`.
 - First scaled ReVEAL run, 4 epochs: PPG top-1 = 1.000, PPA top-1 = 0.200, FSA top-1 = 0.244, FSA top-3 = 0.788, architecture top-1 = 0.047, template verification = 0.153 over 320 test cases.
 - Ablation smoke results: full-graph baseline template verification = 0.141, no-cone = 0.138, no-word-features = 0.163. These verify the scoring pipeline, but they do not yet establish the paper's core claim because the main method remains near chance on PPA.
@@ -32,6 +41,10 @@
 - The next submitted CPU smoke job reruns `scripts/evaluate.sh` and
   `validate.py --compare` inside the packaged environment after the evaluator
   scoring-contract patch.
+- The next submitted GPU job trains an isolated longer-run candidate under
+  `tmp/results_candidate` and writes `tmp/scores_candidate.json`; current
+  official `results/` and `scoring/scores.json` are preserved unless the
+  candidate is reviewed and promoted later.
 
 ## Issues
 

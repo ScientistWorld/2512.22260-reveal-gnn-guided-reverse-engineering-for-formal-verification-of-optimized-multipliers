@@ -26,6 +26,13 @@ def _metrics(rows: List[Dict]) -> Dict[str, float]:
             "template_verification_success": 0.0,
             "evaluated_cases": 0.0,
         }
+    def template_success(row: Dict) -> bool:
+        return (
+            row["pred_ppg"] == row["true_ppg"]
+            and row["pred_ppa"] == row["true_ppa"]
+            and row["true_fsa"] in row["pred_fsa_top3"][:3]
+        )
+
     return {
         "ppg_top1_accuracy": mean(1.0 if r["pred_ppg"] == r["true_ppg"] else 0.0 for r in rows),
         "ppa_top1_accuracy": mean(1.0 if r["pred_ppa"] == r["true_ppa"] else 0.0 for r in rows),
@@ -36,7 +43,7 @@ def _metrics(rows: List[Dict]) -> Dict[str, float]:
             1.0 if (r["pred_ppg"] == r["true_ppg"] and r["pred_ppa"] == r["true_ppa"] and r["pred_fsa"] == r["true_fsa"]) else 0.0
             for r in rows
         ),
-        "template_verification_success": mean(1.0 if r.get("template_verified", False) else 0.0 for r in rows),
+        "template_verification_success": mean(1.0 if template_success(r) else 0.0 for r in rows),
         "evaluated_cases": float(len(rows)),
     }
 
