@@ -14,10 +14,11 @@
 - First scaled ReVEAL run, 4 epochs: PPG top-1 = 1.000, PPA top-1 = 0.200, FSA top-1 = 0.244, FSA top-3 = 0.788, architecture top-1 = 0.047, template verification = 0.153 over 320 test cases.
 - Ablation smoke results: full-graph baseline template verification = 0.141, no-cone = 0.138, no-word-features = 0.163. These verify the scoring pipeline, but they do not yet establish the paper's core claim because the main method remains near chance on PPA.
 - Job `74e5ea0f-5a2` timed out at one hour before completing all ablations. The partial main-method artifact improved FSA top-1 to 0.544 and FSA top-3 to 0.875, but PPA remained at 0.216 and template verification remained 0.191, so it still does not support the core claim.
+- Job `69822518-332` was cancelled after 40 minutes because only two of 128 main-method epochs had completed; continuing would not have produced a useful complete result within the job horizon. The cancelled run removed stale `scoring/scores.json` before producing fresh scores.
 
 ## Remaining
 
-- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, richer reduction-structure graph summaries, auxiliary PPA structural loss, PPA loss weighting, and longer normal-job epochs. The prior submitted action did not produce fresh artifacts before this continuation turn.
+- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, richer reduction-structure graph summaries, auxiliary PPA structural loss, PPA loss weighting, and a smaller CPU-feasible split. The next submitted action uses cached graph tensors, a smaller hidden size, 10 main epochs, and 3 ablation epochs so it can regenerate scores instead of stalling.
 - Inspect whether PPA and template verification rise above the full-graph and no-feature ablations; only then update to `core_claim`.
 - If the revised run is still collapsed to one PPA class, add diagnostics for per-class logits and consider a wider train/test split while preserving the paper's procedure.
 
@@ -27,6 +28,7 @@
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
 - The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.
+- The 128-epoch normal CPU job was still too slow at roughly one epoch per 20 minutes. The next run preserves the method pipeline but reduces train/test widths and model width to get an end-to-end result before scaling again.
 - Local Python does not currently have Torch installed, so method execution is validated through the container setup/job path; local syntax checks pass.
 - The root `README.md` appears as an unrelated special-file modification and was left untouched.
 

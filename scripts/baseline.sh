@@ -22,13 +22,13 @@ EPOCHS="${EPOCHS:-8}"
 
 case "$NAME" in
   baseline_full_graph)
-    python -m baseline.full_graph_sage --name baseline_full_graph --epochs "$EPOCHS" --no-cones --no-word-features --results-dir results
+    python -m baseline.full_graph_sage --name baseline_full_graph --epochs "$EPOCHS" --no-cones --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12,14}" --test-widths "${TEST_WIDTHS:-16,24}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
     ;;
   reveal_no_cone)
-    python -m method.train --name reveal_no_cone --epochs "$EPOCHS" --no-cones --results-dir results
+    python -m method.train --name reveal_no_cone --epochs "$EPOCHS" --no-cones --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12,14}" --test-widths "${TEST_WIDTHS:-16,24}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
     ;;
   reveal_no_word_features)
-    python -m method.train --name reveal_no_word_features --epochs "$EPOCHS" --no-word-features --results-dir results
+    python -m method.train --name reveal_no_word_features --epochs "$EPOCHS" --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12,14}" --test-widths "${TEST_WIDTHS:-16,24}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
     ;;
   *)
     echo "Unknown baseline/ablation: $NAME" >&2

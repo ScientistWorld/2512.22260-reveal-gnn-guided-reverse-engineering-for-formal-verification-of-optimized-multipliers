@@ -16,8 +16,31 @@ from method.features import featurize_circuit
 from method.model import RevealNet
 
 
+def _parse_int_list(text: str) -> List[int]:
+    return [int(x) for x in text.split(",") if x.strip()]
+
+
+def _parse_str_list(text: str) -> List[str]:
+    return [x.strip() for x in text.split(",") if x.strip()]
+
+
 def _load_features(path: Path, use_cones: bool, use_word_features: bool) -> List[Dict]:
     return [featurize_circuit(item, use_cones=use_cones, use_word_features=use_word_features) for item in load_jsonl(path)]
+
+
+def _tensorize_graph(graph: Dict, device: torch.device) -> None:
+    graph["x_tensor"] = torch.tensor(graph["x"], dtype=torch.float32, device=device)
+    if graph["edges"]:
+        graph["edge_index_tensor"] = torch.tensor(graph["edges"], dtype=torch.long, device=device).t().contiguous()
+    else:
+        graph["edge_index_tensor"] = torch.empty((2, 0), dtype=torch.long, device=device)
+    graph["graph_attr_tensor"] = torch.tensor(graph["graph_attr"], dtype=torch.float32, device=device)
+
+
+def _tensorize_samples(samples: List[Dict], device: torch.device) -> None:
+    for sample in samples:
+        _tensorize_graph(sample["ppa_graph"], device)
+        _tensorize_graph(sample["fsa_graph"], device)
 
 
 def _labels(sample: Dict, device: torch.device) -> Dict[str, torch.Tensor]:
@@ -38,12 +61,13 @@ def train_model(
     ppa_weight: float,
     seed: int,
     device: torch.device,
+    hidden: int,
 ) -> RevealNet:
     random.seed(seed)
     torch.manual_seed(seed)
     node_dim = len(train[0]["ppa_graph"]["x"][0])
     graph_dim = len(train[0]["ppa_graph"]["graph_attr"])
-    model = RevealNet(node_dim, graph_dim, len(PPA_LABELS), len(NON_TREE_FSA), len(TREE_FSA_LIST)).to(device)
+    model = RevealNet(node_dim, graph_dim, len(PPA_LABELS), len(NON_TREE_FSA), len(TREE_FSA_LIST), hidden=hidden).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     for epoch in range(epochs):
         random.shuffle(train)
@@ -109,17 +133,28 @@ def main() -> None:
     ap.add_argument("--no-cones", action="store_true")
     ap.add_argument("--no-word-features", action="store_true")
     ap.add_argument("--ppa-weight", type=float, default=3.0)
+    ap.add_argument("--hidden", type=int, default=48)
+    ap.add_argument("--train-widths", default="8,10,12,14")
+    ap.add_argument("--test-widths", default="16,24")
+    ap.add_argument("--optimizations", default="dc2,resyn3")
     ap.add_argument("--name", default="reveal")
     args = ap.parse_args()
     data_dir = Path(args.data_dir)
     if not (data_dir / "train.jsonl").exists():
-        generate_dataset(data_dir, train_widths=[8, 10, 12, 14], test_widths=[16, 24], optimizations=["dc2", "resyn3"])
+        generate_dataset(
+            data_dir,
+            train_widths=_parse_int_list(args.train_widths),
+            test_widths=_parse_int_list(args.test_widths),
+            optimizations=_parse_str_list(args.optimizations),
+        )
     use_cones = not args.no_cones
     use_word_features = not args.no_word_features
     train = _load_features(data_dir / "train.jsonl", use_cones, use_word_features)
     test = _load_features(data_dir / "test.jsonl", use_cones, use_word_features)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = train_model(train, args.epochs, args.lr, 3.2, args.ppa_weight, args.seed, device)
+    _tensorize_samples(train, device)
+    _tensorize_samples(test, device)
+    model = train_model(train, args.epochs, args.lr, 3.2, args.ppa_weight, args.seed, device, args.hidden)
     out_dir = Path(args.results_dir) / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), out_dir / "model.pt")

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Continuation audit restored method_runs; run the revised scaled ReVEAL reproduction with PPA fixes and evaluate method plus ablations."
+notes: "Run the smaller cached-tensor scaled ReVEAL job after cancelling the 128-epoch CPU run; regenerate method, ablation, and evaluation artifacts."

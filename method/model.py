@@ -33,18 +33,22 @@ class DirectionalSageLayer(nn.Module):
 
 
 class DirectionalGraphSage(nn.Module):
-    def __init__(self, in_dim: int, hidden: int = 96, layers: int = 3) -> None:
+    def __init__(self, in_dim: int, hidden: int = 48, layers: int = 3) -> None:
         super().__init__()
         dims = [in_dim] + [hidden] * layers
         self.layers = nn.ModuleList(DirectionalSageLayer(dims[i], dims[i + 1]) for i in range(layers))
         self.bn = nn.BatchNorm1d(hidden)
 
     def forward_one(self, graph: Dict, device: torch.device) -> torch.Tensor:
-        x = torch.tensor(graph["x"], dtype=torch.float32, device=device)
-        if graph["edges"]:
-            edge_index = torch.tensor(graph["edges"], dtype=torch.long, device=device).t().contiguous()
-        else:
-            edge_index = torch.empty((2, 0), dtype=torch.long, device=device)
+        x = graph.get("x_tensor")
+        edge_index = graph.get("edge_index_tensor")
+        if x is None:
+            x = torch.tensor(graph["x"], dtype=torch.float32, device=device)
+        if edge_index is None:
+            if graph["edges"]:
+                edge_index = torch.tensor(graph["edges"], dtype=torch.long, device=device).t().contiguous()
+            else:
+                edge_index = torch.empty((2, 0), dtype=torch.long, device=device)
         for layer in self.layers:
             x = layer(x, edge_index)
         if x.size(0) > 1:
@@ -53,10 +57,10 @@ class DirectionalGraphSage(nn.Module):
 
 
 class RevealNet(nn.Module):
-    def __init__(self, node_dim: int, graph_dim: int, ppa_classes: int, non_tree_classes: int, tree_classes: int) -> None:
+    def __init__(self, node_dim: int, graph_dim: int, ppa_classes: int, non_tree_classes: int, tree_classes: int, hidden: int = 48) -> None:
         super().__init__()
-        self.encoder = DirectionalGraphSage(node_dim)
-        emb_dim = 96
+        self.encoder = DirectionalGraphSage(node_dim, hidden=hidden)
+        emb_dim = hidden
         self.ppa_head = nn.Linear(emb_dim + graph_dim, ppa_classes)
         self.ppa_attr_head = nn.Sequential(
             nn.LayerNorm(graph_dim),
@@ -70,12 +74,16 @@ class RevealNet(nn.Module):
 
     def _encode(self, graph: Dict, device: torch.device) -> torch.Tensor:
         emb = self.encoder.forward_one(graph, device)
-        attr = torch.tensor(graph["graph_attr"], dtype=torch.float32, device=device)
+        attr = graph.get("graph_attr_tensor")
+        if attr is None:
+            attr = torch.tensor(graph["graph_attr"], dtype=torch.float32, device=device)
         return torch.cat([emb, attr], dim=0)
 
     def forward_sample(self, sample: Dict, device: torch.device) -> Dict[str, torch.Tensor]:
         ppa_emb = self.encoder.forward_one(sample["ppa_graph"], device)
-        ppa_attr = torch.tensor(sample["ppa_graph"]["graph_attr"], dtype=torch.float32, device=device)
+        ppa_attr = sample["ppa_graph"].get("graph_attr_tensor")
+        if ppa_attr is None:
+            ppa_attr = torch.tensor(sample["ppa_graph"]["graph_attr"], dtype=torch.float32, device=device)
         ppa_repr = torch.cat([ppa_emb, ppa_attr], dim=0)
         fsa_repr = self._encode(sample["fsa_graph"], device)
         level = torch.tensor([sample["fsa_graph"].get("max_level", 0) / 64.0], dtype=torch.float32, device=device)

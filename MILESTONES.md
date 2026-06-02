@@ -30,5 +30,10 @@
 - Restored `method_runs` based on prior completed compute execution, but did not claim `core_claim` because current scores still show weak PPA/template performance.
 - Resubmitting the revised PPA run because the previous action did not produce new artifacts in this workspace.
 
+### [2026-06-02 06:40] - method_runs
+- Cancelled job `69822518-332` after 40 minutes because it had reached only epoch 2 of 128 and would not complete a useful reproduction pass.
+- Added cached graph tensors and reduced the submitted split/model defaults while keeping the ReVEAL computation path intact.
+- Submitting a smaller CPU run to regenerate method and ablation artifacts through the evaluator.
+
 ## Stop Justification
 - Not stopped.
