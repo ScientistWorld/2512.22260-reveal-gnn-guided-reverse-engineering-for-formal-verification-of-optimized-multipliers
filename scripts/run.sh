@@ -13,16 +13,10 @@ set -e
 
 cd /home/user
 
-rm -rf tmp/reveal_smoke_data tmp/reveal_smoke_results tmp/reveal_smoke_scores.json
-python -m method.train \
-  --name reveal \
-  --epochs 1 \
-  --hidden 16 \
-  --train-widths 4 \
-  --test-widths 6 \
-  --optimizations dc2 \
-  --data-dir tmp/reveal_smoke_data \
-  --results-dir tmp/reveal_smoke_results
-python eval/evaluate.py \
-  --results-root tmp/reveal_smoke_results \
-  --output tmp/reveal_smoke_scores.json
+EPOCHS=40 \
+ABLATION_EPOCHS=8 \
+TRAIN_WIDTHS=8,10,12 \
+TEST_WIDTHS=14,16 \
+OPTIMIZATIONS=dc2,resyn3 \
+bash scripts/reproduce.sh
+python validate.py --compare

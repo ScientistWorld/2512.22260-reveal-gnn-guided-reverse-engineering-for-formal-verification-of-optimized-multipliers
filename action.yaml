@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "GPU smoke test for revised ReVEAL model: cut-style word features plus concatenated directional GraphSAGE embeddings on a tiny generated split, writing only tmp artifacts."
+notes: "Full regeneration after successful smoke test: run revised ReVEAL with cut-style word features and concatenated directional GraphSAGE for 40 epochs plus ablations, then validate official scores."

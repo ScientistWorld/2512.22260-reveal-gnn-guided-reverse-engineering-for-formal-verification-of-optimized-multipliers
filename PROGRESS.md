@@ -70,6 +70,13 @@
   GraphSAGE layer, matching the paper's directional embedding design more
   closely than the previous summed-message variant. The next job is a small GPU
   smoke run because local Python lacks Torch.
+- Job `de9fdc2f-adf` completed successfully. It validated that the revised
+  cut-style feature extraction and concatenated directional GraphSAGE path
+  trains and evaluates inside the packaged container. The one-epoch smoke scores
+  were intentionally weak and were written only to `tmp/`.
+- Current turn fixed `scripts/reproduce.sh` so its default method epoch count
+  matches the promoted 40-epoch setting, then restored `scripts/run.sh` to a
+  full regeneration run for official artifacts.
 
 ## Issues
 

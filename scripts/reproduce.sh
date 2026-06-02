@@ -39,7 +39,7 @@ trap restore_scores_on_failure EXIT
 rm -f scoring/scores.json
 export EVALUATE_AFTER_RUN=0
 
-EPOCHS="${EPOCHS:-12}" bash scripts/method.sh
+EPOCHS="${EPOCHS:-40}" bash scripts/method.sh
 EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh baseline_full_graph
 EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh reveal_no_cone
 EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh reveal_no_word_features

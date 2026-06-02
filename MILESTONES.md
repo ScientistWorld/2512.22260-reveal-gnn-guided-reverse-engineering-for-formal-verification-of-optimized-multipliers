@@ -13,5 +13,9 @@
 - Updated the directional GraphSAGE implementation to keep predecessor and successor embeddings separate and concatenate them, closer to the paper's Eq. 3-5 model.
 - Prepared a GPU smoke job to validate the revised model path inside the packaged Torch environment.
 
+### [2026-06-02 07:31] - method_runs
+- Job `de9fdc2f-adf` completed with exit code 0, confirming the revised method executes end-to-end on a tiny generated split.
+- Prepared a full regeneration job to produce official scores from the revised method.
+
 ## Stop Justification
 - Not stopped. A fresh method job is being submitted; do not treat the current state as final.
