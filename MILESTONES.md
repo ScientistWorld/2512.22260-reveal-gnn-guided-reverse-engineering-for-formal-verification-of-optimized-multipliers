@@ -27,5 +27,10 @@
 - Added the actually-run full-graph, no-cone, and no-word-feature comparison variants to `scores.json`; ReVEAL remains ahead on template verification success and rank-sensitive FSA quality.
 - `python validate.py --compare` passes.
 
+### [2026-06-02 08:52] - core_claim_plus
+- Completed final gym verification.
+- Cleaned method leakage from strict problem-facing and score-description documents.
+- Confirmed `scripts/download.sh`, `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare` work.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
