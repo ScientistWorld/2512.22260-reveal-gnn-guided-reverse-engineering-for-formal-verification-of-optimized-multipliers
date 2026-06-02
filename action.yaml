@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Run a broader scaled ReVEAL reproduction with more widths, two optimization recipes, 40 method epochs, and 8-epoch ablations to test core_claim_plus."
+milestone: core_claim_plus
+notes: "Scaled ReVEAL reproduction is packaged and validated; core claim reproduced on minimum and broader width/optimization settings with method and ablation scores."

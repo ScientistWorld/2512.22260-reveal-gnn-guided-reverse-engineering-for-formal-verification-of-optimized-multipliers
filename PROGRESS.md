@@ -17,16 +17,17 @@
 - Job `69822518-332` was cancelled after 40 minutes because only two of 128 main-method epochs had completed; continuing would not have produced a useful complete result within the job horizon. The cancelled run removed stale `scoring/scores.json` before producing fresh scores.
 - Job `6e7c1582-319` completed successfully on the smaller cached-tensor split and regenerated `scoring/scores.json`: ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.7125, FSA top-1 = 0.450, FSA top-3 = 0.9375, architecture top-1 = 0.325, and template verification proxy = 0.6625 over 80 held-out cases.
 - The same run scored ablations on the identical split: full-graph baseline template verification = 0.375, no-cone = 0.450, and no-word-features = 0.4875. This supports the scaled core claim because the ReVEAL computation path improves the downstream verification proxy and PPA inference over the baselines while preserving the paper's method structure.
+- Job `da1894d0-3ef` completed the broader GPU setting over three training widths, two held-out widths, and two optimization recipes. ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.909375, FSA top-1 = 0.46875, FSA top-3 = 1.000, architecture top-1 = 0.425, and template verification proxy = 0.909375 over 320 held-out cases.
+- Broader-setting ablations remained below ReVEAL on the main downstream constraint: full-graph baseline template verification = 0.634375, no-cone = 0.765625, and no-word-features = 0.69375. This supports `core_claim_plus` on an additional width/optimization setting.
 
 ## Remaining
 
-- Run a broader setting with more training widths, two optimization recipes, more held-out widths, and a larger hidden dimension to test whether the core claim holds beyond the minimum split.
-- If the broader run keeps ReVEAL above ablations on template verification and PPA inference, update to `core_claim_plus`.
-- If the revised run is still collapsed to one PPA class, add diagnostics for per-class logits and consider a wider train/test split while preserving the paper's procedure.
+- Replacing the synthetic multiplier DAG generator with the paper's full GenMul/Multgen plus Yosys/ABC AIG pipeline would be required to push toward majority/near-complete reproduction of the original reported tables.
+- Replacing the template-selection proxy with SAT/sweeping equivalence checks through the paper's external verifier stack would be required to reproduce the reported verification coverage, runtime, and memory results.
 
 ## Issues
 
-- Continuation audit reset the effective milestone to `none`; after review, `method_runs` is restored because the prior container job produced method and ablation artifacts through the evaluator. The current numerical result is still below `core_claim`.
+- Continuation audit reset the effective milestone to `none`; after review and subsequent jobs, the workspace now reaches `core_claim_plus` on the scaled reproduction.
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
 - The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.
@@ -38,5 +39,5 @@
 
 - Paper setup: GenMul/Multgen-generated RTL multipliers converted to optimized AIGs with Yosys and ABC at 32-60 bit training widths and 64/128/256 bit test widths. This reproduction substitutes deterministic tracked gate-level multiplier DAG generation with local structure-preserving rewrites because the external generator/synthesis/verifier stack is not present in the initialized workspace. The method procedure is preserved: LSB/MSB cone extraction, word-level primitive feature encoding, directional GraphSAGE, hierarchical classification, and top-k template-selection scoring.
 - The synthetic generator now injects semantics-preserving, PPA-specific local identity rewrites before accumulation. This replaces architectural motifs that the paper obtains from external multiplier generators plus synthesis, and prevents the substitute benchmark from producing indistinguishable LSB cones across PPA classes.
-- Paper scale: 200 training epochs with Optuna tuning. The completed smoke job used fewer epochs and reached `method_runs`; the next submitted job increases epochs but remains below paper scale to conserve compute.
+- Paper scale: 200 training epochs with Optuna tuning. The final broader run uses 40 method epochs and 8 ablation epochs, below paper scale but sufficient to demonstrate the scaled core claim.
 - Paper reports full SAT/sweeping verification coverage, runtime, and memory against external tools. This reusable scaled environment currently evaluates architecture inference and a template-selection verification proxy because the original Yosys/ABC/Kissat/AMulet/GenMul/Multgen stack is not present in the initialized workspace.
