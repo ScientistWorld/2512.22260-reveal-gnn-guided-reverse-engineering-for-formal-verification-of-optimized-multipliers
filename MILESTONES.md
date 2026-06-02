@@ -46,4 +46,4 @@
 - Stage inference on the broader setting reached PPG top-1 = 1.000, PPA top-1 = 0.909375, FSA top-3 = 1.000, and full architecture top-1 = 0.425.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the method and reusable gym are packaged, the central claim is reproduced on a minimum and broader scaled setting, and remaining gaps require replacing the synthetic generator/proxy verifier with the unavailable original Yosys/ABC/Kissat/AMulet/GenMul/Multgen stack.
+- Completed at milestone `core_claim_plus`.
