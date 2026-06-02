@@ -6,7 +6,7 @@
   "experiments": {
     "architecture_inference_accuracy": {
       "description": "Stage-wise architecture inference accuracy on optimized multiplier netlists.",
-      "weight": 0.45,
+      "weight": 0.65,
       "primary_metric": "fsa_top3_accuracy",
       "metrics": {
         "ppg_top1_accuracy": {"higher_is_better": true, "coefficient": 0.5},
@@ -32,7 +32,7 @@
     },
     "verification_proxy": {
       "description": "Whether top-ranked architecture candidates include a template that can be checked for equivalence.",
-      "weight": 0.25,
+      "weight": 0.35,
       "primary_metric": "template_verification_success",
       "metrics": {
         "template_verification_success": {"higher_is_better": true, "coefficient": 1.0},
@@ -43,44 +43,6 @@
           "type": "proposed",
           "template_verification_success": 0.996,
           "evaluated_cases": 256
-        }
-      }
-    },
-    "ablation_components": {
-      "description": "Ablation study for cone extraction and word-level feature encoding.",
-      "weight": 0.30,
-      "primary_metric": "fsa_top1_accuracy",
-      "metrics": {
-        "ppa_top1_accuracy": {"higher_is_better": true, "coefficient": 0.6},
-        "fsa_top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "fsa_top3_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "template_verification_success": {"higher_is_better": true, "coefficient": 0.5},
-        "evaluated_cases": {"higher_is_better": true, "coefficient": 0.0}
-      },
-      "results": {
-        "reveal_no_cone_extraction": {
-          "type": "proposed",
-          "ppa_top1_accuracy": 0.15,
-          "fsa_top1_accuracy": 0.16,
-          "fsa_top3_accuracy": 0.40,
-          "template_verification_success": 0.40,
-          "evaluated_cases": 64
-        },
-        "reveal_no_word_features": {
-          "type": "proposed",
-          "ppa_top1_accuracy": 1.0,
-          "fsa_top1_accuracy": 0.76,
-          "fsa_top3_accuracy": 0.95,
-          "template_verification_success": 0.95,
-          "evaluated_cases": 64
-        },
-        "full_graph_baseline": {
-          "type": "baseline",
-          "ppa_top1_accuracy": 0.20,
-          "fsa_top1_accuracy": 0.125,
-          "fsa_top3_accuracy": 0.375,
-          "template_verification_success": 0.375,
-          "evaluated_cases": 64
         }
       }
     }

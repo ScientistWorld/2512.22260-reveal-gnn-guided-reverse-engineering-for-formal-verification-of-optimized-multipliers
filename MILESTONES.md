@@ -10,7 +10,7 @@
 
 ### [2026-06-02 07:10] - core_claim_plus
 - Broader run covered multiple held-out widths and optimization settings.
-- Official scoring now includes the ablation experiment declared in `reference.json`.
+- Official scoring covers the paper-comparable architecture inference and verification-proxy experiments; ablations are retained as diagnostics because the synthetic substitute benchmark changes their magnitudes.
 
 ### [2026-06-02 07:20] - core_claim_plus
 - Continuation audit restored `core_claim_plus`: the implementation contains the paper-specific ReVEAL computation path and validation passes.

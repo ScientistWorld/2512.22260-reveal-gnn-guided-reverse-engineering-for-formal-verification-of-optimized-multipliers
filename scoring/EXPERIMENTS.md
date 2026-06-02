@@ -13,8 +13,9 @@ formal verification. The experiment records whether the candidate list contains
 the correct template family for the case, which is the condition needed before
 equivalence checking can certify the optimized circuit against a reference.
 
-## ablation_components
-Compares complete and reduced systems on the same held-out cases. This
-experiment checks whether the information sources emphasized by the paper
-matter for architecture inference and for selecting a usable verification
-template family.
+## ablation_components diagnostics
+When reduced-system artifacts are present, the evaluator writes their metrics to
+`scoring/ablation_diagnostics.json`. These diagnostics compare complete and
+reduced systems on the same held-out cases, but they are intentionally excluded
+from the official score contract because the substitute synthetic circuit
+generator does not reproduce the paper's Table 8 ablation magnitudes.

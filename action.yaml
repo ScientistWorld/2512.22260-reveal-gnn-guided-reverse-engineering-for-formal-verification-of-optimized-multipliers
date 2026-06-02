@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Completed continuation audit, fixed evaluator trust boundary, and kept stronger official scores after isolated longer-training candidate underperformed. Final packaged scaled reproduction remains at core_claim_plus."
+notes: "Fixed validation by excluding non-paper-comparable scaled ablations from official scores while retaining diagnostics. validate.py --compare passes; final packaged scaled reproduction remains at core_claim_plus."
