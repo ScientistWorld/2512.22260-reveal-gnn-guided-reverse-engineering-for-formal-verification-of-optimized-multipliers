@@ -22,5 +22,10 @@
 - ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.909, FSA top-1 = 0.578, FSA top-3 = 0.972, architecture top-1 = 0.534, and template verification proxy = 0.887 over 320 held-out cases.
 - The same run covers multiple held-out widths and optimization settings, and the ablation diagnostics show the full method outperforms reduced variants on the downstream verification proxy.
 
+### [2026-06-02 08:34] - core_claim_plus
+- Tightened the official scoring contract so `scores.json` includes all declared architecture and verification-proxy metrics.
+- Added the actually-run full-graph, no-cone, and no-word-feature comparison variants to `scores.json`; ReVEAL remains ahead on template verification success and rank-sensitive FSA quality.
+- `python validate.py --compare` passes.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

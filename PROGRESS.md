@@ -55,6 +55,12 @@
   the official score contract covers only the paper-comparable architecture
   inference and verification-proxy experiments. `python validate.py --compare`
   now passes.
+- Final scoring-contract follow-up: `eval/evaluate.py` now emits every metric
+  declared for the official experiments, including FSA mean reciprocal rank,
+  architecture macro accuracy across slices, and worst optimization-setting
+  template success. Actually-run reduced variants are included in
+  `scoring/scores.json` as comparison methods and mirrored in
+  `scoring/ablation_diagnostics.json`.
 - Completed integrity improvement: `method/features.py` was updated to detect XOR/MAJ roots from
   small feasible cuts and truth-table matching, then mark covered HA/FA nodes.
   This is closer to the paper's word-level feature extraction than direct
