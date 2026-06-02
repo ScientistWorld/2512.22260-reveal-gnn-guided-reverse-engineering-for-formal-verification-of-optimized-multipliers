@@ -58,6 +58,12 @@ class RevealNet(nn.Module):
         self.encoder = DirectionalGraphSage(node_dim)
         emb_dim = 96
         self.ppa_head = nn.Linear(emb_dim + graph_dim, ppa_classes)
+        self.ppa_attr_head = nn.Sequential(
+            nn.LayerNorm(graph_dim),
+            nn.Linear(graph_dim, 64),
+            nn.ReLU(),
+            nn.Linear(64, ppa_classes),
+        )
         self.topology_head = nn.Linear(emb_dim + graph_dim + 1, 2)
         self.non_tree_head = nn.Linear(emb_dim + graph_dim, non_tree_classes)
         self.tree_head = nn.Linear(emb_dim + graph_dim, tree_classes)
@@ -68,11 +74,14 @@ class RevealNet(nn.Module):
         return torch.cat([emb, attr], dim=0)
 
     def forward_sample(self, sample: Dict, device: torch.device) -> Dict[str, torch.Tensor]:
-        ppa_repr = self._encode(sample["ppa_graph"], device)
+        ppa_emb = self.encoder.forward_one(sample["ppa_graph"], device)
+        ppa_attr = torch.tensor(sample["ppa_graph"]["graph_attr"], dtype=torch.float32, device=device)
+        ppa_repr = torch.cat([ppa_emb, ppa_attr], dim=0)
         fsa_repr = self._encode(sample["fsa_graph"], device)
         level = torch.tensor([sample["fsa_graph"].get("max_level", 0) / 64.0], dtype=torch.float32, device=device)
         return {
             "ppa": self.ppa_head(ppa_repr),
+            "ppa_attr": self.ppa_attr_head(ppa_attr),
             "topology": self.topology_head(torch.cat([fsa_repr, level], dim=0)),
             "non_tree": self.non_tree_head(fsa_repr),
             "tree": self.tree_head(fsa_repr),

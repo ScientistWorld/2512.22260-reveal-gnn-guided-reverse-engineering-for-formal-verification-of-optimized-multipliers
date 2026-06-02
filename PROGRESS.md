@@ -17,7 +17,7 @@
 
 ## Remaining
 
-- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, added reduction-structure graph summaries, PPA loss weighting, and longer normal-job epochs.
+- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, richer reduction-structure graph summaries, auxiliary PPA structural loss, PPA loss weighting, and longer normal-job epochs.
 - Inspect whether PPA and template verification rise above the full-graph and no-feature ablations; only then update to `core_claim`.
 - If the revised run is still collapsed to one PPA class, add diagnostics for per-class logits and consider a wider train/test split while preserving the paper's procedure.
 
@@ -26,6 +26,7 @@
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
 - The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.
+- Local Python does not currently have Torch installed, so method execution is validated through the container setup/job path; local syntax checks pass.
 - The root `README.md` appears as an unrelated special-file modification and was left untouched.
 
 ## Deviations from Paper
@@ -33,3 +34,4 @@
 - Paper setup: GenMul/Multgen-generated RTL multipliers converted to optimized AIGs with Yosys and ABC at 32-60 bit training widths and 64/128/256 bit test widths. This reproduction substitutes deterministic tracked gate-level multiplier DAG generation with local structure-preserving rewrites because the external generator/synthesis/verifier stack is not present in the initialized workspace. The method procedure is preserved: LSB/MSB cone extraction, word-level primitive feature encoding, directional GraphSAGE, hierarchical classification, and top-k template-selection scoring.
 - The synthetic generator now injects semantics-preserving, PPA-specific local identity rewrites before accumulation. This replaces architectural motifs that the paper obtains from external multiplier generators plus synthesis, and prevents the substitute benchmark from producing indistinguishable LSB cones across PPA classes.
 - Paper scale: 200 training epochs with Optuna tuning. The completed smoke job used fewer epochs and reached `method_runs`; the next submitted job increases epochs but remains below paper scale to conserve compute.
+- Paper reports full SAT/sweeping verification coverage, runtime, and memory against external tools. This reusable scaled environment currently evaluates architecture inference and a template-selection verification proxy because the original Yosys/ABC/Kissat/AMulet/GenMul/Multgen stack is not present in the initialized workspace.

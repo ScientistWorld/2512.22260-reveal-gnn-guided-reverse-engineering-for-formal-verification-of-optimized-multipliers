@@ -169,6 +169,16 @@ def graph_features(cone: Dict, use_word_features: bool = True) -> Dict:
     mean_level = sum(levels) / max(1, n)
     fanout_branch_frac = sum(1 for d in outdeg if d >= 2) / max(1, n)
     pi_frac = sum(1 for z in nodes if z["op"] == "PI") / max(1, n)
+    op_frac = {
+        op: sum(1 for z in nodes if z["op"] == op) / max(1, n)
+        for op in ["AND", "XOR", "MAJ", "CONST0"]
+    }
+    outdeg_hist = [sum(1 for d in outdeg if d == bucket) / max(1, n) for bucket in [0, 1, 2, 3]]
+    high_fanout_frac = sum(1 for d in outdeg if d >= 4) / max(1, n)
+    indeg_hist = [sum(1 for d in indeg if d == bucket) / max(1, n) for bucket in [0, 1, 2, 3]]
+    low_level_frac = sum(1 for level in levels if level <= 4) / max(1, n)
+    mid_level_frac = sum(1 for level in levels if 5 <= level <= 12) / max(1, n)
+    high_level_frac = sum(1 for level in levels if level > 12) / max(1, n)
     graph_attr = [
         len([z for z in nodes if z["op"] == "PI"]) / 64.0,
         n / 2000.0,
@@ -186,6 +196,16 @@ def graph_features(cone: Dict, use_word_features: bool = True) -> Dict:
         wide_support_frac,
         mean_level / 64.0,
         fanout_branch_frac,
+        op_frac["AND"],
+        op_frac["XOR"],
+        op_frac["MAJ"],
+        op_frac["CONST0"],
+        *outdeg_hist,
+        high_fanout_frac,
+        *indeg_hist,
+        low_level_frac,
+        mid_level_frac,
+        high_level_frac,
     ]
     return {"x": x, "edges": edges, "graph_attr": graph_attr, "max_level": max(levels) if levels else 0}
 

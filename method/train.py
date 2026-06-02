@@ -52,6 +52,7 @@ def train_model(
             out = model.forward_sample(sample, device)
             lab = _labels(sample, device)
             loss = ppa_weight * F.cross_entropy(out["ppa"].unsqueeze(0), lab["ppa"].unsqueeze(0))
+            loss = loss + 0.75 * ppa_weight * F.cross_entropy(out["ppa_attr"].unsqueeze(0), lab["ppa"].unsqueeze(0))
             loss = loss + F.cross_entropy(out["topology"].unsqueeze(0), lab["topology"].unsqueeze(0))
             if lab["topology"].item() == 1:
                 loss = loss + alpha * F.cross_entropy(out["tree"].unsqueeze(0), lab["tree"].unsqueeze(0))
@@ -71,7 +72,7 @@ def predict(model: RevealNet, samples: List[Dict], device: torch.device) -> List
     rows = []
     for sample in samples:
         out = model.forward_sample(sample, device)
-        ppa_scores = torch.softmax(out["ppa"], dim=0)
+        ppa_scores = torch.softmax(out["ppa"] + 0.5 * out["ppa_attr"], dim=0)
         topo = int(torch.argmax(out["topology"]).item())
         head_scores = torch.softmax(out["tree" if topo == 1 else "non_tree"], dim=0)
         fsa_space = TREE_FSA_LIST if topo == 1 else NON_TREE_FSA
