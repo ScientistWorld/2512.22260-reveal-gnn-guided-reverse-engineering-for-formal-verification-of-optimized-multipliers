@@ -13,12 +13,5 @@ set -e
 
 cd /home/user
 
-export EPOCHS="${EPOCHS:-40}"
-export ABLATION_EPOCHS="${ABLATION_EPOCHS:-8}"
-export HIDDEN="${HIDDEN:-48}"
-export TRAIN_WIDTHS="${TRAIN_WIDTHS:-8,10,12}"
-export TEST_WIDTHS="${TEST_WIDTHS:-14,16}"
-export OPTIMIZATIONS="${OPTIMIZATIONS:-dc2,resyn3}"
-
-bash scripts/reproduce.sh
+bash scripts/evaluate.sh results
 python validate.py --compare

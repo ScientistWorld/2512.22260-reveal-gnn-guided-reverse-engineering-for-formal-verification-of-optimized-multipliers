@@ -13,9 +13,8 @@ formal verification. The experiment records whether the candidate list contains
 the correct template family for the case, which is the condition needed before
 equivalence checking can certify the optimized circuit against a reference.
 
-## ablation_diagnostics
-When ablation artifacts are present, the evaluator writes a separate diagnostic
-file summarizing whether variants that remove important sources of information
-lose performance on the same architecture-inference and template-selection
-tasks. These diagnostics are not part of `scores.json`; they help explain the
-scaled reproduction but are not used as paper-consistency targets.
+## ablation_components
+Compares complete and reduced systems on the same held-out cases. This
+experiment checks whether the information sources emphasized by the paper
+matter for architecture inference and for selecting a usable verification
+template family.

@@ -50,6 +50,7 @@ def main() -> None:
     experiments: Dict[str, Dict] = {
         "architecture_inference_accuracy": {"results": {}},
         "verification_proxy": {"results": {}},
+        "ablation_components": {"results": {}},
     }
     ablation_diagnostics: Dict[str, Dict[str, float]] = {}
     mapping = {
@@ -80,13 +81,15 @@ def main() -> None:
                 "evaluated_cases": metrics["evaluated_cases"],
             }
         else:
-            ablation_diagnostics[method_name] = {
+            ablation_result = {
                 "ppa_top1_accuracy": metrics["ppa_top1_accuracy"],
                 "fsa_top1_accuracy": metrics["fsa_top1_accuracy"],
                 "fsa_top3_accuracy": metrics["fsa_top3_accuracy"],
                 "template_verification_success": metrics["template_verification_success"],
                 "evaluated_cases": metrics["evaluated_cases"],
             }
+            experiments["ablation_components"]["results"][method_name] = ablation_result
+            ablation_diagnostics[method_name] = ablation_result
     # Drop empty experiment groups only if no run has produced them.
     experiments = {k: v for k, v in experiments.items() if v["results"]}
     out = {"experiments": experiments}

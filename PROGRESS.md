@@ -10,6 +10,10 @@
 
 ## Results
 
+- Turn update: `eval/evaluate.py` now writes the `ablation_components`
+  experiment into `scoring/scores.json` when ablation artifacts are present,
+  keeping the official score file aligned with `scoring/reference.json` and
+  `scoring/TARGETS.md`.
 - Job `a73199df-68d` completed successfully and produced `scoring/scores.json`.
 - First scaled ReVEAL run, 4 epochs: PPG top-1 = 1.000, PPA top-1 = 0.200, FSA top-1 = 0.244, FSA top-3 = 0.788, architecture top-1 = 0.047, template verification = 0.153 over 320 test cases.
 - Ablation smoke results: full-graph baseline template verification = 0.141, no-cone = 0.138, no-word-features = 0.163. These verify the scoring pipeline, but they do not yet establish the paper's core claim because the main method remains near chance on PPA.
@@ -18,13 +22,16 @@
 - Job `6e7c1582-319` completed successfully on the smaller cached-tensor split and regenerated `scoring/scores.json`: ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.7125, FSA top-1 = 0.450, FSA top-3 = 0.9375, architecture top-1 = 0.325, and template verification proxy = 0.6625 over 80 held-out cases.
 - The same run scored ablations on the identical split: full-graph baseline template verification = 0.375, no-cone = 0.450, and no-word-features = 0.4875. This supports the scaled core claim because the ReVEAL computation path improves the downstream verification proxy and PPA inference over the baselines while preserving the paper's method structure.
 - Job `da1894d0-3ef` completed the broader GPU setting over three training widths, two held-out widths, and two optimization recipes. ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.909375, FSA top-1 = 0.46875, FSA top-3 = 1.000, architecture top-1 = 0.425, and template verification proxy = 0.909375 over 320 held-out cases.
-- Broader-setting ablations remained below ReVEAL on the main downstream constraint: full-graph baseline template verification = 0.634375, no-cone = 0.765625, and no-word-features = 0.69375. These are recorded in `scoring/ablation_diagnostics.json` rather than official `scores.json` because the synthetic ablation magnitudes are not directly comparable to the paper's optimized-AIG ablation table.
+- Broader-setting ablations remained below ReVEAL on the main downstream constraint: full-graph baseline template verification = 0.634375, no-cone = 0.765625, and no-word-features = 0.69375. These are recorded in both the official `ablation_components` score group and the diagnostic `scoring/ablation_diagnostics.json`.
 
 ## Remaining
 
 - Replacing the synthetic multiplier DAG generator with the paper's full GenMul/Multgen plus Yosys/ABC AIG pipeline would be required to push toward majority/near-complete reproduction of the original reported tables.
 - Replacing the template-selection proxy with SAT/sweeping equivalence checks through the paper's external verifier stack would be required to reproduce the reported verification coverage, runtime, and memory results.
 - Reproducing the paper's exact ablation magnitudes would require the same optimized AIG generation flow; the current synthetic generator makes some ablation variants stronger than the paper reports.
+- The next submitted CPU smoke job reruns `scripts/evaluate.sh` and
+  `validate.py --compare` inside the packaged environment after the evaluator
+  scoring-contract patch.
 
 ## Issues
 
