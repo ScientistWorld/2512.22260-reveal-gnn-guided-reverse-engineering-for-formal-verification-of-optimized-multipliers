@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Scaled ReVEAL reproduction is packaged and validated; core claim reproduced on minimum and broader width/optimization settings with method and ablation scores."
+notes: "Scaled ReVEAL reproduction is packaged and validated; official scores cover comparable architecture and verification targets, with ablations recorded as diagnostics."

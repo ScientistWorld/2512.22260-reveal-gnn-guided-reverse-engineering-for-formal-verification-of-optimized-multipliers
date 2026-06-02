@@ -42,7 +42,7 @@
 
 ### [2026-06-02 07:20] - core_claim_plus
 - Job `da1894d0-3ef` completed the broader GPU run with three training widths, two held-out widths, two optimization recipes, 40 method epochs, and 8 ablation epochs.
-- ReVEAL reached template verification proxy = 0.909375 over 320 held-out cases, above no-cone at 0.765625, no-word-features at 0.69375, and the full-graph baseline at 0.634375.
+- ReVEAL reached template verification proxy = 0.909375 over 320 held-out cases; ablation diagnostics were lower at no-cone = 0.765625, no-word-features = 0.69375, and full-graph baseline = 0.634375.
 - Stage inference on the broader setting reached PPG top-1 = 1.000, PPA top-1 = 0.909375, FSA top-3 = 1.000, and full architecture top-1 = 0.425.
 
 ## Stop Justification

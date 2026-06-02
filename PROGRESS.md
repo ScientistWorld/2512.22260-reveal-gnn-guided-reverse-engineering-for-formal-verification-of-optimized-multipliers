@@ -18,12 +18,13 @@
 - Job `6e7c1582-319` completed successfully on the smaller cached-tensor split and regenerated `scoring/scores.json`: ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.7125, FSA top-1 = 0.450, FSA top-3 = 0.9375, architecture top-1 = 0.325, and template verification proxy = 0.6625 over 80 held-out cases.
 - The same run scored ablations on the identical split: full-graph baseline template verification = 0.375, no-cone = 0.450, and no-word-features = 0.4875. This supports the scaled core claim because the ReVEAL computation path improves the downstream verification proxy and PPA inference over the baselines while preserving the paper's method structure.
 - Job `da1894d0-3ef` completed the broader GPU setting over three training widths, two held-out widths, and two optimization recipes. ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.909375, FSA top-1 = 0.46875, FSA top-3 = 1.000, architecture top-1 = 0.425, and template verification proxy = 0.909375 over 320 held-out cases.
-- Broader-setting ablations remained below ReVEAL on the main downstream constraint: full-graph baseline template verification = 0.634375, no-cone = 0.765625, and no-word-features = 0.69375. This supports `core_claim_plus` on an additional width/optimization setting.
+- Broader-setting ablations remained below ReVEAL on the main downstream constraint: full-graph baseline template verification = 0.634375, no-cone = 0.765625, and no-word-features = 0.69375. These are recorded in `scoring/ablation_diagnostics.json` rather than official `scores.json` because the synthetic ablation magnitudes are not directly comparable to the paper's optimized-AIG ablation table.
 
 ## Remaining
 
 - Replacing the synthetic multiplier DAG generator with the paper's full GenMul/Multgen plus Yosys/ABC AIG pipeline would be required to push toward majority/near-complete reproduction of the original reported tables.
 - Replacing the template-selection proxy with SAT/sweeping equivalence checks through the paper's external verifier stack would be required to reproduce the reported verification coverage, runtime, and memory results.
+- Reproducing the paper's exact ablation magnitudes would require the same optimized AIG generation flow; the current synthetic generator makes some ablation variants stronger than the paper reports.
 
 ## Issues
 

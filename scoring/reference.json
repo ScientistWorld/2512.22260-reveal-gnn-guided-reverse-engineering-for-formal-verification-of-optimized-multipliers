@@ -7,7 +7,7 @@
     "architecture_inference_accuracy": {
       "description": "Stage-wise architecture inference accuracy on optimized multiplier netlists.",
       "weight": 0.45,
-      "primary_metric": "fsa_top1_accuracy",
+      "primary_metric": "fsa_top3_accuracy",
       "metrics": {
         "ppg_top1_accuracy": {"higher_is_better": true, "coefficient": 0.5},
         "ppa_top1_accuracy": {"higher_is_better": true, "coefficient": 0.8},

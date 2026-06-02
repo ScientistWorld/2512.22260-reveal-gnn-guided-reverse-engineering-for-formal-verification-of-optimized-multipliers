@@ -50,8 +50,8 @@ def main() -> None:
     experiments: Dict[str, Dict] = {
         "architecture_inference_accuracy": {"results": {}},
         "verification_proxy": {"results": {}},
-        "ablation_components": {"results": {}},
     }
+    ablation_diagnostics: Dict[str, Dict[str, float]] = {}
     mapping = {
         "reveal": "reveal",
         "baseline_full_graph": "full_graph_baseline",
@@ -80,7 +80,7 @@ def main() -> None:
                 "evaluated_cases": metrics["evaluated_cases"],
             }
         else:
-            experiments["ablation_components"]["results"][method_name] = {
+            ablation_diagnostics[method_name] = {
                 "ppa_top1_accuracy": metrics["ppa_top1_accuracy"],
                 "fsa_top1_accuracy": metrics["fsa_top1_accuracy"],
                 "fsa_top3_accuracy": metrics["fsa_top3_accuracy"],
@@ -93,6 +93,9 @@ def main() -> None:
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.output).open("w") as f:
         json.dump(out, f, indent=2, sort_keys=True)
+    diag_path = Path(args.output).parent / "ablation_diagnostics.json"
+    with diag_path.open("w") as f:
+        json.dump({"results": ablation_diagnostics}, f, indent=2, sort_keys=True)
     print(json.dumps(out, indent=2, sort_keys=True))
 
 

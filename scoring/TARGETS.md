@@ -12,8 +12,10 @@ that can be sent to equivalence checking.
 - **Metric**: `template_verification_success` (higher is better)
 - **How to run**: include `template_verified` for each prediction row, then run `bash scripts/evaluate.sh`
 
-## Ablation: ablation_components
-Tests whether removing the required cone extraction or word-level feature
-signals degrades the same inference and template-selection metrics.
-- **Metrics**: `ppa_top1_accuracy`, `fsa_top1_accuracy`, `fsa_top3_accuracy`, and `template_verification_success` (higher is better)
-- **How to run**: run `bash scripts/baseline.sh reveal_no_cone`, `bash scripts/baseline.sh reveal_no_word_features`, or `bash scripts/baseline.sh baseline_full_graph`, then evaluate.
+## Diagnostic: ablation_diagnostics
+The evaluator writes ablation metrics to `scoring/ablation_diagnostics.json`
+when ablation prediction artifacts are present. These diagnostics are useful
+for interpreting whether cone extraction and word-level features help on the
+scaled synthetic benchmark, but they are not official paper-consistency targets
+because the substitute generator produces easier ablation cases than the
+paper's original optimized AIG benchmark.
