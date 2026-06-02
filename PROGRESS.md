@@ -45,6 +45,12 @@
   `tmp/results_candidate` and writes `tmp/scores_candidate.json`; current
   official `results/` and `scoring/scores.json` are preserved unless the
   candidate is reviewed and promoted later.
+- Job `0589ba70-d51` completed the isolated 80-epoch candidate run. It was not
+  promoted because it underperformed the official artifacts: template
+  verification proxy = 0.76875 versus 0.909375, PPA top-1 = 0.878125 versus
+  0.909375, FSA top-1 = 0.375 versus 0.46875, and FSA top-3 = 0.875 versus
+  1.000. The official `results/` and `scoring/scores.json` remain the stronger
+  validated reproduction.
 
 ## Issues
 
@@ -55,6 +61,9 @@
 - The 128-epoch normal CPU job was still too slow at roughly one epoch per 20 minutes. The next run preserves the method pipeline but reduces train/test widths and model width to get an end-to-end result before scaling again.
 - Local Python does not currently have Torch installed, so method execution is validated through the container setup/job path; local syntax checks pass.
 - The root `README.md` appears as an unrelated special-file modification and was left untouched.
+- A longer isolated candidate run showed lower held-out accuracy than the
+  existing 40-epoch official run, suggesting the scaled synthetic benchmark is
+  sensitive to overtraining or seed/model-size interactions.
 
 ## Deviations from Paper
 

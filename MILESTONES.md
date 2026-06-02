@@ -15,3 +15,7 @@
 ### [2026-06-02 07:20] - core_claim_plus
 - Continuation audit restored `core_claim_plus`: the implementation contains the paper-specific ReVEAL computation path and validation passes.
 - Fixed evaluator trust boundary so verification-proxy success is computed in `eval/` from predictions and labels, not trusted from method artifacts.
+
+### [2026-06-02 07:32] - core_claim_plus
+- Isolated 80-epoch candidate run completed but was worse than the official artifacts, so it was not promoted.
+- Final packaged state remains the validated scaled reproduction at `core_claim_plus`.
