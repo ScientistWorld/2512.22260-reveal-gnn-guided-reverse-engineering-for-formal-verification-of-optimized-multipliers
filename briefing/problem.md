@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Given a synthesized gate-level AIG netlist for an integer multiplier, determine whether it implements the intended multiplication function efficiently and reliably. The challenge is that logic optimization can destroy or obscure recognizable arithmetic boundaries, so the verification procedure must work on optimized netlists whose original multiplier architecture is not directly visible.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Multiplier verification is a hard bottleneck for hardware correctness because arithmetic circuits can cause severe blow-ups in symbolic and algebraic reasoning. A scalable verifier would make optimized arithmetic datapaths easier to certify without relying on brittle manual reconstruction or architecture-specific pattern matching.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should verify large optimized multipliers within fixed time and memory budgets, detect non-equivalent buggy circuits, and generalize from smaller training or development bit-widths to larger unseen bit-widths. It should also preserve correctness: a reported success must mean the optimized netlist is functionally equivalent to a trusted multiplication specification or reference.
