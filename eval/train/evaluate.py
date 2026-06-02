@@ -87,6 +87,35 @@ def _template_success(row: Dict) -> bool:
     return row["pred_ppg"] == row["true_ppg"] and row["pred_ppa"] == row["true_ppa"] and row["true_fsa"] in top3
 
 
+def _architecture_top1(row: Dict) -> bool:
+    return row["pred_ppg"] == row["true_ppg"] and row["pred_ppa"] == row["true_ppa"] and row["pred_fsa"] == row["true_fsa"]
+
+
+def _fsa_reciprocal_rank(row: Dict) -> float:
+    for rank, pred_fsa in enumerate(list(row["pred_fsa_top3"])[:3], start=1):
+        if pred_fsa == row["true_fsa"]:
+            return 1.0 / rank
+    return 0.0
+
+
+def _macro_group_mean(rows: List[Dict], value_fn) -> float:
+    grouped: Dict[str, List[float]] = defaultdict(list)
+    for row in rows:
+        grouped[_split_group_key(row)].append(float(value_fn(row)))
+    if not grouped:
+        return 0.0
+    return mean(mean(values) for values in grouped.values())
+
+
+def _worst_optimize_mean(rows: List[Dict], value_fn) -> float:
+    grouped: Dict[str, List[float]] = defaultdict(list)
+    for row in rows:
+        grouped[str(row.get("optimize", ""))].append(float(value_fn(row)))
+    if not grouped:
+        return 0.0
+    return min(mean(values) for values in grouped.values())
+
+
 def _metrics(rows: List[Dict]) -> Dict[str, float]:
     if not rows:
         return {
@@ -95,8 +124,11 @@ def _metrics(rows: List[Dict]) -> Dict[str, float]:
             "fsa_top1_accuracy": 0.0,
             "fsa_top2_accuracy": 0.0,
             "fsa_top3_accuracy": 0.0,
+            "fsa_mean_reciprocal_rank": 0.0,
             "architecture_top1_accuracy": 0.0,
+            "architecture_group_macro_accuracy": 0.0,
             "template_verification_success": 0.0,
+            "worst_optimize_template_success": 0.0,
             "evaluated_cases": 0.0,
         }
     return {
@@ -105,13 +137,11 @@ def _metrics(rows: List[Dict]) -> Dict[str, float]:
         "fsa_top1_accuracy": mean(1.0 if r["pred_fsa"] == r["true_fsa"] else 0.0 for r in rows),
         "fsa_top2_accuracy": mean(1.0 if r["true_fsa"] in list(r["pred_fsa_top3"])[:2] else 0.0 for r in rows),
         "fsa_top3_accuracy": mean(1.0 if r["true_fsa"] in list(r["pred_fsa_top3"])[:3] else 0.0 for r in rows),
-        "architecture_top1_accuracy": mean(
-            1.0
-            if r["pred_ppg"] == r["true_ppg"] and r["pred_ppa"] == r["true_ppa"] and r["pred_fsa"] == r["true_fsa"]
-            else 0.0
-            for r in rows
-        ),
+        "fsa_mean_reciprocal_rank": mean(_fsa_reciprocal_rank(r) for r in rows),
+        "architecture_top1_accuracy": mean(1.0 if _architecture_top1(r) else 0.0 for r in rows),
+        "architecture_group_macro_accuracy": _macro_group_mean(rows, _architecture_top1),
         "template_verification_success": mean(1.0 if _template_success(r) else 0.0 for r in rows),
+        "worst_optimize_template_success": _worst_optimize_mean(rows, _template_success),
         "evaluated_cases": float(len(rows)),
     }
 
@@ -148,15 +178,18 @@ def _format_scores(method_metrics: Dict[str, Dict[str, float]]) -> Dict:
                 "fsa_top1_accuracy",
                 "fsa_top2_accuracy",
                 "fsa_top3_accuracy",
+                "fsa_mean_reciprocal_rank",
                 "architecture_top1_accuracy",
+                "architecture_group_macro_accuracy",
                 "evaluated_cases",
             ]
         }
         experiments["verification_proxy"]["results"][method_name] = {
             "template_verification_success": metrics["template_verification_success"],
+            "worst_optimize_template_success": metrics["worst_optimize_template_success"],
             "evaluated_cases": metrics["evaluated_cases"],
         }
-    return {"experiments": experiments}
+    return {"slice": SLICE, "experiments": experiments}
 
 
 def main() -> None:
