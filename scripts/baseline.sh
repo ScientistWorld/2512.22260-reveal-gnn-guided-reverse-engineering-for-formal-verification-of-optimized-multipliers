@@ -21,11 +21,11 @@ NAME="${1:-baseline_full_graph}"
 EPOCHS="${EPOCHS:-8}"
 
 case "$NAME" in
-  baseline_full_graph)
-    python -m baseline.full_graph_sage --name baseline_full_graph --epochs "$EPOCHS" --no-cones --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
+  baseline_full_graph|full_graph_baseline)
+    python -m baseline.full_graph_sage --name full_graph_baseline --epochs "$EPOCHS" --no-cones --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
     ;;
-  reveal_no_cone)
-    python -m method.train --name reveal_no_cone --epochs "$EPOCHS" --no-cones --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
+  reveal_no_cone|reveal_no_cone_extraction)
+    python -m method.train --name reveal_no_cone_extraction --epochs "$EPOCHS" --no-cones --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
     ;;
   reveal_no_word_features)
     python -m method.train --name reveal_no_word_features --epochs "$EPOCHS" --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results

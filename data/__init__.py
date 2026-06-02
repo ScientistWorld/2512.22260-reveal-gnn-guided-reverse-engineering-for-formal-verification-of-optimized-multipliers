@@ -1,1 +1,1 @@
-"""Data generation and loading utilities for the ReVEAL reproduction."""
+"""Data generation and loading utilities for the multiplier benchmark."""

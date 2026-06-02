@@ -2,8 +2,8 @@
 # Evaluation script — the standard way to evaluate work in this environment.
 #
 # This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# Do NOT import from method/ — evaluate.sh must work for any solution that
+# writes artifacts in the expected output format.
 #
 # Design it so that anyone following the same output format can run
 # this script to evaluate their results.

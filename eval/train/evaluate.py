@@ -1,4 +1,4 @@
-"""Visible train-slice scorer for ReVEAL architecture inference artifacts.
+"""Visible train-slice scorer for multiplier architecture inference artifacts.
 
 This evaluator consumes method output artifacts only.  It does not import from
 method/ and does not regenerate predictions.
@@ -16,13 +16,7 @@ from typing import Dict, Iterable, List, Sequence
 
 
 SLICE = "train"
-SPLIT_SALT = "reveal-gym-architecture-split-v1"
-RUN_NAME_ALIASES = {
-    "reveal": "reveal",
-    "baseline_full_graph": "full_graph_baseline",
-    "reveal_no_cone": "reveal_no_cone_extraction",
-    "reveal_no_word_features": "reveal_no_word_features",
-}
+SPLIT_SALT = "multiplier-gym-architecture-split-v1"
 
 
 def _read_jsonl(path: Path) -> List[Dict]:
@@ -154,8 +148,7 @@ def _score_methods(results_root: Path) -> Dict[str, Dict[str, float]]:
     method_metrics: Dict[str, Dict[str, float]] = {}
     method_paths: Dict[str, Path] = {}
     for pred_path in _discover_prediction_files(results_root):
-        run_name = pred_path.parent.name
-        method_name = RUN_NAME_ALIASES.get(run_name, run_name)
+        method_name = pred_path.parent.name
         if method_name in method_metrics:
             raise ValueError(f"duplicate prediction artifacts for method {method_name!r}: {method_paths[method_name]} and {pred_path}")
         method_paths[method_name] = pred_path

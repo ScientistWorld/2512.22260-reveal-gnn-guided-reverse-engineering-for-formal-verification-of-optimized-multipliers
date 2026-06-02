@@ -37,5 +37,10 @@
 - Confirmed the promoted GPU job `a208fc10-35c` completed successfully and produced 320 held-out predictions for ReVEAL and each comparison artifact.
 - Left the final action at `done` because the scaled benchmark already supports `core_claim_plus`.
 
+### [2026-06-02 09:03] - core_claim_plus
+- Completed final verification pass for gym readiness.
+- Removed minor method-name leakage from strict data/evaluator-facing comments and regenerated train/test score slices.
+- Confirmed `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare` pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

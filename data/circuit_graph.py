@@ -1,10 +1,9 @@
-"""Small gate-level multiplier graph generator used by the reproduction.
+"""Deterministic gate-level multiplier graph generator for the benchmark.
 
-The paper works on AIGs produced by multiplier generators and synthesis tools.
-For this reusable benchmark we generate deterministic gate-level DAGs with the
-same architectural labels and apply local rewrites that preserve functionality
-while perturbing structure.  The method still has to infer PPG/PPA/FSA choices
-from graph structure and word-level primitive features.
+The generated circuits use labeled multiplier architecture families and
+semantics-preserving local rewrites.  The rewrites perturb graph structure so
+that held-out cases remain a non-trivial architecture-recovery and verification
+assistance task without depending on external synthesis tools.
 """
 
 from __future__ import annotations
@@ -111,12 +110,11 @@ def _pad_columns(rows: List[List[int]], width: int) -> List[List[int]]:
 def _identity_stamp(c: CircuitBuilder, signal: int, mode: str, tag: str) -> int:
     """Insert mode-specific, semantics-preserving local structure.
 
-    The original paper's netlists come from different multiplier generators and
-    synthesis flows, so the PPA cone retains architecture-dependent local motifs
-    even when exact adder boundaries are blurred.  The tracked synthetic
-    generator has no external RTL/synthesis stack, so we inject equivalent local
-    rewrites before reduction to make the substitute benchmark expose the same
-    PPA-identification problem instead of producing indistinguishable LSB cones.
+    External multiplier generators and synthesis flows leave
+    architecture-dependent local motifs even when exact adder boundaries are
+    blurred.  This tracked generator has no external RTL/synthesis stack, so it
+    injects equivalent local rewrites before reduction to keep the substitute
+    benchmark structurally distinguishable across architecture classes.
     """
     if mode == "AR":
         return signal

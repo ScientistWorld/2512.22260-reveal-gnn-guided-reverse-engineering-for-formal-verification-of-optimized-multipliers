@@ -1,4 +1,4 @@
-"""Artifact-based evaluator for ReVEAL-style architecture inference outputs."""
+"""Artifact-based evaluator for multiplier architecture inference outputs."""
 
 from __future__ import annotations
 
@@ -86,15 +86,8 @@ def main() -> None:
         "verification_proxy": {"results": {}},
     }
     ablation_diagnostics: Dict[str, Dict[str, float]] = {}
-    mapping = {
-        "reveal": "reveal",
-        "baseline_full_graph": "full_graph_baseline",
-        "reveal_no_cone": "reveal_no_cone_extraction",
-        "reveal_no_word_features": "reveal_no_word_features",
-    }
     for pred_path in root.glob("*/*predictions.jsonl"):
-        run_name = pred_path.parent.name
-        method_name = mapping.get(run_name, run_name)
+        method_name = pred_path.parent.name
         metrics = _metrics(_read_jsonl(pred_path))
         experiments["architecture_inference_accuracy"]["results"][method_name] = {
             k: metrics[k]
