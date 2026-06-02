@@ -65,6 +65,11 @@
   small feasible cuts and truth-table matching, then mark covered HA/FA nodes.
   This is closer to the paper's word-level feature extraction than direct
   opcode/fanin pairing. A fresh job will regenerate scores from scratch.
+- Continuing audit: `method/model.py` now preserves separate predecessor and
+  successor message embeddings and concatenates them after each directional
+  GraphSAGE layer, matching the paper's directional embedding design more
+  closely than the previous summed-message variant. The next job is a small GPU
+  smoke run because local Python lacks Torch.
 
 ## Issues
 

@@ -9,5 +9,9 @@
 - Prior promoted artifacts supported a scaled synthetic claim, but an integrity audit found the benchmark and verification proxy are not faithful enough to keep claiming `core_claim` before rerunning and reviewing the improved method.
 - Prepared a fresh end-to-end job to regenerate method, ablation, evaluation, and validation artifacts from scratch.
 
+### [2026-06-02 07:24] - method_runs
+- Updated the directional GraphSAGE implementation to keep predecessor and successor embeddings separate and concatenate them, closer to the paper's Eq. 3-5 model.
+- Prepared a GPU smoke job to validate the revised model path inside the packaged Torch environment.
+
 ## Stop Justification
 - Not stopped. A fresh method job is being submitted; do not treat the current state as final.

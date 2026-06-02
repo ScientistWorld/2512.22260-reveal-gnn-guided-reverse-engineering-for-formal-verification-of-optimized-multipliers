@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Regenerate ReVEAL method and ablation artifacts from scratch after replacing direct opcode word features with cut-style XOR/MAJ/HA/FA truth-table detection; validate scores afterward."
+notes: "GPU smoke test for revised ReVEAL model: cut-style word features plus concatenated directional GraphSAGE embeddings on a tiny generated split, writing only tmp artifacts."

@@ -14,7 +14,6 @@ class DirectionalSageLayer(nn.Module):
         super().__init__()
         self.pre = nn.Linear(in_dim, out_dim)
         self.suc = nn.Linear(in_dim, out_dim)
-        self.self_proj = nn.Linear(in_dim, out_dim)
 
     def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
         n = x.size(0)
@@ -29,15 +28,18 @@ class DirectionalSageLayer(nn.Module):
         succ_count.index_add_(0, src, torch.ones((src.numel(), 1), dtype=x.dtype, device=x.device))
         pred = pred / pred_count.clamp_min(1.0)
         succ = succ / succ_count.clamp_min(1.0)
-        return F.relu(self.self_proj(x) + self.pre(pred) + self.suc(succ))
+        h_pre = F.relu(self.pre(pred))
+        h_suc = F.relu(self.suc(succ))
+        return torch.cat([h_pre, h_suc], dim=1)
 
 
 class DirectionalGraphSage(nn.Module):
     def __init__(self, in_dim: int, hidden: int = 48, layers: int = 3) -> None:
         super().__init__()
-        dims = [in_dim] + [hidden] * layers
-        self.layers = nn.ModuleList(DirectionalSageLayer(dims[i], dims[i + 1]) for i in range(layers))
-        self.bn = nn.BatchNorm1d(hidden)
+        dims = [in_dim] + [2 * hidden] * layers
+        self.layers = nn.ModuleList(DirectionalSageLayer(dims[i], hidden) for i in range(layers))
+        self.out_dim = 2 * hidden
+        self.bn = nn.BatchNorm1d(self.out_dim)
 
     def forward_one(self, graph: Dict, device: torch.device) -> torch.Tensor:
         x = graph.get("x_tensor")
@@ -60,7 +62,7 @@ class RevealNet(nn.Module):
     def __init__(self, node_dim: int, graph_dim: int, ppa_classes: int, non_tree_classes: int, tree_classes: int, hidden: int = 48) -> None:
         super().__init__()
         self.encoder = DirectionalGraphSage(node_dim, hidden=hidden)
-        emb_dim = hidden
+        emb_dim = self.encoder.out_dim
         self.ppa_head = nn.Linear(emb_dim + graph_dim, ppa_classes)
         self.ppa_attr_head = nn.Sequential(
             nn.LayerNorm(graph_dim),
