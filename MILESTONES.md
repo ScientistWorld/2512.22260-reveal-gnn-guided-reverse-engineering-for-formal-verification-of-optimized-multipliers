@@ -32,5 +32,10 @@
 - Cleaned method leakage from strict problem-facing and score-description documents.
 - Confirmed `scripts/download.sh`, `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare` work.
 
+### [2026-06-02 08:58] - core_claim_plus
+- Ran a final continuation sanity check: `scripts/evaluate.sh`, `python validate.py --compare`, and Python byte-compilation for `data/`, `method/`, `baseline/`, and `eval/` all pass.
+- Confirmed the promoted GPU job `a208fc10-35c` completed successfully and produced 320 held-out predictions for ReVEAL and each comparison artifact.
+- Left the final action at `done` because the scaled benchmark already supports `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

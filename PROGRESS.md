@@ -61,6 +61,11 @@
   template success. Actually-run reduced variants are included in
   `scoring/scores.json` as comparison methods and mirrored in
   `scoring/ablation_diagnostics.json`.
+- Final continuation sanity check: `scripts/evaluate.sh`, `python
+  validate.py --compare`, and Python byte-compilation for the tracked data,
+  method, baseline, and eval modules all pass. The promoted GPU job
+  `a208fc10-35c` completed successfully and produced 320 held-out prediction
+  rows for ReVEAL and each comparison method.
 - Completed integrity improvement: `method/features.py` was updated to detect XOR/MAJ roots from
   small feasible cuts and truth-table matching, then mark covered HA/FA nodes.
   This is closer to the paper's word-level feature extraction than direct
@@ -100,6 +105,9 @@
 - A longer isolated candidate run showed lower held-out accuracy than the
   existing 40-epoch official run, suggesting the scaled synthetic benchmark is
   sensitive to overtraining or seed/model-size interactions.
+- The root `README.md` and `manifest.json` are unrelated special files in this
+  workspace. They still appear modified and make a raw `git diff` fail with an
+  unsupported-file-type error; they were left untouched.
 
 ## Deviations from Paper
 
