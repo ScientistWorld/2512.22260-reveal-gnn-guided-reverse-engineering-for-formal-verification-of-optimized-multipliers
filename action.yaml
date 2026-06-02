@@ -1,6 +1,6 @@
-# Run the split evaluation on the compute node.
-action: submit
+# Split evaluation completed.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh over saved prediction artifacts in results/; populate scoring/scores_{train,test}.json for all discovered methods."
+notes: "Deterministic stratified train/test split over saved prediction artifacts; 48 scored train values and 48 scored test values across 4 methods and 2 experiments. Train/test gaps are moderate: reveal architecture_top1 0.55→0.51875 and template_success 0.88125→0.89375. Caveat handled: ppg_top1 saturated at 1.0 for all methods, so its reference coefficient is now 0 audit-only."

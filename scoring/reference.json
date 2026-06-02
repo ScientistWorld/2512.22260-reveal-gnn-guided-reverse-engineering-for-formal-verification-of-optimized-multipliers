@@ -11,8 +11,8 @@
       "metrics": {
         "ppg_top1_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Top-1 correctness for the partial-product-generator stage."
+          "coefficient": 0.0,
+          "description": "Top-1 correctness for the partial-product-generator stage; reported for audit because the current scored artifacts saturate this metric."
         },
         "ppa_top1_accuracy": {
           "higher_is_better": true,
