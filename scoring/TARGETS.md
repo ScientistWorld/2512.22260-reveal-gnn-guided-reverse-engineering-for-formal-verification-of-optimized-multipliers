@@ -1,50 +1,24 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: architecture_inference
+Tests whether a submitted system can recover the three multiplier stage choices
+from optimized gate-level netlists on held-out multiplier designs.
+- **Metrics**: `ppg_top1_accuracy`, `ppa_top1_accuracy`, `fsa_top1_accuracy`, and `architecture_exact_accuracy` (higher is better)
+- **Additional FSA metrics**: `fsa_top2_accuracy` and `fsa_top3_accuracy` when ranked FSA predictions are available (higher is better)
+- **Template metrics**: `template_top1_accuracy` and `template_top3_accuracy` when full template predictions are available (higher is better)
+- **How to run**: place prediction JSON or JSONL artifacts in `results/`, then run `python eval/evaluate.py`
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+## Constraint: verification_success
+Tests whether the inferred architecture choices lead to successful formal
+verification outcomes rather than only good stage labels.
+- **Metrics**: `solved_rate` and `template_equivalence_success_rate` (higher is better)
+- **Failure metrics**: `timeout_rate` and `memoryout_rate` when present (lower is better)
+- **Resource metrics**: `avg_runtime_s` and `avg_peak_memory_mb` when present (lower is better)
+- **Robustness metric**: `non_equivalence_detection_rate` when buggy or inequivalent cases are present (higher is better)
+- **How to run**: include per-case solver status, equivalence, runtime, or memory fields in `results/`, then run `python eval/evaluate.py`
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
-
-Three kinds of targets:
-
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
-
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
-
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
-
-Example for a steganography paper:
-
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Ablation: ablation_metrics
+Tests whether reported variants preserve the main task performance when optional
+ablation artifacts are supplied.
+- **Metrics**: any numeric ablation metrics provided under `ablation`, `ablations`, or `ablation_*` fields (directions follow the underlying metric name)
+- **How to run**: place an ablation metrics JSON artifact in `results/`, then run `python eval/evaluate.py`

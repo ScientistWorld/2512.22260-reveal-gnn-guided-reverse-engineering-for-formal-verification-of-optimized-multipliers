@@ -1,78 +1,42 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
-
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
-
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
-
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
-
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
-
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
-
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
-
-## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
+## Problem Formulation
+Submissions must solve the same optimized multiplier reverse-engineering and
+verification-assistance problem. Inputs are optimized gate-level multiplier
+netlists normalized to AIG-style graph representations, and outputs are
+architecture predictions for PPG, PPA, and FSA stages plus optional ranked
+template or solver results.
 
 ## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
+The benchmark data must remain limited to multiplier designs generated from the
+same GenMul and Multgen architecture families, with the same exclusion for
+Multgen Booth-encoding templates at bit-widths 4 and above. Training data must
+use even bit-widths from 32 through 60. Evaluation data must use held-out 64-,
+128-, and 256-bit designs optimized with the same ABC flows, including `dc2`
+and `resyn3` when those splits are present.
 
-Delete this comment block and fill in your actual constraints below.
+No additional labeled multiplier architecture datasets may be introduced for
+training or model selection. Public tool documentation and unlabeled circuit
+processing utilities are allowed only if they do not add new labeled examples
+or change the benchmark split.
 
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
+## Verification Protocol
+Verification metrics must be computed against the same reference-template
+problem: a submitted system may rank candidate templates, but it must not use
+the held-out ground-truth template label as an oracle during verification.
+Timeout, memory limit, and solver-status accounting must be reported per case
+when claiming verification success.
 
-Example checklist (for the sentiment analysis example above):
+## Resource Accounting
+A submission must report the same metric families emitted by `eval/evaluate.py`
+for every artifact it provides. Improvements should not come from hiding failed
+cases, omitting timeout cases, or reporting only the easiest optimization or
+bit-width subset.
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
-
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] Training uses only the allowed generated multiplier architecture families and training bit-widths
+- [ ] Held-out evaluation cases are not used for training or model selection
+- [ ] PPG, PPA, and FSA labels are reported without using ground-truth labels at inference time
+- [ ] Ranked FSA or template metrics include all submitted candidates in order
+- [ ] Solver success, timeout, memory-out, runtime, and memory fields are reported for all verification cases when those metrics are claimed
+- [ ] Failed and unsolved cases are retained in the artifacts passed to the evaluator
