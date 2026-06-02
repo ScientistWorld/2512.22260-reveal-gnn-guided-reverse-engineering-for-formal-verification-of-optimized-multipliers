@@ -11,10 +11,11 @@
   computation path rather than a generic surrogate: critical cone extraction,
   word-level primitive encoding, bidirectional GraphSAGE, and hierarchical FSA
   classification are all present.
-- A stricter integrity audit found the current benchmark and verification proxy
-  are still scaled substitutes for the paper's Yosys/ABC AIG and SAT/CEC flow,
-  so the current claimed milestone has been downgraded to `method_runs` until
-  a fresh job result can be reviewed.
+- The latest reviewed job regenerated official artifacts from the improved
+  feature extractor and concatenated directional GraphSAGE model. The workspace
+  now supports `core_claim_plus` on a scaled synthetic benchmark: multiple
+  held-out widths and optimization settings, plus a scored verification-proxy
+  constraint.
 
 ## Results
 
@@ -42,13 +43,6 @@
 - Replacing the synthetic multiplier DAG generator with the paper's full GenMul/Multgen plus Yosys/ABC AIG pipeline would be required to push toward majority/near-complete reproduction of the original reported tables.
 - Replacing the template-selection proxy with SAT/sweeping equivalence checks through the paper's external verifier stack would be required to reproduce the reported verification coverage, runtime, and memory results.
 - Reproducing the paper's exact ablation magnitudes would require the same optimized AIG generation flow; the current synthetic generator makes some ablation variants stronger than the paper reports.
-- The next submitted CPU smoke job reruns `scripts/evaluate.sh` and
-  `validate.py --compare` inside the packaged environment after the evaluator
-  scoring-contract patch.
-- The next submitted GPU job trains an isolated longer-run candidate under
-  `tmp/results_candidate` and writes `tmp/scores_candidate.json`; current
-  official `results/` and `scoring/scores.json` are preserved unless the
-  candidate is reviewed and promoted later.
 - Job `0589ba70-d51` completed the isolated 80-epoch candidate run. It was not
   promoted because it underperformed the official artifacts: template
   verification proxy = 0.76875 versus 0.909375, PPA top-1 = 0.878125 versus
@@ -61,15 +55,14 @@
   the official score contract covers only the paper-comparable architecture
   inference and verification-proxy experiments. `python validate.py --compare`
   now passes.
-- Current turn: `method/features.py` was updated to detect XOR/MAJ roots from
+- Completed integrity improvement: `method/features.py` was updated to detect XOR/MAJ roots from
   small feasible cuts and truth-table matching, then mark covered HA/FA nodes.
   This is closer to the paper's word-level feature extraction than direct
-  opcode/fanin pairing. A fresh job will regenerate scores from scratch.
-- Continuing audit: `method/model.py` now preserves separate predecessor and
+  opcode/fanin pairing.
+- Completed integrity improvement: `method/model.py` now preserves separate predecessor and
   successor message embeddings and concatenates them after each directional
   GraphSAGE layer, matching the paper's directional embedding design more
-  closely than the previous summed-message variant. The next job is a small GPU
-  smoke run because local Python lacks Torch.
+  closely than the previous summed-message variant.
 - Job `de9fdc2f-adf` completed successfully. It validated that the revised
   cut-style feature extraction and concatenated directional GraphSAGE path
   trains and evaluates inside the packaged container. The one-epoch smoke scores
@@ -77,10 +70,21 @@
 - Current turn fixed `scripts/reproduce.sh` so its default method epoch count
   matches the promoted 40-epoch setting, then restored `scripts/run.sh` to a
   full regeneration run for official artifacts.
+- Job `a208fc10-35c` completed successfully and regenerated the official
+  artifacts with the revised method. ReVEAL reached PPG top-1 = 1.000, PPA
+  top-1 = 0.909375, FSA top-1 = 0.578125, FSA top-2 = 0.90625, FSA top-3 =
+  0.971875, architecture top-1 = 0.534375, and template verification proxy =
+  0.8875 over 320 held-out cases. `python validate.py --compare` passes.
+- The same run's diagnostics show the full method remains ahead of reduced
+  variants on the downstream constraint: template verification proxy = 0.8875
+  for ReVEAL, 0.775 for the full-graph baseline, 0.73125 without cone
+  extraction, and 0.646875 without word-level features.
 
 ## Issues
 
-- Continuation audit reset the effective milestone to `none`; after review and subsequent jobs, the workspace reached a scaled synthetic result, but the current integrity audit downgrades the active milestone to `method_runs` pending a fresh result from the more faithful feature extractor.
+- Continuation audit reset the active milestone until the improved method could
+  be rerun. After jobs `de9fdc2f-adf` and `a208fc10-35c`, the workspace now
+  supports `core_claim_plus` for the scaled synthetic setting.
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
 - The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.

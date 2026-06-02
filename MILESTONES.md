@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -17,5 +17,10 @@
 - Job `de9fdc2f-adf` completed with exit code 0, confirming the revised method executes end-to-end on a tiny generated split.
 - Prepared a full regeneration job to produce official scores from the revised method.
 
+### [2026-06-02 08:05] - core_claim_plus
+- Job `a208fc10-35c` completed with exit code 0 and regenerated official `results/`, `scoring/scores.json`, and `scoring/ablation_diagnostics.json`.
+- ReVEAL reached PPG top-1 = 1.000, PPA top-1 = 0.909, FSA top-1 = 0.578, FSA top-3 = 0.972, architecture top-1 = 0.534, and template verification proxy = 0.887 over 320 held-out cases.
+- The same run covers multiple held-out widths and optimization settings, and the ablation diagnostics show the full method outperforms reduced variants on the downstream verification proxy.
+
 ## Stop Justification
-- Not stopped. A fresh method job is being submitted; do not treat the current state as final.
+- Stopping at `core_claim_plus`. The scaled ReVEAL computation path runs end-to-end and supports the central architecture-inference plus verification-proxy claim on additional held-out settings, but the workspace still uses a synthetic gate-level benchmark and proxy verifier rather than the paper's full GenMul/Multgen, Yosys/ABC, and SAT/CEC stack.
