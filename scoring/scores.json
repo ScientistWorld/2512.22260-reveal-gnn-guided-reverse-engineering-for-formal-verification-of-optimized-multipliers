@@ -3,11 +3,11 @@
     "architecture_inference_accuracy": {
       "results": {
         "reveal": {
-          "architecture_top1_accuracy": 0.425,
+          "architecture_top1_accuracy": 0.534375,
           "evaluated_cases": 320.0,
-          "fsa_top1_accuracy": 0.46875,
-          "fsa_top2_accuracy": 0.69375,
-          "fsa_top3_accuracy": 1.0,
+          "fsa_top1_accuracy": 0.578125,
+          "fsa_top2_accuracy": 0.90625,
+          "fsa_top3_accuracy": 0.971875,
           "ppa_top1_accuracy": 0.909375,
           "ppg_top1_accuracy": 1.0
         }
@@ -17,7 +17,7 @@
       "results": {
         "reveal": {
           "evaluated_cases": 320.0,
-          "template_verification_success": 0.909375
+          "template_verification_success": 0.8875
         }
       }
     }
