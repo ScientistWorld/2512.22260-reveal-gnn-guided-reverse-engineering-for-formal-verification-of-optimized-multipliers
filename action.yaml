@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 0
-test: true
+test: false
 milestone: method_runs
-notes: "Second CPU test: rerun scaled ReVEAL with C=8/L=8 cones, richer graph attributes, PPA loss weighting, NumPy in setup, and longer smoke-scale epochs to address PPA collapse."
+notes: "Normal CPU run: regenerate the revised synthetic benchmark with PPA-specific identity motifs, clean stale artifacts, train ReVEAL longer plus ablations, evaluate once, and validate scores."

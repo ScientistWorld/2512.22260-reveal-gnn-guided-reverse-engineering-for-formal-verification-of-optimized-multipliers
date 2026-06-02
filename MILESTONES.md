@@ -26,5 +26,10 @@
 - The first scores do not support the core claim yet: PPG prediction reached 1.000, but PPA stayed at chance (0.200), FSA top-1 was 0.244, and template verification was 0.153.
 - Updated the next run to use the paper's eight-output cone setting, richer graph structural summaries, stronger PPA loss weighting, and longer smoke-scale training.
 
+### [2026-06-02 05:41] - method_runs
+- Job `74e5ea0f-5a2` was killed by the one-hour CPU test timeout after completing the main method and one ablation; no higher milestone is claimed from this partial run.
+- The partial main-method result improved FSA top-1 to 0.544 and FSA top-3 to 0.875, but PPA remained near chance at 0.216 and template verification remained low at 0.191.
+- Diagnosed the tracked synthetic generator: the C=8 LSB PPA cones were nearly identical across PPA classes, unlike the paper's synthesized generator outputs. Added semantics-preserving PPA-specific local motifs and changed reproduction cleanup so stale partial scores are not reused.
+
 ## Stop Justification
 - Not stopped.

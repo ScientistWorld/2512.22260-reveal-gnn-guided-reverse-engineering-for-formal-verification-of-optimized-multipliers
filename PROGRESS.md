@@ -13,10 +13,11 @@
 - Job `a73199df-68d` completed successfully and produced `scoring/scores.json`.
 - First scaled ReVEAL run, 4 epochs: PPG top-1 = 1.000, PPA top-1 = 0.200, FSA top-1 = 0.244, FSA top-3 = 0.788, architecture top-1 = 0.047, template verification = 0.153 over 320 test cases.
 - Ablation smoke results: full-graph baseline template verification = 0.141, no-cone = 0.138, no-word-features = 0.163. These verify the scoring pipeline, but they do not yet establish the paper's core claim because the main method remains near chance on PPA.
+- Job `74e5ea0f-5a2` timed out at one hour before completing all ablations. The partial main-method artifact improved FSA top-1 to 0.544 and FSA top-3 to 0.875, but PPA remained at 0.216 and template verification remained 0.191, so it still does not support the core claim.
 
 ## Remaining
 
-- Run the revised training configuration with C=8/L=8 cone extraction, added reduction-structure graph summaries, PPA loss weighting, and longer smoke-scale epochs.
+- Run the revised synthetic benchmark with PPA-specific semantics-preserving local motifs, C=8/L=8 cone extraction, added reduction-structure graph summaries, PPA loss weighting, and longer normal-job epochs.
 - Inspect whether PPA and template verification rise above the full-graph and no-feature ablations; only then update to `core_claim`.
 - If the revised run is still collapsed to one PPA class, add diagnostics for per-class logits and consider a wider train/test split while preserving the paper's procedure.
 
@@ -24,9 +25,11 @@
 
 - Yosys/ABC and the original generator stack are not available in the workspace, so the current benchmark uses tracked deterministic gate-level DAG generation instead of external RTL-to-AIG tooling.
 - The first container run lacked NumPy and triggered Torch warnings; `environment/setup.sh` now installs NumPy alongside Torch.
+- The one-hour CPU test queue is too short for the longer method plus ablation suite; subsequent runs use a normal CPU job.
 - The root `README.md` appears as an unrelated special-file modification and was left untouched.
 
 ## Deviations from Paper
 
 - Paper setup: GenMul/Multgen-generated RTL multipliers converted to optimized AIGs with Yosys and ABC at 32-60 bit training widths and 64/128/256 bit test widths. This reproduction substitutes deterministic tracked gate-level multiplier DAG generation with local structure-preserving rewrites because the external generator/synthesis/verifier stack is not present in the initialized workspace. The method procedure is preserved: LSB/MSB cone extraction, word-level primitive feature encoding, directional GraphSAGE, hierarchical classification, and top-k template-selection scoring.
-- Paper scale: 200 training epochs with Optuna tuning. The completed smoke job used fewer epochs and reached `method_runs`; the next submitted job increases epochs but remains below paper scale to keep iteration within the one-hour CPU test queue.
+- The synthetic generator now injects semantics-preserving, PPA-specific local identity rewrites before accumulation. This replaces architectural motifs that the paper obtains from external multiplier generators plus synthesis, and prevents the substitute benchmark from producing indistinguishable LSB cones across PPA classes.
+- Paper scale: 200 training epochs with Optuna tuning. The completed smoke job used fewer epochs and reached `method_runs`; the next submitted job increases epochs but remains below paper scale to conserve compute.

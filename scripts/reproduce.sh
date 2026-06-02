@@ -18,6 +18,11 @@ set -e
 
 cd /home/user
 
+rm -rf results
+rm -rf data/reveal_synth
+rm -f scoring/scores.json
+export EVALUATE_AFTER_RUN=0
+
 EPOCHS="${EPOCHS:-12}" bash scripts/method.sh
 EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh baseline_full_graph
 EPOCHS="${ABLATION_EPOCHS:-8}" bash scripts/baseline.sh reveal_no_cone

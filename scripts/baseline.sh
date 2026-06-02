@@ -36,4 +36,6 @@ case "$NAME" in
     ;;
 esac
 
-bash scripts/evaluate.sh results
+if [ "${EVALUATE_AFTER_RUN:-1}" = "1" ]; then
+  bash scripts/evaluate.sh results
+fi

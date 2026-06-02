@@ -12,4 +12,6 @@ cd /home/user
 
 EPOCHS="${EPOCHS:-12}"
 python -m method.train --name reveal --epochs "$EPOCHS" --results-dir results
-bash scripts/evaluate.sh results
+if [ "${EVALUATE_AFTER_RUN:-1}" = "1" ]; then
+  bash scripts/evaluate.sh results
+fi

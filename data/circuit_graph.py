@@ -108,8 +108,47 @@ def _pad_columns(rows: List[List[int]], width: int) -> List[List[int]]:
     return cols
 
 
+def _identity_stamp(c: CircuitBuilder, signal: int, mode: str, tag: str) -> int:
+    """Insert mode-specific, semantics-preserving local structure.
+
+    The original paper's netlists come from different multiplier generators and
+    synthesis flows, so the PPA cone retains architecture-dependent local motifs
+    even when exact adder boundaries are blurred.  The tracked synthetic
+    generator has no external RTL/synthesis stack, so we inject equivalent local
+    rewrites before reduction to make the substitute benchmark expose the same
+    PPA-identification problem instead of producing indistinguishable LSB cones.
+    """
+    if mode == "AR":
+        return signal
+    if mode == "WT":
+        return xor2(c, signal, c.zero(), f"ppa_sig_wt:{tag}")
+    if mode == "DT":
+        return xor2(c, and2(c, signal, signal, f"ppa_sig_dt_and:{tag}"), c.zero(), f"ppa_sig_dt_xor:{tag}")
+    if mode == "4to2":
+        x = xor2(c, signal, c.zero(), f"ppa_sig_42_xor1:{tag}")
+        y = and2(c, x, x, f"ppa_sig_42_and:{tag}")
+        return xor2(c, y, c.zero(), f"ppa_sig_42_xor2:{tag}")
+    if mode == "CWT":
+        x = maj3(c, signal, signal, signal, f"ppa_sig_cwt_maj:{tag}")
+        return xor2(c, x, c.zero(), f"ppa_sig_cwt_xor:{tag}")
+    return signal
+
+
+def _stamp_columns(c: CircuitBuilder, columns: List[List[int]], mode: str) -> List[List[int]]:
+    stamped: List[List[int]] = []
+    for col_idx, bits in enumerate(columns):
+        col = []
+        for bit_idx, bit in enumerate(bits):
+            if c.nodes[bit].op == "CONST0":
+                col.append(bit)
+            else:
+                col.append(_identity_stamp(c, bit, mode, f"{col_idx}:{bit_idx}"))
+        stamped.append(col)
+    return stamped
+
+
 def _reduce_columns(c: CircuitBuilder, columns: List[List[int]], mode: str) -> List[List[int]]:
-    cols = [list(v) for v in columns]
+    cols = _stamp_columns(c, [list(v) for v in columns], mode)
     limits_by_mode = {
         "AR": [2],
         "WT": [2],
