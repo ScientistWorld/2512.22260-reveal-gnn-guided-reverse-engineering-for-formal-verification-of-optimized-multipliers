@@ -30,7 +30,15 @@ def _labels(sample: Dict, device: torch.device) -> Dict[str, torch.Tensor]:
     }
 
 
-def train_model(train: List[Dict], epochs: int, lr: float, alpha: float, seed: int, device: torch.device) -> RevealNet:
+def train_model(
+    train: List[Dict],
+    epochs: int,
+    lr: float,
+    alpha: float,
+    ppa_weight: float,
+    seed: int,
+    device: torch.device,
+) -> RevealNet:
     random.seed(seed)
     torch.manual_seed(seed)
     node_dim = len(train[0]["ppa_graph"]["x"][0])
@@ -43,7 +51,7 @@ def train_model(train: List[Dict], epochs: int, lr: float, alpha: float, seed: i
         for sample in train:
             out = model.forward_sample(sample, device)
             lab = _labels(sample, device)
-            loss = F.cross_entropy(out["ppa"].unsqueeze(0), lab["ppa"].unsqueeze(0))
+            loss = ppa_weight * F.cross_entropy(out["ppa"].unsqueeze(0), lab["ppa"].unsqueeze(0))
             loss = loss + F.cross_entropy(out["topology"].unsqueeze(0), lab["topology"].unsqueeze(0))
             if lab["topology"].item() == 1:
                 loss = loss + alpha * F.cross_entropy(out["tree"].unsqueeze(0), lab["tree"].unsqueeze(0))
@@ -99,6 +107,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--no-cones", action="store_true")
     ap.add_argument("--no-word-features", action="store_true")
+    ap.add_argument("--ppa-weight", type=float, default=3.0)
     ap.add_argument("--name", default="reveal")
     args = ap.parse_args()
     data_dir = Path(args.data_dir)
@@ -109,7 +118,7 @@ def main() -> None:
     train = _load_features(data_dir / "train.jsonl", use_cones, use_word_features)
     test = _load_features(data_dir / "test.jsonl", use_cones, use_word_features)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = train_model(train, args.epochs, args.lr, 3.2, args.seed, device)
+    model = train_model(train, args.epochs, args.lr, 3.2, args.ppa_weight, args.seed, device)
     out_dir = Path(args.results_dir) / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), out_dir / "model.pt")

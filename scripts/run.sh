@@ -13,8 +13,8 @@ set -e
 
 cd /home/user
 
-export EPOCHS="${EPOCHS:-4}"
-export ABLATION_EPOCHS="${ABLATION_EPOCHS:-3}"
+export EPOCHS="${EPOCHS:-18}"
+export ABLATION_EPOCHS="${ABLATION_EPOCHS:-6}"
 
 bash scripts/reproduce.sh
 python validate.py --compare

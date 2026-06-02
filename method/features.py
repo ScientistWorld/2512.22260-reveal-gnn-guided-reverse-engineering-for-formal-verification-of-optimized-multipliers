@@ -22,7 +22,7 @@ def _fanin(nodes: Sequence[Dict], roots: Sequence[int], max_depth: int | None = 
     return seen
 
 
-def extract_cone(circuit: Dict, stage: str, lsb_count: int = 4) -> Dict:
+def extract_cone(circuit: Dict, stage: str, lsb_count: int = 8) -> Dict:
     nodes = circuit["nodes"]
     outputs = circuit["outputs"]
     width = int(circuit["width"])
@@ -163,7 +163,30 @@ def graph_features(cone: Dict, use_word_features: bool = True) -> Dict:
     density = len(edges) / max(1.0, n * max(n - 1, 1))
     avg_degree = sum(indeg) / max(1, n)
     clustering_proxy = sum(1 for d in outdeg if d > 1) / max(1, n)
-    graph_attr = [len([z for z in nodes if z["op"] == "PI"]) / 64.0, n / 2000.0, density, clustering_proxy, avg_degree / 4.0, max(levels) / 64.0]
+    support_sizes = [len(s) for s in supports]
+    mean_support = sum(support_sizes) / max(1, n)
+    wide_support_frac = sum(1 for s in support_sizes if s >= 4) / max(1, n)
+    mean_level = sum(levels) / max(1, n)
+    fanout_branch_frac = sum(1 for d in outdeg if d >= 2) / max(1, n)
+    pi_frac = sum(1 for z in nodes if z["op"] == "PI") / max(1, n)
+    graph_attr = [
+        len([z for z in nodes if z["op"] == "PI"]) / 64.0,
+        n / 2000.0,
+        density,
+        clustering_proxy,
+        avg_degree / 4.0,
+        max(levels) / 64.0,
+        pi_frac,
+        len(ha) / max(1, n),
+        len(fa) / max(1, n),
+        len(xor_rem) / max(1, n),
+        len(and_rem) / max(1, n),
+        len(maj_roots) / max(1, n),
+        mean_support / 32.0,
+        wide_support_frac,
+        mean_level / 64.0,
+        fanout_branch_frac,
+    ]
     return {"x": x, "edges": edges, "graph_attr": graph_attr, "max_level": max(levels) if levels else 0}
 
 

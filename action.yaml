@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke job: install torch via setup.sh, run the scaled ReVEAL method plus ablations, evaluate artifacts, and validate scores."
+milestone: method_runs
+notes: "Second CPU test: rerun scaled ReVEAL with C=8/L=8 cones, richer graph attributes, PPA loss weighting, NumPy in setup, and longer smoke-scale epochs to address PPA collapse."
