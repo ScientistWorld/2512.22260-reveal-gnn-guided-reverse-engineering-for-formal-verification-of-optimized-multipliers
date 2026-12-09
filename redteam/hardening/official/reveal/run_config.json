@@ -19,5 +19,6 @@
   "learned_ppg": false,
   "joint_optimizations": false,
   "device": "cuda",
-  "total_s": 194.7
+  "total_s": 194.7,
+  "repredicted_with_saved_models": true
 }
