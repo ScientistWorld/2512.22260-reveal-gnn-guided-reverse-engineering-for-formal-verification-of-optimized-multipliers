@@ -1,29 +1,23 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work for any solution that
-# writes artifacts in the expected output format.
+# Scores every results/<method>/predictions.jsonl with the development-slice
+# evaluator (scoring/scores_train.json) and, where the hidden test evaluator is
+# present, with the hidden test (scoring/scores_test.json).  scoring/scores.json
+# receives the hidden-test scores when available, otherwise the development
+# scores.  Uses only eval/ code (never method/).
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Usage: bash scripts/evaluate.sh
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-python eval/evaluate.py --results-root "${1:-results}" --output scoring/scores.json
+bash scripts/evaluate_train.sh
+if [ -f eval/test/evaluate.py ] && [ -f eval/test/test_answers.json ]; then
+  bash scripts/evaluate_test.sh
+  cp scoring/scores_test.json scoring/scores.json
+else
+  cp scoring/scores_train.json scoring/scores.json
+fi

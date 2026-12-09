@@ -1,24 +1,21 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's method (ReVEAL: critical cones + word-level features +
+# hierarchical bidirectional GraphSAGE) and write
+# results/<NAME>/predictions.jsonl for every development and test case.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh            (env: NAME, SEED, EPOCHS, RESULTS_DIR, EXTRA_ARGS)
 
 set -e
 
 cd /home/user
 
-EPOCHS="${EPOCHS:-40}"
 python -m method.train \
-  --name reveal \
-  --epochs "$EPOCHS" \
-  --hidden "${HIDDEN:-48}" \
-  --train-widths "${TRAIN_WIDTHS:-8,10,12}" \
-  --test-widths "${TEST_WIDTHS:-14,16}" \
-  --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" \
-  --results-dir results
+  --name "${NAME:-reveal}" \
+  --seed "${SEED:-0}" \
+  --epochs "${EPOCHS:-200}" \
+  --results-dir "${RESULTS_DIR:-results}" \
+  ${EXTRA_ARGS:-}
+
 if [ "${EVALUATE_AFTER_RUN:-1}" = "1" ]; then
-  bash scripts/evaluate.sh results
+  bash scripts/evaluate.sh
 fi

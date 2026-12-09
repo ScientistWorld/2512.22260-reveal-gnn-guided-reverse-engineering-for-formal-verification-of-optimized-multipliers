@@ -1,311 +1,437 @@
-"""Critical cone extraction and word-level feature encoding for ReVEAL."""
+"""ReVEAL steps 2-3: critical cone extraction, PPG analysis, word-level features.
+
+Input netlists are AIGs (data/aig.py): 2*N primary inputs (operand a then b),
+2*N primary outputs (product bits, LSB first), 2-input AND nodes with
+complemented edges.
+
+* LSB cone (Sec. 3.1): transitive fan-in of the C=8 least significant outputs.
+* MSB cone (Sec. 3.1): fan-in of the L=8 most significant outputs, cut after
+  K = 5 + 2*floor(log2 N) logic levels; nodes on the cut become cone inputs.
+* PPG (Sec. 3.1): support-size analysis on the LSB cone.  The slice of nodes
+  whose support is exactly two primary inputs is extracted; Booth encoding
+  combines several multiplier bits per partial product, which shows up as
+  a multi-level slice / support pairs inside one operand.
+* Word-level features (Sec. 3.2, App. A): 3-feasible cut enumeration with
+  truth tables, NPN matching against XOR2/XOR3/AND2(MAJ2)/MAJ3, pairing of
+  (XOR, MAJ) roots sharing the same leaves into half / full adders, and
+  annotation of covered nodes (HA, FA), remaining XOR nodes and AND nodes.
+* Node features (Table 2): edge inversions, PI/PO/inner one-hot, HA/FA/XOR/AND
+  function flags, MAJ-root / XOR-root structure flags.  Graph features: input
+  count, gate count, density, clustering coefficient, average degree, fan-in
+  statistics of the MSB cut, maximum logic depth of the circuit.
+"""
 
 from __future__ import annotations
 
-from collections import defaultdict, deque
 import math
+from array import array
+from collections import deque
+from functools import lru_cache
 from itertools import product
-from typing import Dict, FrozenSet, Iterable, List, Sequence, Set, Tuple
+from typing import Dict, List, Sequence, Set, Tuple
+
+LSB_OUTPUTS = 8
+MSB_OUTPUTS = 8
+MAX_CUTS = 12
+
+BASIC_DIM = 5
+WORD_DIM = 11
 
 
-def _fanin(nodes: Sequence[Dict], roots: Sequence[int], max_depth: int | None = None) -> Set[int]:
-    seen: Set[int] = set()
-    q = deque((r, 0) for r in roots)
-    while q:
-        node_id, depth = q.popleft()
-        if node_id in seen:
-            continue
-        seen.add(node_id)
-        if max_depth is not None and depth >= max_depth:
-            continue
-        for parent in nodes[node_id].get("fanins", []):
-            q.append((parent, depth + 1))
-    return seen
+def msb_cut_levels(width: int) -> int:
+    return 5 + 2 * int(math.floor(math.log2(max(2, width))))
 
 
-def extract_cone(circuit: Dict, stage: str, lsb_count: int = 8) -> Dict:
-    nodes = circuit["nodes"]
-    outputs = circuit["outputs"]
-    width = int(circuit["width"])
+# ----------------------------------------------------------------------------
+# circuit helpers
+# ----------------------------------------------------------------------------
+
+def logic_levels(net: Dict) -> List[int]:
+    n_pi = net["n_pi"]
+    lev = [0] * (1 + n_pi + len(net["ands"]))
+    base = 1 + n_pi
+    for k, (a, b) in enumerate(net["ands"]):
+        lev[base + k] = 1 + max(lev[a >> 1], lev[b >> 1])
+    return lev
+
+
+def _fanins(net: Dict, var: int) -> Tuple[int, int] | None:
+    k = var - 1 - net["n_pi"]
+    if k < 0:
+        return None
+    return net["ands"][k]
+
+
+def extract_cone(net: Dict, stage: str) -> Dict:
+    """Return a cone as {nodes: [...], pos: [...]} with local ids.
+
+    Each node: {"var", "kind" in {"pi","and","po"}, "fanins": [(local, inv)]}.
+    stage: "lsb", "msb" (critical cones) or "full" (whole netlist).
+    """
+    outs = net["outputs"]
+    n_pi = net["n_pi"]
+    width = n_pi // 2
     if stage == "lsb":
-        roots = outputs[: min(lsb_count, len(outputs))]
-        keep = _fanin(nodes, roots)
+        roots = list(range(min(LSB_OUTPUTS, len(outs))))
+        max_depth = None
     elif stage == "msb":
-        roots = outputs[max(0, len(outputs) - lsb_count) :]
-        k = 5 + 2 * int(math.log2(max(width, 2)))
-        keep = _fanin(nodes, roots, max_depth=k)
+        roots = list(range(max(0, len(outs) - MSB_OUTPUTS), len(outs)))
+        max_depth = msb_cut_levels(width)
+    elif stage == "full":
+        roots = list(range(len(outs)))
+        max_depth = None
     else:
-        roots = outputs
-        keep = _fanin(nodes, roots)
-
-    id_map = {old: new for new, old in enumerate(sorted(keep))}
-    cone_nodes = []
-    for old in sorted(keep):
-        node = nodes[old]
-        cone_nodes.append(
-            {
-                "id": id_map[old],
-                "orig_id": old,
-                "op": node["op"],
-                "fanins": [id_map[x] for x in node.get("fanins", []) if x in id_map],
-                "inv": node.get("inv", [0] * len(node.get("fanins", []))),
-                "role": node.get("role", ""),
-            }
-        )
-    cone_outputs = [id_map[x] for x in roots if x in id_map]
-    return {"nodes": cone_nodes, "outputs": cone_outputs, "stage": stage, "width": width}
-
-
-def _support_sets(nodes: Sequence[Dict]) -> List[Set[int]]:
-    supports: List[Set[int]] = [set() for _ in nodes]
-    for node in nodes:
-        if node["op"] == "PI":
-            supports[node["id"]] = {node["id"]}
-        else:
-            s: Set[int] = set()
-            for p in node.get("fanins", []):
-                s |= supports[p]
-            supports[node["id"]] = s
-    return supports
-
-
-def _levels(nodes: Sequence[Dict]) -> List[int]:
-    levels = [0] * len(nodes)
-    for node in nodes:
-        levels[node["id"]] = 0 if not node.get("fanins") else 1 + max(levels[p] for p in node["fanins"])
-    return levels
-
-
-def detect_ppg(circuit: Dict) -> str:
-    cone = extract_cone(circuit, "lsb")
-    for node in cone["nodes"]:
-        fanins = node.get("fanins", [])
-        if node["op"] != "XOR" or len(fanins) != 2:
+        raise ValueError(stage)
+    depth: Dict[int, int] = {}
+    q = deque()
+    for r in roots:
+        v = outs[r] >> 1
+        if v not in depth:
+            depth[v] = 1
+            q.append(v)
+    while q:
+        v = q.popleft()
+        d = depth[v]
+        if max_depth is not None and d >= max_depth:
             continue
-        parents = [cone["nodes"][p] for p in fanins]
-        has_multiplier_pi = any(p["op"] == "PI" and str(p.get("role", "")).startswith("b") for p in parents)
-        all_multiplier_or_boundary = all(
-            (p["op"] == "PI" and str(p.get("role", "")).startswith("b")) or p["op"] == "CONST0"
-            for p in parents
-        )
-        if has_multiplier_pi and all_multiplier_or_boundary:
-            return "BP"
-    return "SP"
+        fi = _fanins(net, v)
+        if fi is None:
+            continue
+        for lit in fi:
+            u = lit >> 1
+            if u not in depth:
+                depth[u] = d + 1
+                q.append(u)
+    keep = sorted(v for v in depth if v != 0)  # drop constant node
+    local = {v: i for i, v in enumerate(keep)}
+    nodes = []
+    for v in keep:
+        fi = _fanins(net, v)
+        inside = fi is not None and all((lit >> 1) in local or (lit >> 1) == 0 for lit in fi)
+        if fi is None or not inside:
+            nodes.append({"var": v, "kind": "pi", "fanins": []})
+        else:
+            nodes.append({"var": v, "kind": "and", "fanins": [(local[lit >> 1], lit & 1) for lit in fi if (lit >> 1) != 0]})
+    pos = []
+    for r in roots:
+        lit = outs[r]
+        if (lit >> 1) == 0:
+            continue
+        pos.append(len(nodes))
+        nodes.append({"var": -1, "kind": "po", "fanins": [(local[lit >> 1], lit & 1)]})
+    return {"nodes": nodes, "pos": pos, "stage": stage, "width": width}
 
 
-def _eval_node(nodes: Sequence[Dict], node_id: int, assignment: Dict[int, int], memo: Dict[int, int]) -> int:
-    if node_id in memo:
-        return memo[node_id]
-    node = nodes[node_id]
-    fanins = node.get("fanins", [])
-    if node["op"] == "CONST0":
-        value = 0
-    elif node["op"] == "PI":
-        value = assignment.get(node_id, 0)
-    elif node_id in assignment:
-        value = assignment[node_id]
-    elif node["op"] == "AND":
-        value = 1
-        for src in fanins:
-            value &= _eval_node(nodes, src, assignment, memo)
-    elif node["op"] == "XOR":
-        value = 0
-        for src in fanins:
-            value ^= _eval_node(nodes, src, assignment, memo)
-    elif node["op"] == "MAJ":
-        value = 1 if sum(_eval_node(nodes, src, assignment, memo) for src in fanins) >= 2 else 0
-    else:
-        value = 0
-    memo[node_id] = value
-    return value
+# ----------------------------------------------------------------------------
+# PPG analysis (Sec. 3.1)
+# ----------------------------------------------------------------------------
+
+def detect_ppg(net: Dict) -> str:
+    """Booth (BP) vs simple (SP) partial products from the LSB-cone slice
+    of support-size-2 nodes."""
+    cone = extract_cone(net, "lsb")
+    n = net["n_pi"] // 2
+    nodes = cone["nodes"]
+    supp: List[int] = [0] * len(nodes)
+    slice_level: List[int] = [0] * len(nodes)
+    max_level = 0
+    same_operand_pair = False
+    for i, nd in enumerate(nodes):
+        if nd["kind"] == "pi":
+            v = nd["var"]
+            supp[i] = (1 << (v - 1)) if 1 <= v <= 2 * n else 0
+            continue
+        if nd["kind"] != "and":
+            continue
+        s = 0
+        for j, _ in nd["fanins"]:
+            s |= supp[j]
+        supp[i] = s
+        if bin(s).count("1") == 2:
+            lvl = 1 + max((slice_level[j] for j, _ in nd["fanins"]), default=0)
+            slice_level[i] = lvl
+            max_level = max(max_level, lvl)
+            lo = s & ((1 << n) - 1)
+            if lo == 0 or lo == s:
+                same_operand_pair = True
+    return "BP" if (max_level >= 2 or same_operand_pair) else "SP"
 
 
-def _truth_table(nodes: Sequence[Dict], root: int, leaves: Tuple[int, ...]) -> Tuple[int, ...]:
+# ----------------------------------------------------------------------------
+# Word-level features: cut enumeration + NPN matching (Sec. 3.2, App. A)
+# ----------------------------------------------------------------------------
+
+_PROJ = (0xAA, 0xCC, 0xF0)
+
+
+@lru_cache(maxsize=None)
+def _remap(mapping: Tuple[int, ...]) -> Tuple[int, ...]:
+    """Table translating an 8-bit truth table over len(mapping) ordered inputs
+    to the positions given by mapping (inputs keep their relative order)."""
     table = []
-    for bits in product([0, 1], repeat=len(leaves)):
-        assignment = dict(zip(leaves, bits))
-        table.append(_eval_node(nodes, root, assignment, {}))
+    for tt in range(256):
+        new = 0
+        for x in range(8):
+            src = 0
+            for i, p in enumerate(mapping):
+                if (x >> p) & 1:
+                    src |= 1 << i
+            if (tt >> src) & 1:
+                new |= 1 << x
+        table.append(new)
     return tuple(table)
 
 
-def _classify_truth(table: Tuple[int, ...], arity: int) -> str | None:
-    xor_tt = tuple(sum(bits) % 2 for bits in product([0, 1], repeat=arity))
-    if table == xor_tt or table == tuple(1 - x for x in xor_tt):
-        return "xor"
-    if arity == 2:
-        and_tt = tuple(1 if sum(bits) == 2 else 0 for bits in product([0, 1], repeat=arity))
-        if table == and_tt or table == tuple(1 - x for x in and_tt):
-            return "maj"
-    if arity == 3:
-        maj_tt = tuple(1 if sum(bits) >= 2 else 0 for bits in product([0, 1], repeat=arity))
-        if table == maj_tt or table == tuple(1 - x for x in maj_tt):
-            return "maj"
-    return None
+def _npn_sets():
+    def tt_of(fn, k):
+        t = 0
+        for x in range(8):
+            bits = [(x >> i) & 1 for i in range(3)]
+            if fn(*bits[:k]):
+                t |= 1 << x
+        return t
+
+    xor2 = {tt_of(lambda a, b: a ^ b, 2), tt_of(lambda a, b: 1 - (a ^ b), 2)}
+    xor3 = {tt_of(lambda a, b, c: a ^ b ^ c, 3), tt_of(lambda a, b, c: 1 - (a ^ b ^ c), 3)}
+    and2 = set()
+    for na, nb, no in product((0, 1), repeat=3):
+        and2.add(tt_of(lambda a, b: ((a ^ na) & (b ^ nb)) ^ no, 2))
+    maj3 = set()
+    for na, nb, nc, no in product((0, 1), repeat=4):
+        maj3.add(tt_of(lambda a, b, c: (1 if (a ^ na) + (b ^ nb) + (c ^ nc) >= 2 else 0) ^ no, 3))
+    return frozenset(xor2), frozenset(xor3), frozenset(and2), frozenset(maj3)
 
 
-def _small_cuts(nodes: Sequence[Dict], root: int, memo: Dict[int, Set[FrozenSet[int]]], max_size: int = 3) -> Set[FrozenSet[int]]:
-    if root in memo:
-        return memo[root]
-    node = nodes[root]
-    if node["op"] in {"PI", "CONST0"} or not node.get("fanins"):
-        memo[root] = {frozenset([root])}
-        return memo[root]
-    cuts: Set[FrozenSet[int]] = {frozenset([root])}
-    fanin_cuts = [_small_cuts(nodes, src, memo, max_size) for src in node.get("fanins", [])]
-    for combo in product(*fanin_cuts):
-        merged = frozenset().union(*combo)
-        if len(merged) <= max_size:
-            cuts.add(merged)
-    memo[root] = cuts
+XOR2_TT, XOR3_TT, AND2_TT, MAJ3_TT = _npn_sets()
+
+
+def _enumerate_cuts(nodes: Sequence[Dict]) -> List[List[Tuple[Tuple[int, ...], int]]]:
+    cuts: List[List[Tuple[Tuple[int, ...], int]]] = []
+    for i, nd in enumerate(nodes):
+        triv = ((i,), 0xAA)
+        if nd["kind"] != "and" or len(nd["fanins"]) != 2:
+            cuts.append([triv])
+            continue
+        (f0, i0), (f1, i1) = nd["fanins"]
+        m0 = 0xFF if i0 else 0
+        m1 = 0xFF if i1 else 0
+        seen: Dict[Tuple[int, ...], int] = {}
+        for l0, t0 in cuts[f0]:
+            for l1, t1 in cuts[f1]:
+                if l0 == l1:
+                    leaves = l0
+                else:
+                    s = set(l0)
+                    s.update(l1)
+                    if len(s) > 3:
+                        continue
+                    leaves = tuple(sorted(s))
+                if leaves in seen:
+                    continue
+                if leaves != l0:
+                    t0m = _remap(tuple(leaves.index(x) for x in l0))[t0]
+                else:
+                    t0m = t0
+                if leaves != l1:
+                    t1m = _remap(tuple(leaves.index(x) for x in l1))[t1]
+                else:
+                    t1m = t1
+                seen[leaves] = (t0m ^ m0) & (t1m ^ m1)
+        found = sorted(seen.items(), key=lambda kv: len(kv[0]))[:MAX_CUTS]
+        cuts.append([triv] + found)
     return cuts
 
 
-def _covered_nodes(nodes: Sequence[Dict], root: int, leaves: Set[int]) -> Set[int]:
-    covered: Set[int] = set()
+def _covered(nodes: Sequence[Dict], root: int, leaves: Set[int]) -> Set[int]:
+    out: Set[int] = set()
     stack = [root]
     while stack:
-        idx = stack.pop()
-        if idx in covered or idx in leaves:
+        v = stack.pop()
+        if v in out or v in leaves:
             continue
-        covered.add(idx)
-        stack.extend(nodes[idx].get("fanins", []))
-    return covered
+        out.add(v)
+        stack.extend(j for j, _ in nodes[v]["fanins"])
+    return out
 
 
-def _primitive_flags(nodes: Sequence[Dict]) -> Tuple[Set[int], Set[int], Set[int], Set[int], Set[int]]:
-    candidates: Dict[Tuple[int, ...], Dict[str, List[int]]] = defaultdict(lambda: {"xor": [], "maj": []})
-    cut_memo: Dict[int, Set[FrozenSet[int]]] = {}
-    for node in nodes:
-        idx = node["id"]
-        if node["op"] in {"PI", "CONST0"}:
+def word_level_annotation(cone: Dict) -> Dict[str, Set[int]]:
+    nodes = cone["nodes"]
+    cuts = _enumerate_cuts(nodes)
+    fanouts: List[List[int]] = [[] for _ in nodes]
+    for i, nd in enumerate(nodes):
+        for j, _ in nd["fanins"]:
+            fanouts[j].append(i)
+    by_leaves: Dict[Tuple[int, ...], Dict[str, List[int]]] = {}
+    xor_roots: Set[int] = set()
+    maj3_roots: Set[int] = set()
+    for i, nd in enumerate(nodes):
+        if nd["kind"] != "and":
             continue
-        for cut in _small_cuts(nodes, idx, cut_memo):
-            leaves = tuple(sorted(cut))
-            if not (2 <= len(leaves) <= 3) or idx in cut:
+        for leaves, tt in cuts[i][1:]:
+            k = len(leaves)
+            if k == 2:
+                if tt in XOR2_TT:
+                    kind = "xor"
+                elif tt in AND2_TT:
+                    kind = "and2"
+                else:
+                    continue
+            elif k == 3:
+                if tt in XOR3_TT:
+                    kind = "xor"
+                elif tt in MAJ3_TT:
+                    kind = "maj"
+                else:
+                    continue
+            else:
                 continue
-            kind = _classify_truth(_truth_table(nodes, idx, leaves), len(leaves))
-            if kind is None:
-                continue
-            candidates[leaves][kind].append(idx)
-
-    ha_nodes, fa_nodes, maj_roots = set(), set(), set()
-    xor_roots = {idx for groups in candidates.values() for idx in groups["xor"]}
-    for leaves, groups in candidates.items():
-        maj_roots.update(groups["maj"])
-        if not groups["xor"] or not groups["maj"]:
+            by_leaves.setdefault(leaves, {}).setdefault(kind, []).append(i)
+            if kind == "xor":
+                xor_roots.add(i)
+            elif kind == "maj":
+                maj3_roots.add(i)
+    ha: Set[int] = set()
+    fa: Set[int] = set()
+    maj_roots: Set[int] = set(maj3_roots)
+    xor_cover: Dict[int, Set[int]] = {}
+    for leaves, groups in by_leaves.items():
+        lv = set(leaves)
+        if len(leaves) == 3 and "xor" in groups and "maj" in groups:
+            for r in groups["xor"] + groups["maj"]:
+                fa |= _covered(nodes, r, lv)
+        elif len(leaves) == 2 and "xor" in groups and "and2" in groups:
+            for s in groups["xor"]:
+                inner = _covered(nodes, s, lv)
+                xor_cover[s] = inner
+                for c in groups["and2"]:
+                    # A carry must be a separate signal: not an internal node
+                    # of the XOR implementation unless it also feeds other logic.
+                    if c in inner and all(o in inner for o in fanouts[c]):
+                        continue
+                    ha |= inner | {c}
+                    maj_roots.add(c)
+    xor_nodes: Set[int] = set()
+    for r in xor_roots:
+        if r in ha or r in fa:
             continue
-        roots = set(groups["xor"] + groups["maj"])
-        covered = set(roots)
-        for root in roots:
-            covered |= _covered_nodes(nodes, root, set(leaves))
-        if len(leaves) == 2:
-            ha_nodes |= covered
-        elif len(leaves) == 3:
-            fa_nodes |= covered
-    xor_remaining = xor_roots - ha_nodes - fa_nodes
-    and_remaining = {n["id"] for n in nodes if n["op"] == "AND"} - ha_nodes - fa_nodes
-    return ha_nodes, fa_nodes, xor_remaining, and_remaining, maj_roots
+        leaves_r = None
+        for leaves, tt in cuts[r][1:]:
+            if len(leaves) >= 2 and (tt in XOR2_TT or tt in XOR3_TT):
+                leaves_r = set(leaves)
+                break
+        xor_nodes |= _covered(nodes, r, leaves_r) if leaves_r else {r}
+    xor_nodes -= ha | fa
+    and_nodes = {i for i, nd in enumerate(nodes) if nd["kind"] == "and"} - ha - fa - xor_nodes
+    return {"ha": ha, "fa": fa, "xor": xor_nodes, "and": and_nodes, "maj_root": maj_roots, "xor_root": xor_roots}
 
 
-def graph_features(cone: Dict, use_word_features: bool = True) -> Dict:
+# ----------------------------------------------------------------------------
+# graph features
+# ----------------------------------------------------------------------------
+
+def _clustering(n: int, edges: Sequence[Tuple[int, int]]) -> float:
+    nbr: List[Set[int]] = [set() for _ in range(n)]
+    for s, d in edges:
+        if s != d:
+            nbr[s].add(d)
+            nbr[d].add(s)
+    total = 0.0
+    for v in range(n):
+        k = len(nbr[v])
+        if k < 2:
+            continue
+        nb = nbr[v]
+        links = sum(1 for u in nb for w in nbr[u] if w in nb) / 2
+        total += links / (k * (k - 1) / 2)
+    return total / max(1, n)
+
+
+def graph_features(cone: Dict, use_word_features: bool) -> Dict:
+    """Node feature matrix (uint8, row-major), directed edges and graph stats."""
     nodes = cone["nodes"]
     n = len(nodes)
-    edges: List[Tuple[int, int]] = []
-    indeg = [0] * n
+    src = array("i")
+    dst = array("i")
+    for i, nd in enumerate(nodes):
+        for j, _ in nd["fanins"]:
+            src.append(j)
+            dst.append(i)
+    ann = word_level_annotation(cone) if use_word_features else None
+    dim = WORD_DIM if use_word_features else BASIC_DIM
+    x = bytearray(n * dim)
+    for i, nd in enumerate(nodes):
+        o = i * dim
+        fi = nd["fanins"]
+        x[o] = fi[0][1] if len(fi) > 0 else 0
+        x[o + 1] = fi[1][1] if len(fi) > 1 else 0
+        kind = nd["kind"]
+        x[o + 2] = kind == "pi"
+        x[o + 3] = kind == "po"
+        x[o + 4] = kind == "and"
+        if use_word_features:
+            x[o + 5] = i in ann["ha"]
+            x[o + 6] = i in ann["fa"]
+            x[o + 7] = i in ann["xor"]
+            x[o + 8] = i in ann["and"]
+            x[o + 9] = i in ann["maj_root"]
+            x[o + 10] = i in ann["xor_root"]
+    n_in = sum(1 for nd in nodes if nd["kind"] == "pi")
+    n_gate = sum(1 for nd in nodes if nd["kind"] == "and")
+    e = len(src)
+    edges = list(zip(src, dst))
+    density = e / max(1.0, n * (n - 1))
+    clust = _clustering(n, edges)
+    avg_deg = 2.0 * e / max(1, n)
     outdeg = [0] * n
-    for node in nodes:
-        for src in node.get("fanins", []):
-            edges.append((src, node["id"]))
-            outdeg[src] += 1
-            indeg[node["id"]] += 1
-    ha, fa, xor_rem, and_rem, maj_roots = _primitive_flags(nodes) if use_word_features else (set(), set(), set(), set(), set())
-    outputs = set(cone.get("outputs", []))
-    levels = _levels(nodes)
-    supports = _support_sets(nodes)
-    x = []
-    for node in nodes:
-        idx = node["id"]
-        fanins = node.get("fanins", [])
-        inv = node.get("inv", [0, 0])
-        row = [
-            1.0 if node["op"] == "PI" else 0.0,
-            1.0 if idx in outputs else 0.0,
-            1.0 if node["op"] not in {"PI", "CONST0"} and idx not in outputs else 0.0,
-            float(inv[0]) if len(inv) > 0 else 0.0,
-            float(inv[1]) if len(inv) > 1 else 0.0,
-            1.0 if use_word_features and idx in ha else 0.0,
-            1.0 if use_word_features and idx in fa else 0.0,
-            1.0 if use_word_features and idx in xor_rem else 0.0,
-            1.0 if use_word_features and idx in and_rem else 0.0,
-            1.0 if use_word_features and idx in maj_roots else 0.0,
-            1.0 if use_word_features and node["op"] == "XOR" else 0.0,
-            min(levels[idx] / 32.0, 1.0),
-            min(len(supports[idx]) / 16.0, 1.0),
-            min(indeg[idx] / 4.0, 1.0),
-            min(outdeg[idx] / 8.0, 1.0),
-        ]
-        x.append(row)
-    density = len(edges) / max(1.0, n * max(n - 1, 1))
-    avg_degree = sum(indeg) / max(1, n)
-    clustering_proxy = sum(1 for d in outdeg if d > 1) / max(1, n)
-    support_sizes = [len(s) for s in supports]
-    mean_support = sum(support_sizes) / max(1, n)
-    wide_support_frac = sum(1 for s in support_sizes if s >= 4) / max(1, n)
-    mean_level = sum(levels) / max(1, n)
-    fanout_branch_frac = sum(1 for d in outdeg if d >= 2) / max(1, n)
-    pi_frac = sum(1 for z in nodes if z["op"] == "PI") / max(1, n)
-    op_frac = {
-        op: sum(1 for z in nodes if z["op"] == op) / max(1, n)
-        for op in ["AND", "XOR", "MAJ", "CONST0"]
-    }
-    outdeg_hist = [sum(1 for d in outdeg if d == bucket) / max(1, n) for bucket in [0, 1, 2, 3]]
-    high_fanout_frac = sum(1 for d in outdeg if d >= 4) / max(1, n)
-    indeg_hist = [sum(1 for d in indeg if d == bucket) / max(1, n) for bucket in [0, 1, 2, 3]]
-    low_level_frac = sum(1 for level in levels if level <= 4) / max(1, n)
-    mid_level_frac = sum(1 for level in levels if 5 <= level <= 12) / max(1, n)
-    high_level_frac = sum(1 for level in levels if level > 12) / max(1, n)
-    graph_attr = [
-        len([z for z in nodes if z["op"] == "PI"]) / 64.0,
-        n / 2000.0,
-        density,
-        clustering_proxy,
-        avg_degree / 4.0,
-        max(levels) / 64.0,
-        pi_frac,
-        len(ha) / max(1, n),
-        len(fa) / max(1, n),
-        len(xor_rem) / max(1, n),
-        len(and_rem) / max(1, n),
-        len(maj_roots) / max(1, n),
-        mean_support / 32.0,
-        wide_support_frac,
-        mean_level / 64.0,
-        fanout_branch_frac,
-        op_frac["AND"],
-        op_frac["XOR"],
-        op_frac["MAJ"],
-        op_frac["CONST0"],
-        *outdeg_hist,
-        high_fanout_frac,
-        *indeg_hist,
-        low_level_frac,
-        mid_level_frac,
-        high_level_frac,
-    ]
-    return {"x": x, "edges": edges, "graph_attr": graph_attr, "max_level": max(levels) if levels else 0}
-
-
-def featurize_circuit(circuit: Dict, use_cones: bool = True, use_word_features: bool = True) -> Dict:
-    lsb_cone = extract_cone(circuit, "lsb" if use_cones else "full")
-    msb_cone = extract_cone(circuit, "msb" if use_cones else "full")
+    for s in src:
+        outdeg[s] += 1
+    in_fanout = [outdeg[i] for i, nd in enumerate(nodes) if nd["kind"] == "pi"]
     return {
-        "arch": f"{circuit['ppg']}_{circuit['ppa']}_{circuit['fsa']}",
-        "ppg": detect_ppg(circuit),
-        "true_ppg": circuit["ppg"],
-        "ppa": circuit["ppa"],
-        "fsa": circuit["fsa"],
-        "width": circuit["width"],
-        "optimize": circuit.get("optimize", ""),
-        "ppa_graph": graph_features(lsb_cone, use_word_features),
-        "fsa_graph": graph_features(msb_cone, use_word_features),
+        "n": n,
+        "dim": dim,
+        "x": bytes(x),
+        "src": src,
+        "dst": dst,
+        "n_inputs": n_in,
+        "n_gates": n_gate,
+        # Table 2 graph-level structure features, scaled to O(1):
+        # input count, gate count, density, clustering coefficient
+        "stats": [
+            math.log1p(n_in) / 8.0,
+            math.log1p(n_gate) / 10.0,
+            -math.log10(density + 1e-12) / 6.0,
+            clust,
+        ],
+        # Eq. 7 summaries: f_graph = (density, clustering, average degree),
+        # f_fan = fan-in statistics of the cut (cut input count, mean input fan-out)
+        "f_graph": [-math.log10(density + 1e-12) / 6.0, clust, avg_deg / 4.0],
+        "f_fan": [math.log1p(n_in) / 8.0, (sum(in_fanout) / max(1, len(in_fanout))) / 4.0],
     }
+
+
+def featurize(rec: Dict, use_cones: bool = True, use_word_features: bool = True) -> Dict:
+    """Features for one benchmark record (netlist in rec["netlist"])."""
+    net = rec["netlist"]
+    width = net["n_pi"] // 2
+    levels = logic_levels(net)
+    depth = max(levels[o >> 1] for o in net["outputs"])
+    if use_cones:
+        ppa_graph = graph_features(extract_cone(net, "lsb"), use_word_features)
+        fsa_graph = graph_features(extract_cone(net, "msb"), use_word_features)
+    else:
+        full = graph_features(extract_cone(net, "full"), use_word_features)
+        ppa_graph = fsa_graph = full
+    out = {
+        "case_id": rec["case_id"],
+        "width": width,
+        "optimize": rec["optimize"],
+        "ppg_analysis": detect_ppg(net),
+        "ppa_graph": ppa_graph,
+        "fsa_graph": fsa_graph,
+        "shared_graph": not use_cones,
+        "f_level": depth / (2.0 * width),
+    }
+    for key in ("ppg", "ppa", "fsa"):
+        if key in rec:
+            out[key] = rec[key]
+    return out

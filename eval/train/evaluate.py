@@ -1,202 +1,145 @@
-"""Visible train-slice scorer for multiplier architecture inference artifacts.
+"""Visible development-slice scorer for multiplier architecture inference.
 
-This evaluator consumes method output artifacts only.  It does not import from
-method/ and does not regenerate predictions.
+Same interface and rules as the hidden test: every directory results/<method>/
+is a method whose predictions.jsonl holds
+
+    {"case_id": str, "ppg": str, "ppa": str, "fsa_top3": [str, ...]}
+
+Development cases and their answers: eval/train/dev_answers.json (public).
+Every development case is scored (missing = wrong); rows for the public test
+cases are ignored; duplicate / unknown ids or impossible labels fail the run,
+and a failed run gets 0.0 in every metric.
+
+Writes scoring/scores_train.json.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import lzma
+import os
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
-from typing import Dict, Iterable, List, Sequence
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+
+PPG_SET = {"SP", "BP"}
+PPA_SET = {"AR", "WT", "DT", "4to2", "CWT"}
+FSA_SET = {"RC", "CK", "CL", "SE", "BK", "SK", "KS", "LF", "HCA"}
+
+ARCH_METRICS = [
+    "ppg_top1_accuracy",
+    "ppa_top1_accuracy",
+    "fsa_top1_accuracy",
+    "fsa_top2_accuracy",
+    "fsa_top3_accuracy",
+    "fsa_mean_reciprocal_rank",
+    "architecture_top1_accuracy",
+    "architecture_class_macro_accuracy",
+]
+VERIF_METRICS = ["template_verification_success", "worst_group_template_success"]
 
 
-SLICE = "train"
-SPLIT_SALT = "multiplier-gym-architecture-split-v1"
+class Rejected(Exception):
+    pass
 
 
-def _read_jsonl(path: Path) -> List[Dict]:
-    with path.open() as f:
-        return [json.loads(line) for line in f if line.strip()]
+def other_split_ids():
+    path = ROOT / "data" / "benchmark" / "test.jsonl.xz"
+    if not path.exists():
+        return set()
+    with lzma.open(path, "rt") as f:
+        return {json.loads(line)["case_id"] for line in f if line.strip()}
 
 
-def _stable_text(parts: Sequence[object]) -> str:
-    return json.dumps(list(parts), sort_keys=True, separators=(",", ":"))
-
-
-def _digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def _case_key(row: Dict, fallback_index: int) -> str:
-    return _stable_text(
-        [
-            row.get("arch", ""),
-            row.get("width", ""),
-            row.get("optimize", ""),
-            row.get("true_ppg", ""),
-            row.get("true_ppa", ""),
-            row.get("true_fsa", ""),
-            fallback_index,
-        ]
-    )
-
-
-def _split_group_key(row: Dict) -> str:
-    return _stable_text(
-        [
-            row.get("width", ""),
-            row.get("optimize", ""),
-            row.get("true_ppg", ""),
-            row.get("true_ppa", ""),
-        ]
-    )
-
-
-def _slice_rows(rows: List[Dict]) -> List[Dict]:
-    grouped: Dict[str, List[tuple[int, Dict, str]]] = defaultdict(list)
-    for idx, row in enumerate(rows):
-        key = _case_key(row, idx)
-        split_hash = _digest(f"{SPLIT_SALT}|{key}")
-        grouped[_split_group_key(row)].append((idx, row, split_hash))
-
-    selected_indices = set()
-    for group_key in sorted(grouped):
-        ordered = sorted(grouped[group_key], key=lambda item: (item[2], _case_key(item[1], item[0])))
-        if len(ordered) == 1:
-            if int(ordered[0][2], 16) % 2 == 0:
-                selected_indices.add(ordered[0][0])
+def parse(path, answers, ignore):
+    if not path.is_file():
+        raise Rejected("no predictions.jsonl")
+    got = {}
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
             continue
-        midpoint = len(ordered) // 2
-        selected_indices.update(idx for idx, _, _ in ordered[:midpoint])
-    return [row for idx, row in enumerate(rows) if idx in selected_indices]
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            raise Rejected(f"line {n}: not JSON")
+        cid = row.get("case_id") if isinstance(row, dict) else None
+        if not isinstance(cid, str):
+            raise Rejected(f"line {n}: missing case_id")
+        if cid in ignore:
+            continue
+        if cid not in answers:
+            raise Rejected(f"line {n}: unknown case_id")
+        if cid in got:
+            raise Rejected(f"line {n}: duplicate case_id")
+        fsa = row.get("fsa_top3")
+        ok_fsa = isinstance(fsa, list) and 1 <= len(fsa) <= 3 and all(isinstance(v, str) and v in FSA_SET for v in fsa) and len(set(fsa)) == len(fsa)
+        if row.get("ppg") not in PPG_SET or row.get("ppa") not in PPA_SET or not ok_fsa:
+            raise Rejected(f"line {n}: invalid labels")
+        got[cid] = row
+    return got
 
 
-def _template_success(row: Dict) -> bool:
-    top3 = list(row["pred_fsa_top3"])[:3]
-    return row["pred_ppg"] == row["true_ppg"] and row["pred_ppa"] == row["true_ppa"] and row["true_fsa"] in top3
+def score(got, answers):
+    acc = defaultdict(list)
+    cls = defaultdict(list)
+    grp = defaultdict(list)
+    for cid, truth in answers.items():
+        row = got.get(cid)
+        if row is None:
+            ppg_ok = ppa_ok = False
+            rank = 0
+        else:
+            ppg_ok = row["ppg"] == truth["ppg"]
+            ppa_ok = row["ppa"] == truth["ppa"]
+            rank = row["fsa_top3"].index(truth["fsa"]) + 1 if truth["fsa"] in row["fsa_top3"] else 0
+        arch = ppg_ok and ppa_ok and rank == 1
+        tmpl = ppg_ok and ppa_ok and rank > 0
+        acc["ppg_top1_accuracy"].append(float(ppg_ok))
+        acc["ppa_top1_accuracy"].append(float(ppa_ok))
+        acc["fsa_top1_accuracy"].append(float(rank == 1))
+        acc["fsa_top2_accuracy"].append(float(rank in (1, 2)))
+        acc["fsa_top3_accuracy"].append(float(rank in (1, 2, 3)))
+        acc["fsa_mean_reciprocal_rank"].append(1.0 / rank if rank else 0.0)
+        acc["architecture_top1_accuracy"].append(float(arch))
+        acc["template_verification_success"].append(float(tmpl))
+        cls[(truth["ppg"], truth["ppa"], truth["fsa"])].append(float(arch))
+        grp[(truth["width"], truth["optimize"])].append(float(tmpl))
+    out = {k: mean(v) for k, v in acc.items()}
+    out["architecture_class_macro_accuracy"] = mean(mean(v) for v in cls.values())
+    out["worst_group_template_success"] = min(mean(v) for v in grp.values())
+    return out
 
 
-def _architecture_top1(row: Dict) -> bool:
-    return row["pred_ppg"] == row["true_ppg"] and row["pred_ppa"] == row["true_ppa"] and row["pred_fsa"] == row["true_fsa"]
-
-
-def _fsa_reciprocal_rank(row: Dict) -> float:
-    for rank, pred_fsa in enumerate(list(row["pred_fsa_top3"])[:3], start=1):
-        if pred_fsa == row["true_fsa"]:
-            return 1.0 / rank
-    return 0.0
-
-
-def _macro_group_mean(rows: List[Dict], value_fn) -> float:
-    grouped: Dict[str, List[float]] = defaultdict(list)
-    for row in rows:
-        grouped[_split_group_key(row)].append(float(value_fn(row)))
-    if not grouped:
-        return 0.0
-    return mean(mean(values) for values in grouped.values())
-
-
-def _worst_optimize_mean(rows: List[Dict], value_fn) -> float:
-    grouped: Dict[str, List[float]] = defaultdict(list)
-    for row in rows:
-        grouped[str(row.get("optimize", ""))].append(float(value_fn(row)))
-    if not grouped:
-        return 0.0
-    return min(mean(values) for values in grouped.values())
-
-
-def _metrics(rows: List[Dict]) -> Dict[str, float]:
-    if not rows:
-        return {
-            "ppg_top1_accuracy": 0.0,
-            "ppa_top1_accuracy": 0.0,
-            "fsa_top1_accuracy": 0.0,
-            "fsa_top2_accuracy": 0.0,
-            "fsa_top3_accuracy": 0.0,
-            "fsa_mean_reciprocal_rank": 0.0,
-            "architecture_top1_accuracy": 0.0,
-            "architecture_group_macro_accuracy": 0.0,
-            "template_verification_success": 0.0,
-            "worst_optimize_template_success": 0.0,
-            "evaluated_cases": 0.0,
-        }
-    return {
-        "ppg_top1_accuracy": mean(1.0 if r["pred_ppg"] == r["true_ppg"] else 0.0 for r in rows),
-        "ppa_top1_accuracy": mean(1.0 if r["pred_ppa"] == r["true_ppa"] else 0.0 for r in rows),
-        "fsa_top1_accuracy": mean(1.0 if r["pred_fsa"] == r["true_fsa"] else 0.0 for r in rows),
-        "fsa_top2_accuracy": mean(1.0 if r["true_fsa"] in list(r["pred_fsa_top3"])[:2] else 0.0 for r in rows),
-        "fsa_top3_accuracy": mean(1.0 if r["true_fsa"] in list(r["pred_fsa_top3"])[:3] else 0.0 for r in rows),
-        "fsa_mean_reciprocal_rank": mean(_fsa_reciprocal_rank(r) for r in rows),
-        "architecture_top1_accuracy": mean(1.0 if _architecture_top1(r) else 0.0 for r in rows),
-        "architecture_group_macro_accuracy": _macro_group_mean(rows, _architecture_top1),
-        "template_verification_success": mean(1.0 if _template_success(r) else 0.0 for r in rows),
-        "worst_optimize_template_success": _worst_optimize_mean(rows, _template_success),
-        "evaluated_cases": float(len(rows)),
-    }
-
-
-def _discover_prediction_files(results_root: Path) -> Iterable[Path]:
-    return sorted(results_root.glob("*/*predictions.jsonl"))
-
-
-def _score_methods(results_root: Path) -> Dict[str, Dict[str, float]]:
-    method_metrics: Dict[str, Dict[str, float]] = {}
-    method_paths: Dict[str, Path] = {}
-    for pred_path in _discover_prediction_files(results_root):
-        method_name = pred_path.parent.name
-        if method_name in method_metrics:
-            raise ValueError(f"duplicate prediction artifacts for method {method_name!r}: {method_paths[method_name]} and {pred_path}")
-        method_paths[method_name] = pred_path
-        method_metrics[method_name] = _metrics(_slice_rows(_read_jsonl(pred_path)))
-    return method_metrics
-
-
-def _format_scores(method_metrics: Dict[str, Dict[str, float]]) -> Dict:
-    experiments: Dict[str, Dict] = {
-        "architecture_inference_accuracy": {"results": {}},
-        "verification_proxy": {"results": {}},
-    }
-    for method_name in sorted(method_metrics):
-        metrics = method_metrics[method_name]
-        experiments["architecture_inference_accuracy"]["results"][method_name] = {
-            k: metrics[k]
-            for k in [
-                "ppg_top1_accuracy",
-                "ppa_top1_accuracy",
-                "fsa_top1_accuracy",
-                "fsa_top2_accuracy",
-                "fsa_top3_accuracy",
-                "fsa_mean_reciprocal_rank",
-                "architecture_top1_accuracy",
-                "architecture_group_macro_accuracy",
-                "evaluated_cases",
-            ]
-        }
-        experiments["verification_proxy"]["results"][method_name] = {
-            "template_verification_success": metrics["template_verification_success"],
-            "worst_optimize_template_success": metrics["worst_optimize_template_success"],
-            "evaluated_cases": metrics["evaluated_cases"],
-        }
-    return {"slice": SLICE, "experiments": experiments}
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--results-root", default="results")
-    parser.add_argument("--output", default="scoring/scores_train.json")
-    args = parser.parse_args()
-
-    out = _format_scores(_score_methods(Path(args.results_root)))
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w") as f:
-        json.dump(out, f, indent=2, sort_keys=True)
-    print(json.dumps(out, indent=2, sort_keys=True))
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results-root", default=str(ROOT / "results"))
+    ap.add_argument("--output", default=str(ROOT / "scoring" / "scores_train.json"))
+    args = ap.parse_args()
+    answers = json.loads((HERE / "dev_answers.json").read_text())
+    ignore = other_split_ids()
+    root = Path(args.results_root)
+    names = sorted(p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")) if root.is_dir() else []
+    result = {"slice": "train", "experiments": {"architecture_inference_accuracy": {"results": {}}, "verification_proxy": {"results": {}}}}
+    for name in names:
+        try:
+            got = parse(root / name / "predictions.jsonl", answers, ignore)
+            m = score(got, answers)
+            print(f"[dev] {name}: {len(got)}/{len(answers)} development cases predicted")
+        except Exception as exc:
+            print(f"[dev] {name}: FAILED ({exc}); worst value in every metric")
+            m = {k: 0.0 for k in ARCH_METRICS + VERIF_METRICS}
+        result["experiments"]["architecture_inference_accuracy"]["results"][name] = {k: m[k] for k in ARCH_METRICS}
+        result["experiments"]["verification_proxy"]["results"][name] = {k: m[k] for k in VERIF_METRICS}
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(json.dumps(result, indent=2, sort_keys=True))
+    os.replace(tmp, out)
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

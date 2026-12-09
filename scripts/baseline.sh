@@ -1,34 +1,36 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Run a baseline or ablation and write results/<name>/predictions.jsonl.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+#   full_graph_baseline      paper's conventional baseline: whole netlist, basic
+#                            AIG node features, same model and training budget
+#   reveal_no_cone_extraction ablation: whole netlist, word-level features
+#   reveal_no_word_features  ablation: critical cones, basic node features
+#   structural_knn           simple non-learned baseline: nearest training
+#                            netlist on global statistics
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh <name>     (env: SEED, EPOCHS, RESULTS_DIR)
 
 set -e
 
 cd /home/user
 
-NAME="${1:-baseline_full_graph}"
-EPOCHS="${EPOCHS:-8}"
+NAME="${1:-full_graph_baseline}"
+SEED="${SEED:-0}"
+EPOCHS="${EPOCHS:-200}"
+RESULTS_DIR="${RESULTS_DIR:-results}"
 
 case "$NAME" in
-  baseline_full_graph|full_graph_baseline)
-    python -m baseline.full_graph_sage --name full_graph_baseline --epochs "$EPOCHS" --no-cones --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
+  full_graph_baseline)
+    python -m baseline.full_graph_sage --name full_graph_baseline --seed "$SEED" --epochs "$EPOCHS" --results-dir "$RESULTS_DIR"
     ;;
-  reveal_no_cone|reveal_no_cone_extraction)
-    python -m method.train --name reveal_no_cone_extraction --epochs "$EPOCHS" --no-cones --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
+  reveal_no_cone_extraction)
+    python -m method.train --name reveal_no_cone_extraction --no-cones --seed "$SEED" --epochs "$EPOCHS" --results-dir "$RESULTS_DIR"
     ;;
   reveal_no_word_features)
-    python -m method.train --name reveal_no_word_features --epochs "$EPOCHS" --no-word-features --hidden "${HIDDEN:-48}" --train-widths "${TRAIN_WIDTHS:-8,10,12}" --test-widths "${TEST_WIDTHS:-14,16}" --optimizations "${OPTIMIZATIONS:-dc2,resyn3}" --results-dir results
+    python -m method.train --name reveal_no_word_features --no-word-features --seed "$SEED" --epochs "$EPOCHS" --results-dir "$RESULTS_DIR"
+    ;;
+  structural_knn)
+    python -m baseline.structural_knn --name structural_knn --results-dir "$RESULTS_DIR"
     ;;
   *)
     echo "Unknown baseline/ablation: $NAME" >&2
@@ -37,5 +39,5 @@ case "$NAME" in
 esac
 
 if [ "${EVALUATE_AFTER_RUN:-1}" = "1" ]; then
-  bash scripts/evaluate.sh results
+  bash scripts/evaluate.sh
 fi

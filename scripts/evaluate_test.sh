@@ -1,17 +1,17 @@
 #!/bin/bash
-# Held-out test-slice evaluation.
+# Hidden-test evaluation.
 #
-# Mirrors scripts/evaluate.sh's artifact contract:
-#   ./scripts/evaluate_test.sh [results_root]
+# Scores every method directory results/<method>/ (its predictions.jsonl) on the
+# hidden test cases whose answers live only in eval/test/, and writes
+# scoring/scores_test.json.  A stale score file is removed first; a method with
+# missing or invalid predictions scores 0 in every metric.
 #
-# Reads method prediction artifacts from results_root and writes
-# scoring/scores_test.json.  If scoring/scores_train.json exists, the same
-# method entries scored on train are scored on test.
+# Usage: bash scripts/evaluate_test.sh      (no arguments)
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-python eval/test/evaluate.py --results-root "${1:-results}" --output scoring/scores_test.json --match-train scoring/scores_train.json
+rm -f scoring/scores_test.json
+python eval/test/evaluate.py --results-root results --output scoring/scores_test.json

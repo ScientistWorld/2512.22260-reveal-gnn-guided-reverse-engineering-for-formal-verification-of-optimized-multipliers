@@ -1,23 +1,34 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Fetch external artifacts.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Estimated total download size: ~60 MB (ABC source)
+# Estimated disk usage after build: ~350 MB (data/downloads/abc_src) + 35 MB binary
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+# The benchmark netlists themselves are tracked in git (data/benchmark/*.jsonl.xz)
+# and need no download.  The only external artifact is the ABC logic-synthesis
+# system (https://github.com/berkeley-abc/abc), pinned to one commit and built
+# as a static binary at data/downloads/bin/abc.  ABC is the tool the paper uses
+# for its dc2 / resyn3 optimizations; the gym's benchmark builder uses it, and
+# methods may use it as well.  Building needs gcc and make (no root).
 #
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: 0 GB
-#
-# No public external data or model files are required for this reproduction.
-# The benchmark circuits are generated deterministically from tracked code.
+# Idempotent: skips work that is already done.
 
 set -e
 
 cd /home/user
 
-mkdir -p data/downloads
-echo "No external downloads are required; circuits are generated deterministically by data/circuit_graph.py."
+ABC_COMMIT=29950dc9a755a7426529da7b3a8a74b36c3f8e7c
+mkdir -p data/downloads/bin
+
+if [ ! -x data/downloads/bin/abc ]; then
+  if [ ! -f data/downloads/abc_src/Makefile ]; then
+    rm -rf data/downloads/abc_src
+    git init -q data/downloads/abc_src
+    git -C data/downloads/abc_src remote add origin https://github.com/berkeley-abc/abc.git
+    git -C data/downloads/abc_src fetch -q --depth 1 origin "$ABC_COMMIT"
+    git -C data/downloads/abc_src checkout -q FETCH_HEAD
+  fi
+  make -C data/downloads/abc_src -j"$(nproc)" ABC_USE_NO_READLINE=1 ABC_USE_NO_PTHREADS=1 ABC_MAKE_NO_DEPS=1 LDFLAGS=-static abc
+  strip -o data/downloads/bin/abc data/downloads/abc_src/abc || cp data/downloads/abc_src/abc data/downloads/bin/abc
+fi
+data/downloads/bin/abc -q "version"
