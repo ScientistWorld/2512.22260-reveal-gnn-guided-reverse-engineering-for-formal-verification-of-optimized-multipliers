@@ -1,0 +1,3782 @@
+{
+ "ts009d7d29057fcf": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts00a26fa2e2df1a": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts0206bd1789f113": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts0264b2e3ee398b": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts02707b837aa46f": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts02bdc3386e330d": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts033abd6359d253": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts033c21bb02f1b4": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts034f8eccee860a": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts04670b5cea06e4": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts04985b5684dfd0": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts04d0466aabb760": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts05d0ff12b8916c": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts05ede9d6c91617": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts065606701b5b2d": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts06aa87c547ed59": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts07f6848d65a669": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts08d001af1f45f4": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts08e6bb2c91756a": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts09ec63389c508a": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts09fe94011231c0": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts0a3c41920e0c51": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts0a589db72b7e74": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts0bb9b4bde7e0e8": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts0bc3eed2df0723": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts0c3ea2411c9924": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts0d78c2c1674247": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts0dd17033495a0a": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts0e020571047c3a": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts0e27d21130a82f": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts0e6729f2c38a04": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts0ed574ec045dc9": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts0f6afaa7e36268": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts0f75dd43c7a384": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts0fb00c1202d778": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts0fbe0ea03c6ba9": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts1048f9b096755b": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts1061d1330deb92": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts109e820c43bc5e": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts10f0af32437c1a": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts110707894a42f4": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts110fd6c76c1ee0": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts112dacfb9359ca": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts11418489f6b3f8": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts1197b44c7f2b7c": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts11c99d7d241e93": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts12fdc1e59fb336": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts13a1a8cde0c5e7": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts1517bf84b824d1": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts153a8543fab642": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts15573f7c6247b2": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts1596bcf53c8c16": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts159fb51714506b": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts15d4e60225c0d8": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts167c0fbebd7bb5": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts168ddb880c0517": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts16d654d50d8e6c": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts1719431762b50e": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts171ef3136b1565": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts175d5bd2512fed": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts179783f37875d3": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts1947a76d372fd8": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts199f5ac72214e2": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts1a37c21f613bf4": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts1a71393ee6d631": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts1b41535b2531a3": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts1b553f301a79da": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts1be89f918eea77": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts1cc348c33aeef8": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts1d815e036dea86": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts1d908cac1675da": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts1d94b8c5223808": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts1eb465fb2e6907": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts1f8f18b6927aa8": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts20f80d9d44a2dd": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts2142ef606b6b8a": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts21b1e609db5360": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts21d1f8242a3326": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts22ace042067804": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts22cad9d3e0a206": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts23f2269171afb4": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts241677a587010e": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts242d4397311986": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts244c26724a07b6": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts24bbeeec8b1c27": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts24cd824505dfd2": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts24ec331621e66a": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts256a14ed886b99": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts25b4660ed785a6": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts25cc8ab0592b88": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts25f0d884184aa3": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts26076437c9feef": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts26b9045eadaf7d": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts277631dcc79261": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts27919cf2716642": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts27a9735832df39": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts27be5b9b66ea8a": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts27f5b8978b231f": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts281495f58d67ef": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2840ad8e7bb790": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts28c215d8b91941": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts2901580f7f756b": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts29720a03dd3432": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts29e583629e718b": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts2a08fd18e6765a": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts2ab35d458e049b": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts2ac2495875a13b": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts2ad63f28e35e72": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts2b71ce4648e017": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2bb0f9f5ee709d": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts2bcb5895b07022": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2bdeb32e84a1ef": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2c2a6acd91a263": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2c2eeefd00ea99": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts2c67114478f17c": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts2c68b108fe0622": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts2cc27e7edf22aa": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts2cf39a09a4eda0": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts2cfcc1f77bfa73": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts2d0f494fe0d487": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts2d127a11e88f4b": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts2d3c1ce37998bc": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts2d4d0bd7b9f1b1": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2d64f8f835a353": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts2e8c69eea9de35": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts2ebe523d2f9592": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts2f46cda3d16cec": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts2f96fb0eb4b0a3": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts2fdf74fd49cb9c": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts301d42cfbfba3f": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts30d45a84da7d15": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts30f61c1feb2a06": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts311b544473d83e": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts3140bcf310ff70": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts330413782c110f": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts33c398f5ed5a97": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts346a1630cdb3c4": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts349fb92b31a076": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts34fa07bbe07619": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts352e0c42419f56": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts35eb4375c4bc02": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts3619681e5985e1": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts362a3b6c2d43e9": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts36d35c6631046e": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts379cd233075d7d": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts384908aebb1ce1": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts38b84f27b84b75": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts38de829efdaf5f": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts38df025e581fe5": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts38e6827bc8c734": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts395b8ee69f1df5": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts39d0882e4cbf13": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts3ac00c0d17d011": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts3ad3047f5f46d3": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts3aeaca66862a82": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts3b8f1d4836228b": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts3d22300f2e8950": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts3d8ec183c7c6b0": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts3dc4ac5ebc278b": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts3e516b41d14b2b": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts3ea15a9c1c6cfa": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts3f5ae87fefed80": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts3f5de866ac196d": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts406c9460a483c5": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts40a6a3d5a41edd": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts410d3670a99ca2": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts415d86c24b70bd": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts41602672939c8f": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts418b53fddbe3fe": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts42b4ecc7998e62": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts42c55c7bfefd27": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts430341245423aa": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts4458b119366e7d": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts449ce574cec482": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts44e9c5dfb1fe27": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts4631ebfd1b7bf0": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts4647a00943d04b": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts4734e841a476d9": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts479ee7a91cd4fe": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts481ffcd9f13b50": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts492ab5fb0c3980": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts498469c9469b14": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts49b556ba8b6a18": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts4aa17402841c6e": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts4b1bc6b5340962": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts4b20c02fb5c66e": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts4d32e4e8d10573": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts4d47d74556e16c": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts4db1687044ce7c": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts4df2c0c24195d6": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts4e2fb2ee4e1a9b": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts4e32b1fa060330": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts4e55054aaa529e": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts4f258921d49982": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts5160a157ce1af6": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts51d2e36e31b563": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts5275d83965bb1f": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts52e70bd1b389a7": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts5330035cbad7a8": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts535f1515d20918": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts5378459a43ead0": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts53f40ef92d9dd0": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts54e541b22d8c60": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts54ee2e06000397": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts55aea81f9de36d": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts55bd3d02eebf43": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts5682c48570e5e1": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts572c0964cf2c77": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts57aec9eded1f7d": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts591c529385f027": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts5a3f7b3ec23eec": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts5a8205b0d96c47": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts5ae2ddc6a562fe": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts5b5f96221567de": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts5b89afc5ccbf82": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts5c823731be03d0": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts5c9257aea42044": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts5cf8f4362487cb": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts5d0a3b9f4facc9": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts5d3f857eea1c0d": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts5d844754c6722b": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts5e08c910789eb7": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts5e196cf744d724": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts5e59a92e8ce9fa": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts5e81692c57d33c": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts5ea7e50517d664": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts601f6785786e15": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts6020b7cafb10e2": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts603da88744bb1b": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts610333dd958064": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts6117cbf502ebb3": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts6161d59ab9eceb": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts61dcd8aef0ee7e": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts61faa8636dae9f": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts620b5d2cb75145": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts634e74e9737163": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts63e8a6ef2103a8": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts63f6fc2eb205ba": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts63fa9ca8e0086e": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts63fd5a05de54ef": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts6431a6803e9af5": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts64330a264698ec": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts6560d9936c387c": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts6715a85a387371": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts67257b9dde4d51": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts676845341683cc": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts67fe6c271a3cbe": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts6855b5a6803824": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts68d1ab25a5699e": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts697e3aac015205": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts698e24fe536f5b": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts69d55c834a63c0": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts6a70e25d680a5c": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts6b91e41ad268c4": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts6b966142312879": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts6bf332500c34b8": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts6c9f9cce566635": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts6d028d906c9686": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts6d2cbe0b539882": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts6dda6617f09d5f": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts6df8cd251bb839": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts6f1d69d4b9def6": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts6f73d71167c2f0": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts6f8f81470bc7f4": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts70c55b9cc50798": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts7102fc4577a40c": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts7125da472ef309": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts71fec1af074ff6": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts72f90d7896eb77": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts739509ee7c0cc7": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts74305610c5f08b": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts7489773679fb7d": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts7577dfe114d8ce": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts75c48f96179c0f": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts762311e5d74068": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts765a48bae84fbb": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts76a2e7a0c3d5b8": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts76a68164b4d4f9": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts76c5bb93738753": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts7740ea55e2a092": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts77a0c8eeae2755": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts7920d854d33d3d": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts79247ffa438fa7": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts7924f362be1219": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts7b5d3c0caa9bc1": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts7ccc5d81109dd0": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts7da9568b1d44de": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts7e299dc543c750": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts7edec28a754461": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts7eeecbb0ad1921": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts8017006cb4a608": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts8025fce4e7edba": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts8062e441b8b300": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts81cf241d617633": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts820d2c199fb2ab": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts82162ae82fdb4e": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts82583bcd5b7966": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts82f78df4cf7aa9": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts83f5d5bda49bea": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts84471079d6d23f": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts85656cf2acc4e3": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts859af66519df32": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts862db3ccc42635": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts865b54c2b81d1e": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts86ce0cd85009d2": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts87f6b452f32a37": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts89c4fc418992d0": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts89c96917c3d00a": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts8a0bdfd55b2a4c": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts8a4e2946011109": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts8aac60b188adba": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts8b0340c97e9e22": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts8b14c34754179c": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts8b879d0403d0d2": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts8bd34cb2cc43a5": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts8be5844a98b7e9": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts8c8e9f3db721ef": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts8cbc66851064bc": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts8d093216788691": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts8d89fc6eaba452": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts8dbe1ded54ada6": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts8de139d88d6218": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts8e0fc9fb2940b8": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts8ee3b49a20ee7c": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts8f8f1f300808df": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts8faac0709427a9": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts90a2d4f6a612bf": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts916055dcf6f08d": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts91f3bebb4a067d": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts9222f8cc66d820": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts92d7d25c2e119f": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts93028c6ee259e4": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts9327c9f0a3180f": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts93b6047625c0bb": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts93fb2e8453126f": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts94074555c16471": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts95229b4bd67b8a": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts958a83560e335f": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts9612f375909c7e": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts96a93abafdb65d": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts9767f067bded24": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts979278c628740d": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts995c262f13b249": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts99a30978ef852e": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts9a14e2215daa03": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts9b2aff9ddd97e3": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts9b816a97dc4de6": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "ts9ca82c6b5ab31a": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts9cad5035404793": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts9ce0df1985eb37": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "ts9d15b829b82967": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "ts9da78406afaa65": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "ts9e67b2842402a8": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts9ec3c7eaab4a84": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "ts9f3b9cbb69b519": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "ts9fae4b70f7213d": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsa019f8c5bb5cb3": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsa1e57de6d20d6d": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsa24a93c904eb58": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsa33b8a21fa01f6": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsa34c2f54bba9af": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsa3531dbb81247f": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsa43ffa9705160a": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsa4576cee55636a": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsa4c778acfaa357": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsa4d9b7f22e14d2": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsa5bf8240f5b0eb": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsa5db35ce03a587": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsa5f7903df85769": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsa64802c37c38d1": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsa77b4fd401c4b6": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsa82491dfe8bb72": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsa8458e8a7586ff": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsaa7697faa37cc9": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsab3583adb3294d": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsadaeef3cc69f51": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsaee10be2d67b52": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsaf2e3c0ca6821e": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsaf3bb0a1f11d6c": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsb06196989e0d2a": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsb0c64f5720e790": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsb210b12ac8c111": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsb2210f99f946c6": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsb2546b0976a888": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsb2f301d970befe": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsb3b4fabd1e87a3": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsb48265a29dde48": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsb54327da8b3432": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsb6dd827d04a467": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsb72e69759edce0": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsb73227e124573f": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsb7c605c93a7fa5": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsb833a5ad958ddb": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsb9c322c0e1fc30": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsba32f484a2a822": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsbadefd332c39e3": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsbbb2fa82aa046e": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsbbe57da92018aa": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsbc4e52ad6b32a3": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsbc8f4ac4c83183": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsbc95b70d1f447b": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsbcd6a8a85f2ee4": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsbe173333408f04": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsbe6a5440bdae29": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsbe8403ffaacef0": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsbe893b2e3ce8a6": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsbfbda56284007a": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsc007a983390bb2": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc02a6d2c821d89": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsc0b5acc4edf028": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsc0b6143d9cd2d3": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsc1ee9c993f91c7": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc25ee9645e1701": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsc2ae2e3acb6385": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsc2cf7f450b687c": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsc2ebcc06f2ccf9": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsc2fdcb288c9af2": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc3dbca8a8a909d": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc3eb8b96e4fe74": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsc4850a7051cecd": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc4945ba1eaefb2": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc56a25466c7eda": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc640e22f7e1ef1": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsc6f725fbc9063a": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc7667f69c5e094": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc795b35b396c1f": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsc79b3172e32910": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc7b8a80fb5d4de": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc7f1c1387f3e1e": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsc819c7efb38a9e": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc86db9e038cae4": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc88ead060b4beb": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsc8a60692a68b96": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsc9de0367ec4cee": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsca07a89e7806d8": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tscc3644f245f1be": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tscc98d5c555a8e6": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tscdea41052719ed": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsceb48cd46dced1": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tscf309a5a25c21e": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsd0875688b3ca17": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsd16fb903e83fba": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsd39c7888f8ab18": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsd3f525821ee1e4": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsd41471303a82c7": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsd448e9ea25e850": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsd460f0bd147118": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsd46e83d0263c17": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsd477e8a20b8c98": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsd48dd7e3f40219": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsd4b43eb01075de": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsd570fb69b4fc92": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsd58e122902db46": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsd59ef082a6055c": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsd5ea7ed3148ab3": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsd67ce4f99970a3": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsd69c1d85354b5d": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsd69ea7443146fd": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsd7db59b530dfd3": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsd85baa4a9cd07e": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsd87258a4cec282": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsd888d87e7360ba": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsd8f2f20b31d122": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsdca89ad26f124f": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsdcd52335fecdb4": {
+  "fsa": "BK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsdd07c56012789f": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsddb143af62658f": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsddd01200b3c1f0": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsde417bfbf373ef": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsdea6583476eae9": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsdf3cb52a3ecd07": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsdffb133c9c8c1a": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse0ccdeea26815c": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse0d3fa7d49a7dc": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse0f77643c0a0b7": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tse1212d65960c33": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse1d96da40e0e48": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse24c7602b7311e": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tse2c4f431b0765a": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse309c9b79667f4": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse333787848705d": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tse39873f17ff8ca": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tse4106c97b1db5e": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tse4d851ff8693bb": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse540bab98130ce": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tse5413878f1e9a7": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tse6247fb34677c4": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tse6e11acf0b363d": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tse71b8d9bb29a3c": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tse7a0e359125ec8": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tse8084ff76b8d97": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tse8115b6d2886f4": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tse8bd249fbf56b8": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tse8bedd6f556ffb": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tse99edad2baa9ef": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsea822a84cc4e00": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsea8d17cddf97d3": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tseab9511497d554": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsebea0d83ee448b": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsec3b532f8a364d": {
+  "fsa": "CL",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsed7f22ae88a4ba": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsee14a2a0331afe": {
+  "fsa": "SE",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsee8bebdda13099": {
+  "fsa": "RC",
+  "optimize": "dc2",
+  "ppa": "DT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tseebe7d29d7603f": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsefe3e395699e59": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsf03dde9da532b6": {
+  "fsa": "HCA",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf0527f707766e9": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsf05e686f636e86": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf0f3fd79a4dc19": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf1cedf29e90846": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf2c826678ffa73": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsf3f675ca202d5e": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsf42b6638f777cb": {
+  "fsa": "CK",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsf42ecc1ab5abc5": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsf4ed7e60118c8d": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsf64aeec8935bb9": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf688cc24cdb56e": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "DT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsf6ca6e5cea7d9c": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf6ea1aa8f6666c": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsf6f8b8bfc70c57": {
+  "fsa": "KS",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsf7846d23757d12": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsf818a34b85b678": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsf84188b6aaf193": {
+  "fsa": "BK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsf92e22d904907c": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsf94f69bb84f484": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsfa3178af02a41c": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsfa7092edb1ef02": {
+  "fsa": "LF",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 32
+ },
+ "tsfad508fc3c5187": {
+  "fsa": "SK",
+  "optimize": "resyn3",
+  "ppa": "AR",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsfb9de3b6d80a4d": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsfbc4926ca40c81": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsfc078a7939edfd": {
+  "fsa": "KS",
+  "optimize": "resyn3",
+  "ppa": "4to2",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsfc0c84e26fbe4e": {
+  "fsa": "HCA",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsfc45a08a750ecb": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsfc49b5965856a7": {
+  "fsa": "SK",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsfc74c41af76849": {
+  "fsa": "LF",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 40
+ },
+ "tsfe54aeaa103bc6": {
+  "fsa": "RC",
+  "optimize": "resyn3",
+  "ppa": "WT",
+  "ppg": "SP",
+  "width": 32
+ },
+ "tsfe7ef12be2e12f": {
+  "fsa": "CL",
+  "optimize": "dc2",
+  "ppa": "WT",
+  "ppg": "BP",
+  "width": 40
+ },
+ "tsfef608d41d1c55": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ },
+ "tsff264ef5d5b91e": {
+  "fsa": "SE",
+  "optimize": "dc2",
+  "ppa": "4to2",
+  "ppg": "SP",
+  "width": 48
+ },
+ "tsffa6976468bb3c": {
+  "fsa": "CK",
+  "optimize": "dc2",
+  "ppa": "CWT",
+  "ppg": "BP",
+  "width": 48
+ }
+}

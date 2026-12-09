@@ -1,0 +1,23 @@
+{
+  "name": "reveal_no_cone_extraction",
+  "results_dir": "results",
+  "cache_dir": "checkpoints/features",
+  "bench_dir": null,
+  "epochs": 200,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "hidden": 64,
+  "alpha": {
+    "dc2": 0.5437795107980712,
+    "resyn3": 0.6576915870332857
+  },
+  "calib_iters": 100,
+  "seed": 0,
+  "no_cones": true,
+  "no_word_features": false,
+  "learned_ppg": false,
+  "joint_optimizations": false,
+  "device": "cuda",
+  "total_s": 1087.3
+}

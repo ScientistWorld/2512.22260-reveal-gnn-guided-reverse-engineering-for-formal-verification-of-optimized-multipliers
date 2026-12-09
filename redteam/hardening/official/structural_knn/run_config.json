@@ -1,0 +1,5 @@
+{
+  "name": "structural_knn",
+  "results_dir": "results",
+  "bench_dir": null
+}
