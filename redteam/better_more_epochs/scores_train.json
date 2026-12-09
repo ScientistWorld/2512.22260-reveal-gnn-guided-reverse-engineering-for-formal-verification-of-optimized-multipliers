@@ -1,0 +1,29 @@
+{
+  "experiments": {
+    "architecture_inference_accuracy": {
+      "results": {
+        "reveal": {
+          "architecture_group_macro_accuracy": 0.46875,
+          "architecture_top1_accuracy": 0.46875,
+          "evaluated_cases": 160.0,
+          "fsa_mean_reciprocal_rank": 0.675,
+          "fsa_top1_accuracy": 0.4875,
+          "fsa_top2_accuracy": 0.725,
+          "fsa_top3_accuracy": 0.93125,
+          "ppa_top1_accuracy": 0.98125,
+          "ppg_top1_accuracy": 1.0
+        }
+      }
+    },
+    "verification_proxy": {
+      "results": {
+        "reveal": {
+          "evaluated_cases": 160.0,
+          "template_verification_success": 0.9125,
+          "worst_optimize_template_success": 0.9125
+        }
+      }
+    }
+  },
+  "slice": "train"
+}

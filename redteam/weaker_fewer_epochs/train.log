@@ -1,0 +1,4 @@
+{"epoch": 1, "loss": 12.995120360453923}
+{"epoch": 2, "loss": 11.08071073492368}
+{"epoch": 3, "loss": 10.15498140056928}
+wrote /home/user/redteam/_work/train/weaker_fewer_epochs/reveal/predictions.jsonl

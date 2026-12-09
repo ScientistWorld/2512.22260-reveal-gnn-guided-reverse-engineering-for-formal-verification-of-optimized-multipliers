@@ -1,0 +1,11 @@
+{
+  "experiments": {
+    "architecture_inference_accuracy": {
+      "results": {}
+    },
+    "verification_proxy": {
+      "results": {}
+    }
+  },
+  "slice": "test"
+}

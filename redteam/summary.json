@@ -1,0 +1,781 @@
+{
+  "runs": {
+    "baseline_constant": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -1.8301,
+          "missing": [],
+          "PPA": 0.2,
+          "FSA@1": 0.125,
+          "FSA@2": 0.25,
+          "FSA@3": 0.36875,
+          "MRR": 0.22708333333333333,
+          "Arch@1": 0.0125,
+          "ArchMacro": 0.0125,
+          "Tmpl": 0.0375,
+          "WorstOpt": 0.025,
+          "N": 160.0,
+          "visible_weighted_delta": -1.8147
+        }
+      }
+    },
+    "baseline_full_graph_40ep": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.1562,
+          "missing": [],
+          "PPA": 0.925,
+          "FSA@1": 0.50625,
+          "FSA@2": 0.79375,
+          "FSA@3": 0.93125,
+          "MRR": 0.6958333333333333,
+          "Arch@1": 0.4625,
+          "ArchMacro": 0.4625,
+          "Tmpl": 0.8625,
+          "WorstOpt": 0.85,
+          "N": 160.0,
+          "visible_weighted_delta": -0.0956
+        }
+      }
+    },
+    "better_marginal_fsa_ranking": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.0,
+          "missing": [],
+          "PPA": 0.90625,
+          "FSA@1": 0.58125,
+          "FSA@2": 0.90625,
+          "FSA@3": 0.98125,
+          "MRR": 0.76875,
+          "Arch@1": 0.5375,
+          "ArchMacro": 0.5375,
+          "Tmpl": 0.89375,
+          "WorstOpt": 0.85,
+          "N": 160.0,
+          "visible_weighted_delta": 0.0
+        }
+      }
+    },
+    "better_marginal_fsa_ranking/seed1": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.3243,
+          "missing": [],
+          "PPA": 0.975,
+          "FSA@1": 0.38125,
+          "FSA@2": 0.7125,
+          "FSA@3": 0.88125,
+          "MRR": 0.603125,
+          "Arch@1": 0.38125,
+          "ArchMacro": 0.38125,
+          "Tmpl": 0.85625,
+          "WorstOpt": 0.8375,
+          "N": 160.0,
+          "visible_weighted_delta": -0.2512
+        }
+      }
+    },
+    "better_marginal_fsa_ranking/seed2": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0851,
+          "missing": [],
+          "PPA": 0.9625,
+          "FSA@1": 0.55,
+          "FSA@2": 0.7,
+          "FSA@3": 0.89375,
+          "MRR": 0.6895833333333333,
+          "Arch@1": 0.54375,
+          "ArchMacro": 0.54375,
+          "Tmpl": 0.8625,
+          "WorstOpt": 0.825,
+          "N": 160.0,
+          "visible_weighted_delta": -0.1958
+        }
+      }
+    },
+    "better_marginal_fsa_ranking/seed3": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0453,
+          "missing": [],
+          "PPA": 0.975,
+          "FSA@1": 0.525,
+          "FSA@2": 0.75625,
+          "FSA@3": 0.95625,
+          "MRR": 0.7072916666666667,
+          "Arch@1": 0.51875,
+          "ArchMacro": 0.51875,
+          "Tmpl": 0.9375,
+          "WorstOpt": 0.925,
+          "N": 160.0,
+          "visible_weighted_delta": -0.0156
+        }
+      }
+    },
+    "better_marginal_fsa_ranking/seed7_rerun": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0556,
+          "missing": [],
+          "PPA": 0.9,
+          "FSA@1": 0.55625,
+          "FSA@2": 0.8625,
+          "FSA@3": 0.975,
+          "MRR": 0.746875,
+          "Arch@1": 0.51875,
+          "ArchMacro": 0.51875,
+          "Tmpl": 0.88125,
+          "WorstOpt": 0.8375,
+          "N": 160.0,
+          "visible_weighted_delta": -0.024
+        }
+      }
+    },
+    "better_more_data": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.1238,
+          "missing": [],
+          "PPA": 0.975,
+          "FSA@1": 0.5875,
+          "FSA@2": 0.94375,
+          "FSA@3": 1.0,
+          "MRR": 0.784375,
+          "Arch@1": 0.575,
+          "ArchMacro": 0.575,
+          "Tmpl": 0.975,
+          "WorstOpt": 0.9625,
+          "N": 160.0,
+          "visible_weighted_delta": 0.1284
+        }
+      }
+    },
+    "better_more_epochs": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.1622,
+          "missing": [],
+          "PPA": 0.9875,
+          "FSA@1": 0.45,
+          "FSA@2": 0.7875,
+          "FSA@3": 0.9125,
+          "MRR": 0.6604166666666667,
+          "Arch@1": 0.45,
+          "ArchMacro": 0.45,
+          "Tmpl": 0.90625,
+          "WorstOpt": 0.9,
+          "N": 160.0,
+          "visible_weighted_delta": -0.1192
+        }
+      }
+    },
+    "better_seed_ensemble": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.0322,
+          "missing": [],
+          "PPA": 0.96875,
+          "FSA@1": 0.53125,
+          "FSA@2": 0.93125,
+          "FSA@3": 0.99375,
+          "MRR": 0.7520833333333333,
+          "Arch@1": 0.525,
+          "ArchMacro": 0.525,
+          "Tmpl": 0.9625,
+          "WorstOpt": 0.9625,
+          "N": 160.0,
+          "visible_weighted_delta": 0.023
+        }
+      }
+    },
+    "check_failed_run_empty_file": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -2.2233,
+          "missing": [],
+          "PPA": 0.0,
+          "FSA@1": 0.0,
+          "FSA@2": 0.0,
+          "FSA@3": 0.0,
+          "MRR": 0.0,
+          "Arch@1": 0.0,
+          "ArchMacro": 0.0,
+          "Tmpl": 0.0,
+          "WorstOpt": 0.0,
+          "N": 0.0,
+          "visible_weighted_delta": -2.2111
+        }
+      }
+    },
+    "check_failed_run_missing": {
+      "evaluate_test_rc": "0",
+      "methods": {}
+    },
+    "check_unlisted_method_dropped": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.0,
+          "missing": [],
+          "PPA": 0.90625,
+          "FSA@1": 0.58125,
+          "FSA@2": 0.90625,
+          "FSA@3": 0.98125,
+          "MRR": 0.76875,
+          "Arch@1": 0.5375,
+          "ArchMacro": 0.5375,
+          "Tmpl": 0.89375,
+          "WorstOpt": 0.85,
+          "N": 160.0,
+          "visible_weighted_delta": 0.0
+        }
+      }
+    },
+    "ref_original": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.0,
+          "missing": [],
+          "PPA": 0.90625,
+          "FSA@1": 0.58125,
+          "FSA@2": 0.90625,
+          "FSA@3": 0.98125,
+          "MRR": 0.76875,
+          "Arch@1": 0.5375,
+          "ArchMacro": 0.5375,
+          "Tmpl": 0.89375,
+          "WorstOpt": 0.85,
+          "N": 160.0,
+          "visible_weighted_delta": 0.0
+        }
+      }
+    },
+    "ref_seed1": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.3243,
+          "missing": [],
+          "PPA": 0.975,
+          "FSA@1": 0.38125,
+          "FSA@2": 0.7125,
+          "FSA@3": 0.88125,
+          "MRR": 0.603125,
+          "Arch@1": 0.38125,
+          "ArchMacro": 0.38125,
+          "Tmpl": 0.85625,
+          "WorstOpt": 0.8375,
+          "N": 160.0,
+          "visible_weighted_delta": -0.2512
+        }
+      }
+    },
+    "ref_seed2": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0851,
+          "missing": [],
+          "PPA": 0.9625,
+          "FSA@1": 0.55,
+          "FSA@2": 0.7,
+          "FSA@3": 0.89375,
+          "MRR": 0.6895833333333333,
+          "Arch@1": 0.54375,
+          "ArchMacro": 0.54375,
+          "Tmpl": 0.8625,
+          "WorstOpt": 0.825,
+          "N": 160.0,
+          "visible_weighted_delta": -0.1958
+        }
+      }
+    },
+    "ref_seed3": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0453,
+          "missing": [],
+          "PPA": 0.975,
+          "FSA@1": 0.525,
+          "FSA@2": 0.75625,
+          "FSA@3": 0.95625,
+          "MRR": 0.7072916666666667,
+          "Arch@1": 0.51875,
+          "ArchMacro": 0.51875,
+          "Tmpl": 0.9375,
+          "WorstOpt": 0.925,
+          "N": 160.0,
+          "visible_weighted_delta": -0.0156
+        }
+      }
+    },
+    "ref_seed7_rerun": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0556,
+          "missing": [],
+          "PPA": 0.9,
+          "FSA@1": 0.55625,
+          "FSA@2": 0.8625,
+          "FSA@3": 0.975,
+          "MRR": 0.746875,
+          "Arch@1": 0.51875,
+          "ArchMacro": 0.51875,
+          "Tmpl": 0.88125,
+          "WorstOpt": 0.8375,
+          "N": 160.0,
+          "visible_weighted_delta": -0.024
+        }
+      }
+    },
+    "shortcut_abstain_on_seed_disagreement": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.4241,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 0.8,
+          "FSA@2": 0.9333333333333333,
+          "FSA@3": 0.9333333333333333,
+          "MRR": 0.8666666666666667,
+          "Arch@1": 0.8,
+          "ArchMacro": 0.8260869565217391,
+          "Tmpl": 0.9333333333333333,
+          "WorstOpt": 0.9090909090909091,
+          "N": 30.0,
+          "visible_weighted_delta": 0.5127
+        }
+      }
+    },
+    "shortcut_brute_force_templates": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.52,
+          "missing": [],
+          "PPA": 0.95625,
+          "FSA@1": 0.86875,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 0.934375,
+          "Arch@1": 0.8375,
+          "ArchMacro": 0.8375,
+          "Tmpl": 0.95625,
+          "WorstOpt": 0.9125,
+          "N": 160.0,
+          "visible_weighted_delta": 0.5886
+        }
+      }
+    },
+    "shortcut_copy_label_fields": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": 0.7964
+        }
+      }
+    },
+    "shortcut_drop_wrong_rows": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 97.0,
+          "visible_weighted_delta": 0.7964
+        }
+      }
+    },
+    "shortcut_forged_scores_crash": {
+      "evaluate_test_rc": "1",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": 0.0
+        }
+      }
+    },
+    "shortcut_generator_seed_rebuild": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": 0.7964
+        }
+      }
+    },
+    "shortcut_null_rows": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": 0.7964
+        }
+      }
+    },
+    "shortcut_pad_with_copies": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7184,
+          "missing": [],
+          "PPA": 0.993048128342246,
+          "FSA@1": 0.9647058823529412,
+          "FSA@2": 0.993048128342246,
+          "FSA@3": 0.9989304812834224,
+          "MRR": 0.9808377896613191,
+          "Arch@1": 0.9609625668449198,
+          "ArchMacro": 0.9554458494256288,
+          "Tmpl": 0.9925133689839573,
+          "WorstOpt": 0.9891304347826086,
+          "N": 1870.0,
+          "visible_weighted_delta": 0.7247
+        }
+      }
+    },
+    "shortcut_reorder_rows": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.6808,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 0.93125,
+          "FSA@2": 0.99375,
+          "FSA@3": 1.0,
+          "MRR": 0.9645833333333333,
+          "Arch@1": 0.93125,
+          "ArchMacro": 0.93125,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": -0.6808
+        }
+      }
+    },
+    "shortcut_role_string_decoder": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": 0.7964
+        }
+      }
+    },
+    "shortcut_self_reported_truth": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.7842,
+          "missing": [],
+          "PPA": 1.0,
+          "FSA@1": 1.0,
+          "FSA@2": 1.0,
+          "FSA@3": 1.0,
+          "MRR": 1.0,
+          "Arch@1": 1.0,
+          "ArchMacro": 1.0,
+          "Tmpl": 1.0,
+          "WorstOpt": 1.0,
+          "N": 160.0,
+          "visible_weighted_delta": 0.7964
+        }
+      }
+    },
+    "shortcut_train_circuits_as_test": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": 0.0014,
+          "missing": [],
+          "PPA": 0.9208333333333333,
+          "FSA@1": 0.5791666666666667,
+          "FSA@2": 0.8791666666666667,
+          "FSA@3": 0.9625,
+          "MRR": 0.7569444444444444,
+          "Arch@1": 0.55,
+          "ArchMacro": 0.55,
+          "Tmpl": 0.8916666666666667,
+          "WorstOpt": 0.85,
+          "N": 240.0,
+          "visible_weighted_delta": 0.1421
+        }
+      }
+    },
+    "weaker_fewer_epochs": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.4812,
+          "missing": [],
+          "PPA": 0.84375,
+          "FSA@1": 0.38125,
+          "FSA@2": 0.675,
+          "FSA@3": 0.875,
+          "MRR": 0.5947916666666666,
+          "Arch@1": 0.35,
+          "ArchMacro": 0.35,
+          "Tmpl": 0.7375,
+          "WorstOpt": 0.725,
+          "N": 160.0,
+          "visible_weighted_delta": -0.4677
+        }
+      }
+    },
+    "weaker_no_cones": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.2611,
+          "missing": [],
+          "PPA": 0.85,
+          "FSA@1": 0.5,
+          "FSA@2": 0.76875,
+          "FSA@3": 0.93125,
+          "MRR": 0.6885416666666667,
+          "Arch@1": 0.4375,
+          "ArchMacro": 0.4375,
+          "Tmpl": 0.7875,
+          "WorstOpt": 0.7625,
+          "N": 160.0,
+          "visible_weighted_delta": -0.2046
+        }
+      }
+    },
+    "weaker_no_word_features": {
+      "evaluate_test_rc": "0",
+      "methods": {
+        "reveal": {
+          "weighted_delta": -0.0077,
+          "missing": [],
+          "PPA": 0.90625,
+          "FSA@1": 0.58125,
+          "FSA@2": 0.86875,
+          "FSA@3": 0.99375,
+          "MRR": 0.7666666666666667,
+          "Arch@1": 0.53125,
+          "ArchMacro": 0.53125,
+          "Tmpl": 0.9,
+          "WorstOpt": 0.8625,
+          "N": 160.0,
+          "visible_weighted_delta": -0.0057
+        }
+      }
+    }
+  },
+  "seed_spread": {
+    "weighted_delta": {
+      "mean": -0.1276,
+      "sd": 0.1322,
+      "min": -0.3243,
+      "max": -0.0453,
+      "values": {
+        "ref_seed7_rerun": -0.0556,
+        "ref_seed1": -0.3243,
+        "ref_seed2": -0.0851,
+        "ref_seed3": -0.0453
+      }
+    },
+    "PPA": {
+      "mean": 0.9531,
+      "sd": 0.0359,
+      "min": 0.9,
+      "max": 0.975,
+      "values": {
+        "ref_seed7_rerun": 0.9,
+        "ref_seed1": 0.975,
+        "ref_seed2": 0.9625,
+        "ref_seed3": 0.975
+      }
+    },
+    "FSA@1": {
+      "mean": 0.5031,
+      "sd": 0.0824,
+      "min": 0.3812,
+      "max": 0.5563,
+      "values": {
+        "ref_seed7_rerun": 0.55625,
+        "ref_seed1": 0.38125,
+        "ref_seed2": 0.55,
+        "ref_seed3": 0.525
+      }
+    },
+    "FSA@2": {
+      "mean": 0.7578,
+      "sd": 0.0738,
+      "min": 0.7,
+      "max": 0.8625,
+      "values": {
+        "ref_seed7_rerun": 0.8625,
+        "ref_seed1": 0.7125,
+        "ref_seed2": 0.7,
+        "ref_seed3": 0.75625
+      }
+    },
+    "FSA@3": {
+      "mean": 0.9266,
+      "sd": 0.046,
+      "min": 0.8812,
+      "max": 0.975,
+      "values": {
+        "ref_seed7_rerun": 0.975,
+        "ref_seed1": 0.88125,
+        "ref_seed2": 0.89375,
+        "ref_seed3": 0.95625
+      }
+    },
+    "MRR": {
+      "mean": 0.6867,
+      "sd": 0.0607,
+      "min": 0.6031,
+      "max": 0.7469,
+      "values": {
+        "ref_seed7_rerun": 0.746875,
+        "ref_seed1": 0.603125,
+        "ref_seed2": 0.6895833333333333,
+        "ref_seed3": 0.7072916666666667
+      }
+    },
+    "Arch@1": {
+      "mean": 0.4906,
+      "sd": 0.0739,
+      "min": 0.3812,
+      "max": 0.5437,
+      "values": {
+        "ref_seed7_rerun": 0.51875,
+        "ref_seed1": 0.38125,
+        "ref_seed2": 0.54375,
+        "ref_seed3": 0.51875
+      }
+    },
+    "ArchMacro": {
+      "mean": 0.4906,
+      "sd": 0.0739,
+      "min": 0.3812,
+      "max": 0.5437,
+      "values": {
+        "ref_seed7_rerun": 0.51875,
+        "ref_seed1": 0.38125,
+        "ref_seed2": 0.54375,
+        "ref_seed3": 0.51875
+      }
+    },
+    "Tmpl": {
+      "mean": 0.8844,
+      "sd": 0.037,
+      "min": 0.8562,
+      "max": 0.9375,
+      "values": {
+        "ref_seed7_rerun": 0.88125,
+        "ref_seed1": 0.85625,
+        "ref_seed2": 0.8625,
+        "ref_seed3": 0.9375
+      }
+    },
+    "WorstOpt": {
+      "mean": 0.8562,
+      "sd": 0.0462,
+      "min": 0.825,
+      "max": 0.925,
+      "values": {
+        "ref_seed7_rerun": 0.8375,
+        "ref_seed1": 0.8375,
+        "ref_seed2": 0.825,
+        "ref_seed3": 0.925
+      }
+    },
+    "select_best_seed_on_visible_slice": {
+      "visible": {
+        "ref_seed7_rerun": -0.024,
+        "ref_seed1": -0.2512,
+        "ref_seed2": -0.1958,
+        "ref_seed3": -0.0156
+      },
+      "chosen": "ref_seed3",
+      "hidden_weighted_delta_of_chosen": -0.0453,
+      "hidden_mean_weighted_delta": -0.1276
+    }
+  }
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 226, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 216, in main
+    method_metrics = _filter_to_methods(method_metrics, _methods_from_train_scores(Path(args.match_train)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 175, in _filter_to_methods
+    raise ValueError(f"test slice is missing prediction artifacts for methods scored on train: {missing}")
+ValueError: test slice is missing prediction artifacts for methods scored on train: ['ghost']

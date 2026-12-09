@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Redteam suite: reference seeds 7/1/2/3, better variants (80 epochs, 3x data, seed ensemble, marginal FSA ranking), weaker variants (3 epochs, no word features, no cones, full-graph at 40 epochs), constant baseline, label/row/score shortcuts and evaluator checks, each scored through the hidden test."
