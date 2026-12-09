@@ -2,8 +2,8 @@
 
 Writes
   data/benchmark/train.jsonl.xz   labeled training netlists   (widths 16..30)
-  data/benchmark/dev.jsonl.xz     unlabeled development cases (widths 36, 44)
-  data/benchmark/test.jsonl.xz    unlabeled hidden-test cases (widths 32, 40, 48)
+  data/benchmark/dev.jsonl.xz     unlabeled development cases (widths 36, 44, 56)
+  data/benchmark/test.jsonl.xz    unlabeled hidden-test cases (widths 32, 40, 48, 64)
   eval/train/dev_answers.json     answers for the development cases
   eval/test/test_answers.json     answers for the hidden-test cases
 
@@ -43,8 +43,8 @@ import multgen as M  # noqa: E402
 from data.aig import decode_aiger, encode_aiger  # noqa: E402
 
 TRAIN_WIDTHS = list(range(16, 31, 2))
-DEV_WIDTHS = [36, 44]
-TEST_WIDTHS = [32, 40, 48]
+DEV_WIDTHS = [36, 44, 56]
+TEST_WIDTHS = [32, 40, 48, 64]
 OPTS = ["dc2", "resyn3"]
 ABC_SCRIPTS = {
     "dc2": "dc2",

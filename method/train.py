@@ -290,6 +290,7 @@ def main() -> None:
     ap.add_argument("--no-word-features", action="store_true", help="ablation: basic AIG node features only")
     ap.add_argument("--learned-ppg", action="store_true", help="predict PPG with a learned head instead of cone analysis")
     ap.add_argument("--joint-optimizations", action="store_true", help="one model for all optimization operators")
+    ap.add_argument("--predict-only", action="store_true", help="reuse saved model_<group>.pt files in the run directory; no training")
     args = ap.parse_args()
 
     use_cones = not args.no_cones
@@ -299,7 +300,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     out_dir = Path(args.results_dir) / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
-    log_f = (out_dir / "train_log.jsonl").open("w")
+    log_f = (out_dir / ("predict_log.jsonl" if args.predict_only else "train_log.jsonl")).open("w")
 
     def log(obj):
         line = json.dumps(obj)
@@ -308,9 +309,9 @@ def main() -> None:
         log_f.flush()
 
     t0 = time.time()
-    train = tensorize(load_features("train", use_cones, use_wf, cache, bench), device)
+    train = [] if args.predict_only else tensorize(load_features("train", use_cones, use_wf, cache, bench), device)
     evals = tensorize(load_features("dev", use_cones, use_wf, cache, bench) + load_features("test", use_cones, use_wf, cache, bench), device)
-    node_dim = train[0]["ppa_g"]["x"].shape[1]
+    node_dim = evals[0]["ppa_g"]["x"].shape[1]
     log({"run": args.name, "device": str(device), "train": len(train), "eval": len(evals), "node_dim": node_dim, "load_s": round(time.time() - t0, 1)})
 
     groups = [None] if args.joint_optimizations else OPTIMIZATIONS
@@ -320,6 +321,13 @@ def main() -> None:
         tr = [s for s in train if grp is None or s["optimize"] == grp]
         ev = [s for s in evals if grp is None or s["optimize"] == grp]
         t1 = time.time()
+        if args.predict_only:
+            model = RevealNet(node_dim, args.hidden, len(PPA_LABELS), len(NON_TREE_FSA), len(TREE_FSA)).to(device)
+            model.load_state_dict(torch.load(out_dir / f"model_{grp or 'all'}.pt", map_location=device))
+            for r in predict_probs(model, ev, device):
+                prob_rows[r["case_id"]] = r
+            log({"group": grp, "predicted": len(ev), "model": f"model_{grp or 'all'}.pt"})
+            continue
         model, alpha = train_model(tr, args, args.seed, device, node_dim, lambda o, g=grp: log({"group": g, **o}))
         alphas[str(grp)] = alpha
         torch.save(model.state_dict(), out_dir / f"model_{grp or 'all'}.pt")
@@ -334,8 +342,13 @@ def main() -> None:
             prob_rows[r["case_id"]] = r
     rows = [prob_rows[s["case_id"]] for s in evals]
     write_outputs(out_dir, rows, use_ppg_analysis=not args.learned_ppg)
-    config = vars(args) | {"alpha": alphas, "device": str(device), "total_s": round(time.time() - t0, 1)}
-    (out_dir / "run_config.json").write_text(json.dumps(config, indent=2))
+    cfg_path = out_dir / "run_config.json"
+    if args.predict_only:
+        config = json.loads(cfg_path.read_text()) if cfg_path.exists() else vars(args)
+        config["repredicted_with_saved_models"] = True
+    else:
+        config = vars(args) | {"alpha": alphas, "device": str(device), "total_s": round(time.time() - t0, 1)}
+    cfg_path.write_text(json.dumps(config, indent=2))
     log({"wrote": str(out_dir / "predictions.jsonl"), "cases": len(rows)})
 
 

@@ -39,14 +39,13 @@ FSA = ("RC", "CK", "CL", "SE", "BK", "SK", "KS", "LF", "HCA")
 
 EXPERIMENTS = {
     "architecture_inference_accuracy": [
-        "ppg_top1_accuracy",
         "ppa_top1_accuracy",
         "fsa_top1_accuracy",
         "fsa_top2_accuracy",
         "fsa_top3_accuracy",
         "fsa_mean_reciprocal_rank",
         "architecture_top1_accuracy",
-        "architecture_class_macro_accuracy",
+        "largest_width_architecture_accuracy",
     ],
     "verification_proxy": [
         "template_verification_success",
@@ -126,23 +125,21 @@ def _metrics(preds: Dict[str, Dict], answers: Dict[str, Dict]) -> Dict[str, floa
                 arch=float(ppg_ok and ppa_ok and rank == 1),
                 tmpl=float(ppg_ok and ppa_ok and rank >= 1),
             )
-        hit["cls"] = (ans["ppg"], ans["ppa"], ans["fsa"])
+        hit["width"] = ans["width"]
         hit["grp"] = (ans["width"], ans["optimize"])
         per_case.append(hit)
-    by_cls: Dict[tuple, List[float]] = defaultdict(list)
+    largest = max(h["width"] for h in per_case)
     by_grp: Dict[tuple, List[float]] = defaultdict(list)
     for h in per_case:
-        by_cls[h["cls"]].append(h["arch"])
         by_grp[h["grp"]].append(h["tmpl"])
     return {
-        "ppg_top1_accuracy": mean(h["ppg"] for h in per_case),
         "ppa_top1_accuracy": mean(h["ppa"] for h in per_case),
         "fsa_top1_accuracy": mean(h["f1"] for h in per_case),
         "fsa_top2_accuracy": mean(h["f2"] for h in per_case),
         "fsa_top3_accuracy": mean(h["f3"] for h in per_case),
         "fsa_mean_reciprocal_rank": mean(h["rr"] for h in per_case),
         "architecture_top1_accuracy": mean(h["arch"] for h in per_case),
-        "architecture_class_macro_accuracy": mean(mean(v) for v in by_cls.values()),
+        "largest_width_architecture_accuracy": mean(h["arch"] for h in per_case if h["width"] == largest),
         "template_verification_success": mean(h["tmpl"] for h in per_case),
         "worst_group_template_success": min(mean(v) for v in by_grp.values()),
     }

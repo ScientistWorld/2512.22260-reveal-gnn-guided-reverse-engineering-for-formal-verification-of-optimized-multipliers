@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening: build real-multiplier benchmark (generator+ABC dc2/resyn3, hidden test), train ReVEAL + baselines/ablations, seed replicas, ensemble and shortcut probes, score with new evaluators"
+notes: "Hardening job 2: rebuild dev (36/44/56) and hidden test (32/40/48/64) splits, re-predict saved deterministic models, retrain reference from scratch for reproducibility, generator re-implementation probes, rescore"

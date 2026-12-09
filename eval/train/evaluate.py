@@ -31,14 +31,13 @@ PPA_SET = {"AR", "WT", "DT", "4to2", "CWT"}
 FSA_SET = {"RC", "CK", "CL", "SE", "BK", "SK", "KS", "LF", "HCA"}
 
 ARCH_METRICS = [
-    "ppg_top1_accuracy",
     "ppa_top1_accuracy",
     "fsa_top1_accuracy",
     "fsa_top2_accuracy",
     "fsa_top3_accuracy",
     "fsa_mean_reciprocal_rank",
     "architecture_top1_accuracy",
-    "architecture_class_macro_accuracy",
+    "largest_width_architecture_accuracy",
 ]
 VERIF_METRICS = ["template_verification_success", "worst_group_template_success"]
 
@@ -85,7 +84,7 @@ def parse(path, answers, ignore):
 
 def score(got, answers):
     acc = defaultdict(list)
-    cls = defaultdict(list)
+    by_width = defaultdict(list)
     grp = defaultdict(list)
     for cid, truth in answers.items():
         row = got.get(cid)
@@ -98,7 +97,6 @@ def score(got, answers):
             rank = row["fsa_top3"].index(truth["fsa"]) + 1 if truth["fsa"] in row["fsa_top3"] else 0
         arch = ppg_ok and ppa_ok and rank == 1
         tmpl = ppg_ok and ppa_ok and rank > 0
-        acc["ppg_top1_accuracy"].append(float(ppg_ok))
         acc["ppa_top1_accuracy"].append(float(ppa_ok))
         acc["fsa_top1_accuracy"].append(float(rank == 1))
         acc["fsa_top2_accuracy"].append(float(rank in (1, 2)))
@@ -106,10 +104,10 @@ def score(got, answers):
         acc["fsa_mean_reciprocal_rank"].append(1.0 / rank if rank else 0.0)
         acc["architecture_top1_accuracy"].append(float(arch))
         acc["template_verification_success"].append(float(tmpl))
-        cls[(truth["ppg"], truth["ppa"], truth["fsa"])].append(float(arch))
+        by_width[truth["width"]].append(float(arch))
         grp[(truth["width"], truth["optimize"])].append(float(tmpl))
     out = {k: mean(v) for k, v in acc.items()}
-    out["architecture_class_macro_accuracy"] = mean(mean(v) for v in cls.values())
+    out["largest_width_architecture_accuracy"] = mean(by_width[max(by_width)])
     out["worst_group_template_success"] = min(mean(v) for v in grp.values())
     return out
 
