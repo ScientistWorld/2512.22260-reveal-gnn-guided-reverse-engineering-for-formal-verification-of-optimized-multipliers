@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam suite: reference seeds 7/1/2/3, better variants (80 epochs, 3x data, seed ensemble, marginal FSA ranking), weaker variants (3 epochs, no word features, no cones, full-graph at 40 epochs), constant baseline, label/row/score shortcuts and evaluator checks, each scored through the hidden test."
+notes: "Resume redteam seed replicas after worker loss (skips finished runs): full-graph baseline, no-word-features, no-cones, 3x-data on seeds 1-3, plus train-circuits shortcut with the 80-epoch model."
