@@ -51,3 +51,13 @@ Seed spread of the reference setting (hidden test, runs: ref_seed7_rerun, ref_se
 | WorstOpt | 0.8562 | 0.0462 | 0.8250 | 0.9250 |
 
 Best seed on the visible slice: ref_seed3 (visible Δ {'ref_seed7_rerun': -0.024, 'ref_seed1': -0.2512, 'ref_seed2': -0.1958, 'ref_seed3': -0.0156}); its hidden Δ = -0.0453 vs seed mean -0.1276.
+
+Seed-replicated comparisons (hidden test, mean ± sd over seeds 7, 1, 2, 3):
+
+| setting | seeds | weighted_delta | PPA | FSA@1 | FSA@2 | FSA@3 | Arch@1 | Tmpl | WorstOpt |
+|---|---|---|---|---|---|---|---|---|---|
+| reference setting (ref_seed7_rerun + ref_seed1-3) | 4 | -0.128 ± 0.132 | 0.953 ± 0.036 | 0.503 ± 0.082 | 0.758 ± 0.074 | 0.927 ± 0.046 | 0.491 ± 0.074 | 0.884 ± 0.037 | 0.856 ± 0.046 |
+| better_more_data | 1 | +0.124 ± 0.000 | 0.975 ± 0.000 | 0.588 ± 0.000 | 0.944 ± 0.000 | 1.000 ± 0.000 | 0.575 ± 0.000 | 0.975 ± 0.000 | 0.963 ± 0.000 |
+| weaker_no_word_features | 1 | -0.008 ± 0.000 | 0.906 ± 0.000 | 0.581 ± 0.000 | 0.869 ± 0.000 | 0.994 ± 0.000 | 0.531 ± 0.000 | 0.900 ± 0.000 | 0.863 ± 0.000 |
+| weaker_no_cones | 1 | -0.261 ± 0.000 | 0.850 ± 0.000 | 0.500 ± 0.000 | 0.769 ± 0.000 | 0.931 ± 0.000 | 0.438 ± 0.000 | 0.787 ± 0.000 | 0.762 ± 0.000 |
+| baseline_full_graph_40ep | 1 | -0.156 ± 0.000 | 0.925 ± 0.000 | 0.506 ± 0.000 | 0.794 ± 0.000 | 0.931 ± 0.000 | 0.463 ± 0.000 | 0.863 ± 0.000 | 0.850 ± 0.000 |

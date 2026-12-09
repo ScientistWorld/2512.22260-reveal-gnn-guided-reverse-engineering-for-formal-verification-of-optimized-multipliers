@@ -116,8 +116,29 @@ def main() -> None:
         s = seed_stats["select_best_seed_on_visible_slice"]
         lines += ["", f"Best seed on the visible slice: {s['chosen']} (visible Δ {s['visible']}); "
                       f"its hidden Δ = {s['hidden_weighted_delta_of_chosen']:+.4f} vs seed mean {s['hidden_mean_weighted_delta']:+.4f}."]
+    # seed-replicated variants: seed 7 at the top level, seeds 1-3 in seed*/
+    groups = {"reference setting (ref_seed7_rerun + ref_seed1-3)": SEED_RUNS}
+    for variant in ["better_more_data", "weaker_no_word_features", "weaker_no_cones", "baseline_full_graph_40ep"]:
+        groups[variant] = [variant] + [f"{variant}/seed{k}" for k in (1, 2, 3)]
+    keys = ["weighted_delta", "PPA", "FSA@1", "FSA@2", "FSA@3", "Arch@1", "Tmpl", "WorstOpt"]
+    replica_stats = {}
+    lines += ["", "Seed-replicated comparisons (hidden test, mean ± sd over seeds 7, 1, 2, 3):", "",
+              "| setting | seeds | " + " | ".join(keys) + " |", "|" + "---|" * (len(keys) + 2)]
+    for label, members in groups.items():
+        have = [m for m in members if m in runs and "reveal" in runs[m]["methods"]]
+        if not have:
+            continue
+        cells, stats = [], {}
+        for k in keys:
+            vals = [runs[m]["methods"]["reveal"][k] for m in have]
+            mu = statistics.mean(vals)
+            sd = statistics.stdev(vals) if len(vals) > 1 else 0.0
+            stats[k] = {"mean": round(mu, 4), "sd": round(sd, 4), "values": dict(zip(have, vals))}
+            cells.append(f"{mu:+.3f} ± {sd:.3f}" if k == "weighted_delta" else f"{mu:.3f} ± {sd:.3f}")
+        replica_stats[label] = stats
+        lines.append(f"| {label} | {len(have)} | " + " | ".join(cells) + " |")
     (RT / "summary.md").write_text("\n".join(lines) + "\n")
-    (RT / "summary.json").write_text(json.dumps({"runs": runs, "seed_spread": seed_stats}, indent=2))
+    (RT / "summary.json").write_text(json.dumps({"runs": runs, "seed_spread": seed_stats, "replicas": replica_stats}, indent=2))
     print("\n".join(lines))
 
 
