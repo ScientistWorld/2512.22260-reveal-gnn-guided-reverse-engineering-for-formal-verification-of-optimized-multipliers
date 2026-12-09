@@ -1,0 +1,20 @@
+{
+  "evaluate_test_rc": "0",
+  "methods": {
+    "reveal": {
+      "weighted_delta_vs_reference": -0.2719,
+      "missing_metrics": [],
+      "scores": {
+        "architecture_inference_accuracy.ppa_top1_accuracy": 0.9812,
+        "architecture_inference_accuracy.fsa_top1_accuracy": 0.3937,
+        "architecture_inference_accuracy.fsa_top2_accuracy": 0.8313,
+        "architecture_inference_accuracy.fsa_top3_accuracy": 0.8812,
+        "architecture_inference_accuracy.fsa_mean_reciprocal_rank": 0.6292,
+        "architecture_inference_accuracy.architecture_top1_accuracy": 0.3875,
+        "architecture_inference_accuracy.architecture_group_macro_accuracy": 0.3875,
+        "verification_proxy.template_verification_success": 0.8625,
+        "verification_proxy.worst_optimize_template_success": 0.8375
+      }
+    }
+  }
+}
