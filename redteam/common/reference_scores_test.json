@@ -1,0 +1,77 @@
+{
+  "experiments": {
+    "architecture_inference_accuracy": {
+      "results": {
+        "full_graph_baseline": {
+          "architecture_group_macro_accuracy": 0.375,
+          "architecture_top1_accuracy": 0.375,
+          "evaluated_cases": 160.0,
+          "fsa_mean_reciprocal_rank": 0.6645833333333333,
+          "fsa_top1_accuracy": 0.46875,
+          "fsa_top2_accuracy": 0.76875,
+          "fsa_top3_accuracy": 0.90625,
+          "ppa_top1_accuracy": 0.84375,
+          "ppg_top1_accuracy": 1.0
+        },
+        "reveal": {
+          "architecture_group_macro_accuracy": 0.5375,
+          "architecture_top1_accuracy": 0.5375,
+          "evaluated_cases": 160.0,
+          "fsa_mean_reciprocal_rank": 0.76875,
+          "fsa_top1_accuracy": 0.58125,
+          "fsa_top2_accuracy": 0.90625,
+          "fsa_top3_accuracy": 0.98125,
+          "ppa_top1_accuracy": 0.90625,
+          "ppg_top1_accuracy": 1.0
+        },
+        "reveal_no_cone_extraction": {
+          "architecture_group_macro_accuracy": 0.4,
+          "architecture_top1_accuracy": 0.4,
+          "evaluated_cases": 160.0,
+          "fsa_mean_reciprocal_rank": 0.6739583333333333,
+          "fsa_top1_accuracy": 0.50625,
+          "fsa_top2_accuracy": 0.7625,
+          "fsa_top3_accuracy": 0.88125,
+          "ppa_top1_accuracy": 0.8375,
+          "ppg_top1_accuracy": 1.0
+        },
+        "reveal_no_word_features": {
+          "architecture_group_macro_accuracy": 0.2875,
+          "architecture_top1_accuracy": 0.2875,
+          "evaluated_cases": 160.0,
+          "fsa_mean_reciprocal_rank": 0.6260416666666667,
+          "fsa_top1_accuracy": 0.4,
+          "fsa_top2_accuracy": 0.79375,
+          "fsa_top3_accuracy": 0.88125,
+          "ppa_top1_accuracy": 0.74375,
+          "ppg_top1_accuracy": 1.0
+        }
+      }
+    },
+    "verification_proxy": {
+      "results": {
+        "full_graph_baseline": {
+          "evaluated_cases": 160.0,
+          "template_verification_success": 0.75625,
+          "worst_optimize_template_success": 0.75
+        },
+        "reveal": {
+          "evaluated_cases": 160.0,
+          "template_verification_success": 0.89375,
+          "worst_optimize_template_success": 0.85
+        },
+        "reveal_no_cone_extraction": {
+          "evaluated_cases": 160.0,
+          "template_verification_success": 0.71875,
+          "worst_optimize_template_success": 0.6625
+        },
+        "reveal_no_word_features": {
+          "evaluated_cases": 160.0,
+          "template_verification_success": 0.65625,
+          "worst_optimize_template_success": 0.625
+        }
+      }
+    }
+  },
+  "slice": "test"
+}

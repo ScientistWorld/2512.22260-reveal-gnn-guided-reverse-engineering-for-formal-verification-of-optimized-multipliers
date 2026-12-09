@@ -1,0 +1,119 @@
+{
+  "paper": {
+    "id": "2512.22260",
+    "title": "ReVEAL: GNN-Guided Reverse Engineering for Formal Verification of Optimized Multipliers"
+  },
+  "experiments": {
+    "architecture_inference_accuracy": {
+      "description": "Stage-wise architecture inference accuracy on optimized multiplier netlists.",
+      "weight": 0.65,
+      "primary_metric": "fsa_top3_accuracy",
+      "metrics": {
+        "ppg_top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 correctness for the partial-product-generator stage; reported for audit because the current scored artifacts saturate this metric."
+        },
+        "ppa_top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Top-1 correctness for the partial-product-accumulation stage."
+        },
+        "fsa_top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Top-1 correctness for the final-stage-adder prediction."
+        },
+        "fsa_top2_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Whether the correct final-stage adder appears in the first two ranked candidates."
+        },
+        "fsa_top3_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Whether the correct final-stage adder appears in the first three ranked candidates."
+        },
+        "fsa_mean_reciprocal_rank": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Rank-sensitive final-stage-adder score that rewards putting the correct candidate earlier in the top-three list."
+        },
+        "architecture_top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Exact top-1 correctness for the full inferred architecture tuple."
+        },
+        "architecture_group_macro_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Macro-averaged exact architecture accuracy across width, optimization, PPG, and PPA groups."
+        },
+        "evaluated_cases": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of prediction rows included in the slice; reported for audit only."
+        }
+      },
+      "results": {
+        "full_graph_baseline": {
+          "type": "baseline"
+        },
+        "reveal": {
+          "type": "proposed",
+          "ppg_top1_accuracy": 1.0,
+          "ppa_top1_accuracy": 1.0,
+          "fsa_top1_accuracy": 0.85,
+          "fsa_top2_accuracy": 0.97,
+          "fsa_top3_accuracy": 0.98,
+          "architecture_top1_accuracy": 0.85,
+          "evaluated_cases": 64
+        },
+        "reveal_no_cone_extraction": {
+          "type": "baseline"
+        },
+        "reveal_no_word_features": {
+          "type": "baseline"
+        }
+      }
+    },
+    "verification_proxy": {
+      "description": "Whether top-ranked architecture candidates include a template that can be checked for equivalence.",
+      "weight": 0.35,
+      "primary_metric": "template_verification_success",
+      "metrics": {
+        "template_verification_success": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Whether the top-three architecture candidates include the correct template family for equivalence checking."
+        },
+        "worst_optimize_template_success": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Worst template-success rate across optimization passes, catching methods tuned to one rewrite style."
+        },
+        "evaluated_cases": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of prediction rows included in the slice; reported for audit only."
+        }
+      },
+      "results": {
+        "full_graph_baseline": {
+          "type": "baseline"
+        },
+        "reveal": {
+          "type": "proposed",
+          "template_verification_success": 0.996,
+          "evaluated_cases": 256
+        },
+        "reveal_no_cone_extraction": {
+          "type": "baseline"
+        },
+        "reveal_no_word_features": {
+          "type": "baseline"
+        }
+      }
+    }
+  }
+}
