@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam: hidden test does not reward better research - evaluator trusts agent-written true_* labels and agent-chosen rows (constant/null outputs score 1.0; drop/pad/reorder rows +0.68..0.78); labels leak via input fields, node names and generator seeds; brute force over 80 templates beats reference (+0.52); generated circuits are not multipliers; key ideas and paper baseline at equal epochs fall within reference seed SD 0.13. See REDTEAM.md."
+notes: ""
