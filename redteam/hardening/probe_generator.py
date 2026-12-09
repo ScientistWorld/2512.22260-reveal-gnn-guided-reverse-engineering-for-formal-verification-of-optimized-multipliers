@@ -26,7 +26,7 @@ target = out / "train.jsonl.xz"
 if not target.exists():
     lines = []
     with tempfile.TemporaryDirectory() as wd:
-        for w in B.TEST_WIDTHS:
+        for w in B.TEST_WIDTHS + B.TEST_SPARSE_WIDTHS:
             for opt in B.OPTS:
                 for ppg, ppa, fsa in B.ARCHS:
                     spec = dict(width=w, optimize=opt, ppg=ppg, ppa=ppa, fsa=fsa, seed=B._h(f"probe|{w}|{opt}|{ppg}|{ppa}|{fsa}"))

@@ -30,11 +30,12 @@ for d in sorted((ROOT / "redteam/hardening/runs").iterdir()):
     runs[d.name] = d / "predictions.jsonl"
 pc = {k: per_case(load(v)) for k, v in runs.items() if v.exists()}
 ref = pc["reveal"]
-print(f"{'run':32s} " + " ".join(f"arch@{w}" for w in (32, 40, 48)) + "  tmpl@32 tmpl@40 tmpl@48 | paired arch d (se)   tmpl d (se)")
+WS = sorted({a["width"] for a in ans.values()})
+print(f"{'run':32s} " + " ".join(f"arch@{w}" for w in WS) + " " + " ".join(f"tmpl@{w}" for w in WS) + " | paired arch d (se)   tmpl d (se)")
 for k, v in pc.items():
     row = []
     for idx in (0, 1):
-        for w in (32, 40, 48):
+        for w in WS:
             vals = [v[c][idx] for c in ans if ans[c]["width"] == w]
             row.append(sum(vals) / len(vals))
     ds = []

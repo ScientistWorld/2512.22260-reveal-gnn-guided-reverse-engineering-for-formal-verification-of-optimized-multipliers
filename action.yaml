@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: rebuild dev (36/44/56) and hidden test (32/40/48/64) splits, re-predict saved deterministic models, retrain reference from scratch for reproducibility, generator re-implementation probes, rescore"
+notes: "Hardening job 3: dev 36/44/56/96 and hidden test 32/40/48/64/128 (paper tests 64-256), re-predict saved models, no-cone ablation seeds 1-2, retrain shortcut probes on new public data, rescore"
