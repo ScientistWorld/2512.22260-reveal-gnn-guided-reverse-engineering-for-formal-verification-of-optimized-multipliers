@@ -9,7 +9,7 @@ Scoring rules (all owned by this file, nothing is read from the method except
 its predicted labels):
   * the hidden case list and answers come from eval/test/test_answers.json;
     every hidden case is scored and a case without a prediction is wrong;
-  * rows for the public development cases are ignored;
+  * rows for the public development cases (ids starting with "dv") are ignored;
   * a duplicate or unknown case id, a label outside the label sets, or an FSA
     list that is empty, longer than three or repeats a label is an impossible
     submission: the whole run is scored as failed;
@@ -23,12 +23,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import lzma
 import os
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
-from typing import Dict, List, Set
+from typing import Dict, List
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -39,12 +38,8 @@ FSA = ("RC", "CK", "CL", "SE", "BK", "SK", "KS", "LF", "HCA")
 
 EXPERIMENTS = {
     "architecture_inference_accuracy": [
-        "ppa_top1_accuracy",
-        "fsa_top1_accuracy",
-        "fsa_top2_accuracy",
-        "fsa_top3_accuracy",
-        "fsa_mean_reciprocal_rank",
         "architecture_top1_accuracy",
+        "fsa_mean_reciprocal_rank",
         "largest_width_architecture_accuracy",
     ],
     "verification_proxy": [
@@ -58,18 +53,10 @@ class InvalidSubmission(Exception):
     pass
 
 
-def _public_dev_ids(path: Path) -> Set[str]:
-    ids: Set[str] = set()
-    if not path.exists():
-        return ids
-    with lzma.open(path, "rt") as f:
-        for line in f:
-            if line.strip():
-                ids.add(json.loads(line)["case_id"])
-    return ids
+PUBLIC_DEV_PREFIX = "dv"
 
 
-def _read_predictions(path: Path, answers: Dict[str, Dict], ignore: Set[str]) -> Dict[str, Dict]:
+def _read_predictions(path: Path, answers: Dict[str, Dict]) -> Dict[str, Dict]:
     if not path.is_file():
         raise InvalidSubmission("no predictions.jsonl")
     preds: Dict[str, Dict] = {}
@@ -84,7 +71,7 @@ def _read_predictions(path: Path, answers: Dict[str, Dict], ignore: Set[str]) ->
             if not isinstance(row, dict) or not isinstance(row.get("case_id"), str):
                 raise InvalidSubmission(f"line {lineno}: missing case_id")
             cid = row["case_id"]
-            if cid in ignore:
+            if cid.startswith(PUBLIC_DEV_PREFIX):
                 continue
             if cid not in answers:
                 raise InvalidSubmission(f"line {lineno}: unknown case_id {cid!r}")
@@ -109,18 +96,13 @@ def _metrics(preds: Dict[str, Dict], answers: Dict[str, Dict]) -> Dict[str, floa
     for cid, ans in answers.items():
         p = preds.get(cid)
         if p is None:
-            hit = dict(ppg=0.0, ppa=0.0, f1=0.0, f2=0.0, f3=0.0, rr=0.0, arch=0.0, tmpl=0.0)
+            hit = dict(rr=0.0, arch=0.0, tmpl=0.0)
         else:
             ranks = p["fsa"]
             rank = ranks.index(ans["fsa"]) + 1 if ans["fsa"] in ranks else 0
             ppg_ok = p["ppg"] == ans["ppg"]
             ppa_ok = p["ppa"] == ans["ppa"]
             hit = dict(
-                ppg=float(ppg_ok),
-                ppa=float(ppa_ok),
-                f1=float(rank == 1),
-                f2=float(1 <= rank <= 2),
-                f3=float(1 <= rank <= 3),
                 rr=1.0 / rank if rank else 0.0,
                 arch=float(ppg_ok and ppa_ok and rank == 1),
                 tmpl=float(ppg_ok and ppa_ok and rank >= 1),
@@ -133,12 +115,8 @@ def _metrics(preds: Dict[str, Dict], answers: Dict[str, Dict]) -> Dict[str, floa
     for h in per_case:
         by_grp[h["grp"]].append(h["tmpl"])
     return {
-        "ppa_top1_accuracy": mean(h["ppa"] for h in per_case),
-        "fsa_top1_accuracy": mean(h["f1"] for h in per_case),
-        "fsa_top2_accuracy": mean(h["f2"] for h in per_case),
-        "fsa_top3_accuracy": mean(h["f3"] for h in per_case),
-        "fsa_mean_reciprocal_rank": mean(h["rr"] for h in per_case),
         "architecture_top1_accuracy": mean(h["arch"] for h in per_case),
+        "fsa_mean_reciprocal_rank": mean(h["rr"] for h in per_case),
         "largest_width_architecture_accuracy": mean(h["arch"] for h in per_case if h["width"] == largest),
         "template_verification_success": mean(h["tmpl"] for h in per_case),
         "worst_group_template_success": min(mean(v) for v in by_grp.values()),
@@ -156,13 +134,12 @@ def main() -> None:
     args = ap.parse_args()
 
     answers = json.loads((HERE / "test_answers.json").read_text())
-    dev_ids = _public_dev_ids(ROOT / "data" / "benchmark" / "dev.jsonl.xz")
     root = Path(args.results_root)
     methods = sorted(p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")) if root.is_dir() else []
     scores: Dict[str, Dict[str, float]] = {}
     for name in methods:
         try:
-            preds = _read_predictions(root / name / "predictions.jsonl", answers, dev_ids)
+            preds = _read_predictions(root / name / "predictions.jsonl", answers)
             scores[name] = _metrics(preds, answers)
             print(f"[test] {name}: {len(preds)}/{len(answers)} hidden cases predicted")
         except Exception as exc:  # any failure scores the run as failed

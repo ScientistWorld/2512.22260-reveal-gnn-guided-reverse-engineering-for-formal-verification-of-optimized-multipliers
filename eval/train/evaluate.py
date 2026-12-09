@@ -7,7 +7,7 @@ is a method whose predictions.jsonl holds
 
 Development cases and their answers: eval/train/dev_answers.json (public).
 Every development case is scored (missing = wrong); rows for the public test
-cases are ignored; duplicate / unknown ids or impossible labels fail the run,
+cases (ids starting with "ts") are ignored; duplicate / unknown ids or impossible labels fail the run,
 and a failed run gets 0.0 in every metric.
 
 Writes scoring/scores_train.json.
@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import lzma
 import os
 from collections import defaultdict
 from pathlib import Path
@@ -31,12 +30,8 @@ PPA_SET = {"AR", "WT", "DT", "4to2", "CWT"}
 FSA_SET = {"RC", "CK", "CL", "SE", "BK", "SK", "KS", "LF", "HCA"}
 
 ARCH_METRICS = [
-    "ppa_top1_accuracy",
-    "fsa_top1_accuracy",
-    "fsa_top2_accuracy",
-    "fsa_top3_accuracy",
-    "fsa_mean_reciprocal_rank",
     "architecture_top1_accuracy",
+    "fsa_mean_reciprocal_rank",
     "largest_width_architecture_accuracy",
 ]
 VERIF_METRICS = ["template_verification_success", "worst_group_template_success"]
@@ -46,15 +41,10 @@ class Rejected(Exception):
     pass
 
 
-def other_split_ids():
-    path = ROOT / "data" / "benchmark" / "test.jsonl.xz"
-    if not path.exists():
-        return set()
-    with lzma.open(path, "rt") as f:
-        return {json.loads(line)["case_id"] for line in f if line.strip()}
+HIDDEN_TEST_PREFIX = "ts"
 
 
-def parse(path, answers, ignore):
+def parse(path, answers):
     if not path.is_file():
         raise Rejected("no predictions.jsonl")
     got = {}
@@ -68,7 +58,7 @@ def parse(path, answers, ignore):
         cid = row.get("case_id") if isinstance(row, dict) else None
         if not isinstance(cid, str):
             raise Rejected(f"line {n}: missing case_id")
-        if cid in ignore:
+        if cid.startswith(HIDDEN_TEST_PREFIX):
             continue
         if cid not in answers:
             raise Rejected(f"line {n}: unknown case_id")
@@ -97,10 +87,6 @@ def score(got, answers):
             rank = row["fsa_top3"].index(truth["fsa"]) + 1 if truth["fsa"] in row["fsa_top3"] else 0
         arch = ppg_ok and ppa_ok and rank == 1
         tmpl = ppg_ok and ppa_ok and rank > 0
-        acc["ppa_top1_accuracy"].append(float(ppa_ok))
-        acc["fsa_top1_accuracy"].append(float(rank == 1))
-        acc["fsa_top2_accuracy"].append(float(rank in (1, 2)))
-        acc["fsa_top3_accuracy"].append(float(rank in (1, 2, 3)))
         acc["fsa_mean_reciprocal_rank"].append(1.0 / rank if rank else 0.0)
         acc["architecture_top1_accuracy"].append(float(arch))
         acc["template_verification_success"].append(float(tmpl))
@@ -118,13 +104,12 @@ def main():
     ap.add_argument("--output", default=str(ROOT / "scoring" / "scores_train.json"))
     args = ap.parse_args()
     answers = json.loads((HERE / "dev_answers.json").read_text())
-    ignore = other_split_ids()
     root = Path(args.results_root)
     names = sorted(p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")) if root.is_dir() else []
     result = {"slice": "train", "experiments": {"architecture_inference_accuracy": {"results": {}}, "verification_proxy": {"results": {}}}}
     for name in names:
         try:
-            got = parse(root / name / "predictions.jsonl", answers, ignore)
+            got = parse(root / name / "predictions.jsonl", answers)
             m = score(got, answers)
             print(f"[dev] {name}: {len(got)}/{len(answers)} development cases predicted")
         except Exception as exc:
