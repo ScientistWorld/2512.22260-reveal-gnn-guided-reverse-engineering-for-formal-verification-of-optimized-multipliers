@@ -3,4 +3,4 @@
 # version with git after the job.
 set -e
 cd /home/user
-FORCE=1 bash redteam/run_all.sh
+bash redteam/run_all.sh
