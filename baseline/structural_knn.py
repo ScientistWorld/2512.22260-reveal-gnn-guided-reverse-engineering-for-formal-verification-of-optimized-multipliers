@@ -17,7 +17,7 @@ import math
 from pathlib import Path
 from typing import Dict, List
 
-from data.aig import load_split
+from data.aig import iter_split
 
 
 def stats(net: Dict) -> List[float]:
@@ -61,7 +61,10 @@ def main() -> None:
     ap.add_argument("--results-dir", default="results")
     ap.add_argument("--bench-dir", default=None)
     args = ap.parse_args()
-    train = [(r, stats(r["netlist"])) for r in load_split("train", args.bench_dir)]
+    train = []
+    for r in iter_split("train", args.bench_dir):  # streamed; keep labels and statistics only
+        net = r.pop("netlist")
+        train.append((r, stats(net)))
     dim = len(train[0][1])
     mu = [sum(v[i] for _, v in train) / len(train) for i in range(dim)]
     sd = [math.sqrt(sum((v[i] - mu[i]) ** 2 for _, v in train) / len(train)) + 1e-9 for i in range(dim)]
@@ -71,7 +74,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     with (out / "predictions.jsonl").open("w") as f:
         for split in ("dev", "test"):
-            for rec in load_split(split, args.bench_dir):
+            for rec in iter_split(split, args.bench_dir):
                 q = z(stats(rec["netlist"]))
                 ranked = sorted(
                     ((sum((a - b) ** 2 for a, b in zip(q, v)), r) for r, v in lib if r["optimize"] == rec["optimize"]),

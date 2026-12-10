@@ -125,7 +125,15 @@ def iter_cases(path: str | Path) -> Iterator[Dict]:
             yield rec
 
 
+def iter_split(split: str, root: str | Path | None = None) -> Iterator[Dict]:
+    """Stream 'train' (labeled), 'dev' or 'test' (unlabeled) cases one at a time.
+
+    Prefer this over load_split for the large splits: a decoded 128-bit
+    netlist holds ~10^5 Python tuples, so materialising a whole split costs GBs."""
+    base = Path(root) if root is not None else BENCHMARK_DIR
+    return iter_cases(base / f"{split}.jsonl.xz")
+
+
 def load_split(split: str, root: str | Path | None = None) -> List[Dict]:
     """Load 'train' (labeled), 'dev' or 'test' (unlabeled) cases."""
-    base = Path(root) if root is not None else BENCHMARK_DIR
-    return list(iter_cases(base / f"{split}.jsonl.xz"))
+    return list(iter_split(split, root))

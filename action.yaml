@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 3: dev 36/44/56/96 and hidden test 32/40/48/64/128 (paper tests 64-256), re-predict saved models, no-cone ablation seeds 1-2, retrain shortcut probes on new public data, rescore"
+notes: "Hardening job 4 (resume of cancelled job 3): streamed featurization (job 3 thrashed holding all decoded 128-bit netlists), cheap variant/probe stages first, then full-graph no-cone runs and seeds, rescore"

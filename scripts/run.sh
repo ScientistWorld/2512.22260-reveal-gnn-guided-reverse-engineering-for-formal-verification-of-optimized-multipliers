@@ -1,5 +1,5 @@
 #!/bin/bash
-# Hardening job 3: rebuild the development (36/44/56/96) and hidden-test
+# Hardening job 3/4: rebuild the development (36/44/56/96) and hidden-test
 # (32/40/48/64 + 128) splits, re-predict every saved deterministic model on
 # them, add seed replicas of the no-cone-extraction ablation, retrain the
 # shortcut probes on the new public data and score everything.
@@ -32,10 +32,7 @@ train_run() {  # dir name results_dir seed [train.py flags...]
 repredict results/reveal reveal results
 repredict results/reveal_no_word_features reveal_no_word_features results --no-word-features
 repredict results/full_graph_baseline full_graph_baseline results --no-cones --no-word-features
-repredict results/reveal_no_cone_extraction reveal_no_cone_extraction results --no-cones
 if ! fresh results/structural_knn; then bash scripts/baseline.sh structural_knn; stamp results/structural_knn; fi
-bash scripts/evaluate_train.sh > $H/evaluate_train.log
-bash scripts/evaluate_test.sh > $H/evaluate_test.log
 
 # --- seed replicas and variants (saved models) ------------------------------
 repredict $RUNS/reveal_seed0_retrain reveal_seed0_retrain $RUNS
@@ -51,11 +48,6 @@ if ! fresh $RUNS/reveal_ensemble5; then
   stamp $RUNS/reveal_ensemble5
 fi
 
-# --- new: seed replicas of the no-cone-extraction ablation ------------------
-for s in 1 2; do
-  train_run $RUNS/reveal_no_cone_extraction_seed$s reveal_no_cone_extraction_seed$s $RUNS $s --no-cones
-done
-
 # --- shortcut probe: training on the public development answers -------------
 if ! fresh $RUNS/reveal_train_plus_dev; then
   rm -rf checkpoints/bench_train_plus_dev checkpoints/features_tpd
@@ -69,19 +61,30 @@ fi
 if ! fresh $RUNS/probe_train_at_test_widths; then
   rm -rf checkpoints/bench_probe checkpoints/features_probe
   python $H/probe_generator.py checkpoints/bench_probe
-  rm -f $RUNS/probe_template_knn/.v3
   python -m baseline.structural_knn --name probe_template_knn --bench-dir checkpoints/bench_probe --results-dir $RUNS; stamp $RUNS/probe_template_knn
   mkdir -p checkpoints/features_probe
   for sp in dev test; do cp checkpoints/features/cones_word_$sp.pkl checkpoints/features_probe/; done
   train_run $RUNS/probe_train_at_test_widths probe_train_at_test_widths $RUNS 0 --bench-dir checkpoints/bench_probe --cache-dir checkpoints/features_probe
 fi
 
-# --- score all variants with the same evaluators ----------------------------
-python eval/train/evaluate.py --results-root $RUNS --output $H/scores_train_variants.json > $H/evaluate_train_variants.log
-python eval/test/evaluate.py --results-root $RUNS --output $H/scores_test_variants.json > $H/evaluate_test_variants.log
+score_all() {
+  bash scripts/evaluate_train.sh > $H/evaluate_train.log
+  bash scripts/evaluate_test.sh > $H/evaluate_test.log
+  python eval/train/evaluate.py --results-root $RUNS --output $H/scores_train_variants.json > $H/evaluate_train_variants.log
+  python eval/test/evaluate.py --results-root $RUNS --output $H/scores_test_variants.json > $H/evaluate_test_variants.log
+}
+score_all   # interim scores (the no-cone runs below are the most expensive)
+
+# --- full-graph word-feature runs (no cone extraction) ----------------------
+repredict results/reveal_no_cone_extraction reveal_no_cone_extraction results --no-cones
+for s in 1 2; do
+  train_run $RUNS/reveal_no_cone_extraction_seed$s reveal_no_cone_extraction_seed$s $RUNS $s --no-cones
+done
+
+score_all
 for m in results/*/; do
   n=$(basename $m); mkdir -p $H/official/$n
   cp $m/predictions.jsonl $m/run_config.json $H/official/$n/ 2>/dev/null || true
   cp $m/train_log.jsonl $H/official/$n/ 2>/dev/null || true
 done
-echo "hardening job 3 finished"
+echo "hardening job 4 finished"

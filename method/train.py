@@ -23,6 +23,7 @@ import json  # noqa: E402
 import math  # noqa: E402
 import pickle  # noqa: E402
 import random  # noqa: E402
+import resource  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
 from typing import Dict, List  # noqa: E402
@@ -30,7 +31,7 @@ from typing import Dict, List  # noqa: E402
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from data.aig import FSA_LABELS, NON_TREE_FSA, OPTIMIZATIONS, PPA_LABELS, PPG_LABELS, TREE_FSA, load_split  # noqa: E402
+from data.aig import FSA_LABELS, NON_TREE_FSA, OPTIMIZATIONS, PPA_LABELS, PPG_LABELS, TREE_FSA, iter_split  # noqa: E402
 from method.features import featurize  # noqa: E402
 from method.model import RevealNet  # noqa: E402
 
@@ -55,7 +56,12 @@ def load_features(split: str, use_cones: bool, use_wf: bool, cache_dir: Path, be
         with path.open("rb") as f:
             return pickle.load(f)
     t0 = time.time()
-    feats = [featurize(rec, use_cones=use_cones, use_word_features=use_wf) for rec in load_split(split, bench_dir)]
+    feats = []
+    for rec in iter_split(split, bench_dir):  # streamed: only one decoded netlist in memory
+        feats.append(featurize(rec, use_cones=use_cones, use_word_features=use_wf))
+        if len(feats) % 100 == 0:
+            rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+            print(json.dumps({"featurizing": tag, "cases": len(feats), "seconds": round(time.time() - t0, 1), "max_rss_mb": round(rss)}), flush=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     with tmp.open("wb") as f:
