@@ -5,115 +5,94 @@
   },
   "experiments": {
     "architecture_inference_accuracy": {
-      "description": "Stage-wise architecture inference accuracy on optimized multiplier netlists.",
-      "weight": 0.65,
-      "primary_metric": "fsa_top3_accuracy",
+      "description": "Infer the (PPG, PPA, FSA) architecture of dc2/resyn3-optimized multiplier AIGs at bit-widths larger than any training width (hidden test: 32/40/48/64/128 bits; training: 16-30 bits).",
+      "weight": 0.6,
+      "primary_metric": "architecture_top1_accuracy",
       "metrics": {
-        "ppg_top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Top-1 correctness for the partial-product-generator stage; reported for audit because the current scored artifacts saturate this metric."
-        },
-        "ppa_top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Top-1 correctness for the partial-product-accumulation stage."
-        },
-        "fsa_top1_accuracy": {
+        "architecture_top1_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Top-1 correctness for the final-stage-adder prediction."
-        },
-        "fsa_top2_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Whether the correct final-stage adder appears in the first two ranked candidates."
-        },
-        "fsa_top3_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Whether the correct final-stage adder appears in the first three ranked candidates."
+          "description": "Fraction of hidden cases whose PPG, PPA and top-ranked FSA are all correct (missing case = wrong)."
         },
         "fsa_mean_reciprocal_rank": {
           "higher_is_better": true,
-          "coefficient": 0.45,
-          "description": "Rank-sensitive final-stage-adder score that rewards putting the correct candidate earlier in the top-three list."
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true final-stage adder in the submitted ranked list of at most three adders (0 if absent)."
         },
-        "architecture_top1_accuracy": {
+        "largest_width_architecture_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Exact top-1 correctness for the full inferred architecture tuple."
-        },
-        "architecture_group_macro_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Macro-averaged exact architecture accuracy across width, optimization, PPG, and PPA groups."
-        },
-        "evaluated_cases": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of prediction rows included in the slice; reported for audit only."
+          "coefficient": 0.5,
+          "description": "Exact architecture accuracy restricted to the largest hidden-test width (128 bits): the scalability constraint."
         }
       },
       "results": {
-        "full_graph_baseline": {
-          "type": "baseline"
-        },
         "reveal": {
           "type": "proposed",
-          "ppg_top1_accuracy": 1.0,
-          "ppa_top1_accuracy": 1.0,
-          "fsa_top1_accuracy": 0.85,
-          "fsa_top2_accuracy": 0.97,
-          "fsa_top3_accuracy": 0.98,
           "architecture_top1_accuracy": 0.85,
-          "evaluated_cases": 64
+          "fsa_mean_reciprocal_rank": 0.913
+        },
+        "reveal_no_word_features": {
+          "type": "baseline",
+          "architecture_top1_accuracy": 0.76,
+          "fsa_mean_reciprocal_rank": 0.853
         },
         "reveal_no_cone_extraction": {
           "type": "baseline"
         },
-        "reveal_no_word_features": {
+        "full_graph_baseline": {
+          "type": "baseline"
+        },
+        "structural_knn": {
           "type": "baseline"
         }
       }
     },
     "verification_proxy": {
-      "description": "Whether top-ranked architecture candidates include a template that can be checked for equivalence.",
-      "weight": 0.35,
+      "description": "Would the submitted top-3 candidate templates let template-based equivalence checking verify the circuit? Success = PPG and PPA correct and the true FSA among the ranked candidates.",
+      "weight": 0.4,
       "primary_metric": "template_verification_success",
       "metrics": {
         "template_verification_success": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Whether the top-three architecture candidates include the correct template family for equivalence checking."
+          "description": "Fraction of hidden cases for which the correct template is among the submitted candidates."
         },
-        "worst_optimize_template_success": {
+        "worst_group_template_success": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Worst template-success rate across optimization passes, catching methods tuned to one rewrite style."
-        },
-        "evaluated_cases": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of prediction rows included in the slice; reported for audit only."
+          "coefficient": 0.5,
+          "description": "Minimum template success over (bit-width, optimization operator) groups: no width or operator may be left behind."
         }
       },
       "results": {
-        "full_graph_baseline": {
-          "type": "baseline"
-        },
         "reveal": {
           "type": "proposed",
-          "template_verification_success": 0.996,
-          "evaluated_cases": 256
+          "template_verification_success": 0.996
+        },
+        "reveal_no_word_features": {
+          "type": "baseline",
+          "template_verification_success": 0.95
         },
         "reveal_no_cone_extraction": {
           "type": "baseline"
         },
-        "reveal_no_word_features": {
+        "full_graph_baseline": {
+          "type": "baseline"
+        },
+        "structural_knn": {
           "type": "baseline"
         }
       }
     }
+  },
+  "_paper_numbers_not_on_our_scale": {
+    "note": "Paper numbers that have no counterpart in our metrics, or were measured on a different test set (paper: GenMul/Multgen RTL, 64/128/256-bit test, 32-60-bit training). The in-experiment numbers above are derived from Table 3 / Table 8 (architecture accuracy = FSA top-1 because PPG and PPA are 100%; MRR from the top-1/2/3 accuracies) and Table 5 (255/256 verified with the top-3 templates).",
+    "table3_reveal": {"ppg_top1": 1.0, "ppa_top1": 1.0, "fsa_top1": 0.85, "fsa_top2": 0.97, "fsa_top3": 0.98},
+    "table8_without_cone_extraction": {"ppa_top1": 0.15, "fsa_top1": 0.16, "fsa_top2": 0.28, "fsa_top3": 0.40},
+    "table8_without_word_features": {"ppa_top1": 1.0, "fsa_top1": 0.76, "fsa_top2": 0.94, "fsa_top3": 0.95},
+    "table8_other_gnns_fsa_top1": {"GCN": 0.72, "GAT": 0.75, "GraphSAGE": 0.80, "SagePooling": 0.71, "HOGA": 0.79, "GraphTransformer": 0.64},
+    "table5_reveal_solved": {"64bit_dc2": "64/64", "64bit_resyn3": "64/64", "128bit_dc2": "64/64", "128bit_resyn3": "63/64"},
+    "table5_reveal_stage_fsa_acc": {"64bit_dc2": 0.9688, "64bit_resyn3": 1.0, "128bit_dc2": 0.9219, "128bit_resyn3": 1.0},
+    "evaluated_cases": 256,
+    "runtime_full_graph_vs_cone_training": "182x slower without cone extraction"
   }
 }
