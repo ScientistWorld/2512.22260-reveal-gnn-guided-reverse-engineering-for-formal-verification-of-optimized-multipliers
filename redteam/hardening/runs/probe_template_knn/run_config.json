@@ -1,0 +1,5 @@
+{
+  "name": "probe_template_knn",
+  "results_dir": "redteam/hardening/runs",
+  "bench_dir": "checkpoints/bench_probe"
+}

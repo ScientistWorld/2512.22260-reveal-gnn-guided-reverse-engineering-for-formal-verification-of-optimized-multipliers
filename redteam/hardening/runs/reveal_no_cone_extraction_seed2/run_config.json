@@ -1,0 +1,24 @@
+{
+  "name": "reveal_no_cone_extraction_seed2",
+  "results_dir": "redteam/hardening/runs",
+  "cache_dir": "checkpoints/features",
+  "bench_dir": null,
+  "epochs": 200,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "hidden": 64,
+  "alpha": {
+    "dc2": 0.5494100852193723,
+    "resyn3": 0.7282929036312772
+  },
+  "calib_iters": 100,
+  "seed": 2,
+  "no_cones": true,
+  "no_word_features": false,
+  "learned_ppg": false,
+  "joint_optimizations": false,
+  "predict_only": false,
+  "device": "cuda",
+  "total_s": 392.4
+}

@@ -4,6 +4,19 @@
 
 ## Progress Log
 
+### [2026-12-10] - core_claim_plus (hardening)
+- Rebuilt the benchmark from a real multiplier generator: 90 architectures (2 PPG × 5 PPA × 9 FSA), randomized implementation styles, and the paper's ABC `dc2`/`resyn3` operators. Every circuit is checked against a×b.
+  - Splits: train 16-30 bits; dev 36/44/56/96 bits; hidden test 32/40/48/64/128 bits (810 cases).
+  - The hidden test uses secret style seeds, and the generator lives only in `eval/test/`.
+- Rewrote both evaluators. Each owns its answers and case list, counts a missing case as wrong, fails an invalid run to 0 in every metric, and writes its output atomically.
+- Final metrics: `architecture_top1_accuracy`, `fsa_mean_reciprocal_rank`, `largest_width_architecture_accuracy`, `template_verification_success`, `worst_group_template_success`.
+- Reimplemented the pipeline faithfully, with deterministic training. Reference (seed 0): Arch@1 0.796, template 0.944, Arch@1 at 128 bits 0.678. A retrain reproduces it exactly.
+- Paper claims reproduced beyond seed noise (seed SD ≈ 0.05 in rank Δ):
+  - full-graph baseline: Δ −0.55;
+  - no word features: Δ −0.18 ± 0.07;
+  - no cone extraction: Δ −0.30 ± 0.05, with Arch@1 at 128 bits of 0.16-0.28 against 0.68.
+- All REDTEAM shortcuts are closed. Details and the remaining open issues are in `HARDENING.md`.
+
 ### [2026-06-02 07:17] - method_runs
 - Implemented a scaled ReVEAL-style pipeline with critical LSB/MSB cone extraction, cut-style word-level XOR/MAJ/HA/FA feature detection, bidirectional GraphSAGE, and hierarchical architecture prediction.
 - Prior promoted artifacts supported a scaled synthetic claim, but an integrity audit found the benchmark and verification proxy are not faithful enough to keep claiming `core_claim` before rerunning and reviewing the improved method.

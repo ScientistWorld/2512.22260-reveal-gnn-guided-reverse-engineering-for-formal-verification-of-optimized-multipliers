@@ -1,0 +1,3 @@
+{"run": "reveal_joint_opt", "device": "cuda", "train": 0, "eval": 1170, "node_dim": 11, "load_s": 6.3}
+{"group": null, "predicted": 1170, "model": "model_all.pt"}
+{"wrote": "redteam/hardening/runs/reveal_joint_opt/predictions.jsonl", "cases": 1170}

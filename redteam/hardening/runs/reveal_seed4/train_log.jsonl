@@ -1,0 +1,48 @@
+{"run": "reveal_seed4", "device": "cuda", "train": 1440, "eval": 720, "node_dim": 11, "load_s": 1.3}
+{"group": "dc2", "epoch": 1, "loss": 3.67399107615153}
+{"group": "dc2", "alpha_calibrated": 0.8860815734820843, "iterations": 100}
+{"group": "dc2", "epoch": 10, "loss": 1.6312690337498983}
+{"group": "dc2", "epoch": 20, "loss": 1.1268220742543538}
+{"group": "dc2", "epoch": 30, "loss": 0.9094103654225667}
+{"group": "dc2", "epoch": 40, "loss": 0.787246827284495}
+{"group": "dc2", "epoch": 50, "loss": 0.6494567897584703}
+{"group": "dc2", "epoch": 60, "loss": 0.5503211776415508}
+{"group": "dc2", "epoch": 70, "loss": 0.4311756451924642}
+{"group": "dc2", "epoch": 80, "loss": 0.3213527368174659}
+{"group": "dc2", "epoch": 90, "loss": 0.21301579872767132}
+{"group": "dc2", "epoch": 100, "loss": 0.1439925617641873}
+{"group": "dc2", "epoch": 110, "loss": 0.11263182130124834}
+{"group": "dc2", "epoch": 120, "loss": 0.09104783087968826}
+{"group": "dc2", "epoch": 130, "loss": 0.05222330705987083}
+{"group": "dc2", "epoch": 140, "loss": 0.030011389528711636}
+{"group": "dc2", "epoch": 150, "loss": 0.026962207216355536}
+{"group": "dc2", "epoch": 160, "loss": 0.02060279461244742}
+{"group": "dc2", "epoch": 170, "loss": 0.018976586767368846}
+{"group": "dc2", "epoch": 180, "loss": 0.10826446115970612}
+{"group": "dc2", "epoch": 190, "loss": 0.012444756076567703}
+{"group": "dc2", "epoch": 200, "loss": 0.01513097994029522}
+{"group": "dc2", "train_ppa_fsa_top1": 1.0, "alpha": 0.8860815734820843, "train_s": 158.4}
+{"group": "resyn3", "epoch": 1, "loss": 3.4815806812710233}
+{"group": "resyn3", "alpha_calibrated": 1.1408658413311632, "iterations": 100}
+{"group": "resyn3", "epoch": 10, "loss": 1.5683714866638183}
+{"group": "resyn3", "epoch": 20, "loss": 0.7501527309417725}
+{"group": "resyn3", "epoch": 30, "loss": 0.4815951883792877}
+{"group": "resyn3", "epoch": 40, "loss": 0.35198872950341964}
+{"group": "resyn3", "epoch": 50, "loss": 0.2564026657078001}
+{"group": "resyn3", "epoch": 60, "loss": 0.15584904981984032}
+{"group": "resyn3", "epoch": 70, "loss": 0.1139982263247172}
+{"group": "resyn3", "epoch": 80, "loss": 0.08051749856935607}
+{"group": "resyn3", "epoch": 90, "loss": 0.046381619738207924}
+{"group": "resyn3", "epoch": 100, "loss": 0.02947792315648662}
+{"group": "resyn3", "epoch": 110, "loss": 0.048810925003555085}
+{"group": "resyn3", "epoch": 120, "loss": 0.018813036382198334}
+{"group": "resyn3", "epoch": 130, "loss": 0.01807474046945572}
+{"group": "resyn3", "epoch": 140, "loss": 0.011395881128393941}
+{"group": "resyn3", "epoch": 150, "loss": 0.013905871286988258}
+{"group": "resyn3", "epoch": 160, "loss": 0.00849241427042418}
+{"group": "resyn3", "epoch": 170, "loss": 0.019893841362661785}
+{"group": "resyn3", "epoch": 180, "loss": 0.012925522381232844}
+{"group": "resyn3", "epoch": 190, "loss": 0.00561556542913119}
+{"group": "resyn3", "epoch": 200, "loss": 0.017447860021558074}
+{"group": "resyn3", "train_ppa_fsa_top1": 0.9666666666666667, "alpha": 1.1408658413311632, "train_s": 270.8}
+{"wrote": "redteam/hardening/runs/reveal_seed4/predictions.jsonl", "cases": 720}

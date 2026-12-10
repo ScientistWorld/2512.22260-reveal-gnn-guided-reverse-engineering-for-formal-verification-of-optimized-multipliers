@@ -2,3 +2,4 @@ _work/
 *.pt
 __pycache__/
 hardening/runs/*/probs.jsonl
+hardening/runs/*/.v*

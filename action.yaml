@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 4 (resume of cancelled job 3): streamed featurization (job 3 thrashed holding all decoded 128-bit netlists), cheap variant/probe stages first, then full-graph no-cone runs and seeds, rescore"
+notes: "Hardening complete. Real multiplier benchmark (90 archs, ABC dc2/resyn3; train 16-30, dev 36-96, hidden test 32-128 bits with secret seeds); evaluator owns answers, fails invalid runs to 0; deterministic paper-faithful reference (Arch@1 0.796, template 0.944, 128-bit 0.678); ablations reproduce paper direction beyond seed noise; all REDTEAM shortcuts closed. See HARDENING.md."

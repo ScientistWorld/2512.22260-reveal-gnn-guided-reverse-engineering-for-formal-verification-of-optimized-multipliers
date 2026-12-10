@@ -1,0 +1,24 @@
+{
+  "name": "reveal_no_word_features_seed2",
+  "results_dir": "redteam/hardening/runs",
+  "cache_dir": "checkpoints/features",
+  "bench_dir": null,
+  "epochs": 200,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "hidden": 64,
+  "alpha": {
+    "dc2": 1.0129775819073759,
+    "resyn3": 1.0599598416521154
+  },
+  "calib_iters": 100,
+  "seed": 2,
+  "no_cones": false,
+  "no_word_features": true,
+  "learned_ppg": false,
+  "joint_optimizations": false,
+  "device": "cuda",
+  "total_s": 653.8,
+  "repredicted_with_saved_models": true
+}

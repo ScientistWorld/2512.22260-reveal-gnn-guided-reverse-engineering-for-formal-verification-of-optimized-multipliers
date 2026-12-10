@@ -1,0 +1,12 @@
+{"run": "reveal_20ep", "device": "cuda", "train": 1440, "eval": 720, "node_dim": 11, "load_s": 59.6}
+{"group": "dc2", "epoch": 1, "loss": 3.726549021402995}
+{"group": "dc2", "alpha_calibrated": 0.9452562449581816, "iterations": 100}
+{"group": "dc2", "epoch": 10, "loss": 1.658697091208564}
+{"group": "dc2", "epoch": 20, "loss": 1.1275226831436158}
+{"group": "dc2", "train_ppa_fsa_top1": 0.5555555555555556, "alpha": 0.9452562449581816, "train_s": 36.8}
+{"group": "resyn3", "epoch": 1, "loss": 3.4921446906195746}
+{"group": "resyn3", "alpha_calibrated": 1.0730100766482122, "iterations": 100}
+{"group": "resyn3", "epoch": 10, "loss": 1.5344742642508613}
+{"group": "resyn3", "epoch": 20, "loss": 0.722186623679267}
+{"group": "resyn3", "train_ppa_fsa_top1": 0.7194444444444444, "alpha": 1.0730100766482122, "train_s": 32.6}
+{"wrote": "redteam/hardening/runs/reveal_20ep/predictions.jsonl", "cases": 720}

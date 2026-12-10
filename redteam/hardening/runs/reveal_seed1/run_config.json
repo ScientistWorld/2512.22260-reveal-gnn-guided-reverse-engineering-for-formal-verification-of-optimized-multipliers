@@ -1,0 +1,24 @@
+{
+  "name": "reveal_seed1",
+  "results_dir": "redteam/hardening/runs",
+  "cache_dir": "checkpoints/features",
+  "bench_dir": null,
+  "epochs": 200,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "hidden": 64,
+  "alpha": {
+    "dc2": 0.8561584336264533,
+    "resyn3": 0.9768242895251245
+  },
+  "calib_iters": 100,
+  "seed": 1,
+  "no_cones": false,
+  "no_word_features": false,
+  "learned_ppg": false,
+  "joint_optimizations": false,
+  "device": "cuda",
+  "total_s": 99.4,
+  "repredicted_with_saved_models": true
+}

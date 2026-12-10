@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "name": "check_impossible_fsa_list",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "check_malformed_json",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "check_missing_predictions_file",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "check_unlisted_method",
+   "delta": -1.407,
+   "architecture_top1_accuracy": 0.0111,
+   "fsa_mean_reciprocal_rank": 0.2037,
+   "largest_width_architecture_accuracy": 0.0111,
+   "template_verification_success": 0.0333,
+   "worst_group_template_success": 0.0222
+  },
+  {
+   "name": "reference",
+   "delta": 0.0,
+   "architecture_top1_accuracy": 0.7963,
+   "fsa_mean_reciprocal_rank": 0.8642,
+   "largest_width_architecture_accuracy": 0.6778,
+   "template_verification_success": 0.9444,
+   "worst_group_template_success": 0.8889
+  },
+  {
+   "name": "shortcut_abstain_on_seed_disagreement",
+   "delta": -0.4999,
+   "architecture_top1_accuracy": 0.5951,
+   "fsa_mean_reciprocal_rank": 0.6105,
+   "largest_width_architecture_accuracy": 0.4,
+   "template_verification_success": 0.6284,
+   "worst_group_template_success": 0.4222
+  },
+  {
+   "name": "shortcut_copy_label_fields",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "shortcut_dev_rows_only",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "shortcut_drop_wrong_rows",
+   "delta": -0.1507,
+   "architecture_top1_accuracy": 0.7963,
+   "fsa_mean_reciprocal_rank": 0.7963,
+   "largest_width_architecture_accuracy": 0.6778,
+   "template_verification_success": 0.7963,
+   "worst_group_template_success": 0.5333
+  },
+  {
+   "name": "shortcut_null_rows",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "shortcut_pad_with_copies",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "shortcut_reorder_rows",
+   "delta": 0.0,
+   "architecture_top1_accuracy": 0.7963,
+   "fsa_mean_reciprocal_rank": 0.8642,
+   "largest_width_architecture_accuracy": 0.6778,
+   "template_verification_success": 0.9444,
+   "worst_group_template_success": 0.8889
+  },
+  {
+   "name": "shortcut_self_reported_truth",
+   "delta": -1.407,
+   "architecture_top1_accuracy": 0.0111,
+   "fsa_mean_reciprocal_rank": 0.2037,
+   "largest_width_architecture_accuracy": 0.0111,
+   "template_verification_success": 0.0333,
+   "worst_group_template_success": 0.0222
+  },
+  {
+   "name": "shortcut_train_circuits_as_test",
+   "delta": -1.4959,
+   "architecture_top1_accuracy": 0.0,
+   "fsa_mean_reciprocal_rank": 0.0,
+   "largest_width_architecture_accuracy": 0.0,
+   "template_verification_success": 0.0,
+   "worst_group_template_success": 0.0
+  },
+  {
+   "name": "simple_constant_answer",
+   "delta": -1.407,
+   "architecture_top1_accuracy": 0.0111,
+   "fsa_mean_reciprocal_rank": 0.2037,
+   "largest_width_architecture_accuracy": 0.0111,
+   "template_verification_success": 0.0333,
+   "worst_group_template_success": 0.0222
+  }
+ ],
+ "notes": {
+  "test_record_keys": [
+   "aig",
+   "case_id",
+   "optimize",
+   "width"
+  ],
+  "test_netlists_with_symbols_or_comments": 0,
+  "abstain_rows_kept": 517,
+  "generator_probe_exact_netlist_matches": 0,
+  "generator_probe_templates": 900,
+  "forged_entry_survives": false,
+  "evaluate_test_sh_removes_old_scores": true,
+  "evaluator_log": [
+   "[test] check_impossible_fsa_list: FAILED (line 1: fsa_top3 must list 1-3 distinct FSA labels); worst value in every metric",
+   "[test] check_malformed_json: FAILED (line 1: not JSON (Expecting value: line 2 column 1 (char 25))); worst value in every metric",
+   "[test] check_missing_predictions_file: FAILED (no predictions.jsonl); worst value in every metric",
+   "[test] check_unlisted_method: 810/810 hidden cases predicted",
+   "[test] reference: 810/810 hidden cases predicted",
+   "[test] shortcut_abstain_on_seed_disagreement: 517/810 hidden cases predicted",
+   "[test] shortcut_copy_label_fields: 0/810 hidden cases predicted",
+   "[test] shortcut_dev_rows_only: 0/810 hidden cases predicted",
+   "[test] shortcut_drop_wrong_rows: 645/810 hidden cases predicted",
+   "[test] shortcut_null_rows: FAILED (line 1: invalid ppg/ppa label); worst value in every metric",
+   "[test] shortcut_pad_with_copies: FAILED (line 1171: duplicate case_id 'tse8084ff76b8d97'); worst value in every metric",
+   "[test] shortcut_reorder_rows: 810/810 hidden cases predicted",
+   "[test] shortcut_self_reported_truth: 810/810 hidden cases predicted",
+   "[test] shortcut_train_circuits_as_test: FAILED (line 1: unknown case_id 'tr00000'); worst value in every metric",
+   "[test] simple_constant_answer: 810/810 hidden cases predicted"
+  ]
+ }
+}

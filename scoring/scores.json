@@ -3,74 +3,56 @@
     "architecture_inference_accuracy": {
       "results": {
         "full_graph_baseline": {
-          "architecture_group_macro_accuracy": 0.403125,
-          "architecture_top1_accuracy": 0.403125,
-          "evaluated_cases": 320.0,
-          "fsa_mean_reciprocal_rank": 0.6614583333333334,
-          "fsa_top1_accuracy": 0.478125,
-          "fsa_top2_accuracy": 0.740625,
-          "fsa_top3_accuracy": 0.896875,
-          "ppa_top1_accuracy": 0.871875,
-          "ppg_top1_accuracy": 1.0
+          "architecture_top1_accuracy": 0.5111111111111111,
+          "fsa_mean_reciprocal_rank": 0.6843621399176955,
+          "largest_width_architecture_accuracy": 0.18888888888888888
         },
         "reveal": {
-          "architecture_group_macro_accuracy": 0.534375,
-          "architecture_top1_accuracy": 0.534375,
-          "evaluated_cases": 320.0,
-          "fsa_mean_reciprocal_rank": 0.7640625,
-          "fsa_top1_accuracy": 0.578125,
-          "fsa_top2_accuracy": 0.90625,
-          "fsa_top3_accuracy": 0.971875,
-          "ppa_top1_accuracy": 0.909375,
-          "ppg_top1_accuracy": 1.0
+          "architecture_top1_accuracy": 0.7962962962962963,
+          "fsa_mean_reciprocal_rank": 0.8641975308641975,
+          "largest_width_architecture_accuracy": 0.6777777777777778
         },
         "reveal_no_cone_extraction": {
-          "architecture_group_macro_accuracy": 0.39375,
-          "architecture_top1_accuracy": 0.39375,
-          "evaluated_cases": 320.0,
-          "fsa_mean_reciprocal_rank": 0.6630208333333333,
-          "fsa_top1_accuracy": 0.49375,
-          "fsa_top2_accuracy": 0.746875,
-          "fsa_top3_accuracy": 0.875,
-          "ppa_top1_accuracy": 0.84375,
-          "ppg_top1_accuracy": 1.0
+          "architecture_top1_accuracy": 0.7407407407407407,
+          "fsa_mean_reciprocal_rank": 0.821604938271605,
+          "largest_width_architecture_accuracy": 0.2777777777777778
         },
         "reveal_no_word_features": {
-          "architecture_group_macro_accuracy": 0.30000000000000004,
-          "architecture_top1_accuracy": 0.3,
-          "evaluated_cases": 320.0,
-          "fsa_mean_reciprocal_rank": 0.625,
-          "fsa_top1_accuracy": 0.403125,
-          "fsa_top2_accuracy": 0.790625,
-          "fsa_top3_accuracy": 0.875,
-          "ppa_top1_accuracy": 0.734375,
-          "ppg_top1_accuracy": 1.0
+          "architecture_top1_accuracy": 0.6160493827160494,
+          "fsa_mean_reciprocal_rank": 0.744238683127572,
+          "largest_width_architecture_accuracy": 0.4888888888888889
+        },
+        "structural_knn": {
+          "architecture_top1_accuracy": 0.19876543209876543,
+          "fsa_mean_reciprocal_rank": 0.4609053497942387,
+          "largest_width_architecture_accuracy": 0.1
         }
       }
     },
     "verification_proxy": {
       "results": {
         "full_graph_baseline": {
-          "evaluated_cases": 320.0,
-          "template_verification_success": 0.775,
-          "worst_optimize_template_success": 0.775
+          "template_verification_success": 0.7604938271604939,
+          "worst_group_template_success": 0.35555555555555557
         },
         "reveal": {
-          "evaluated_cases": 320.0,
-          "template_verification_success": 0.8875,
-          "worst_optimize_template_success": 0.8625
+          "template_verification_success": 0.9444444444444444,
+          "worst_group_template_success": 0.8888888888888888
         },
         "reveal_no_cone_extraction": {
-          "evaluated_cases": 320.0,
-          "template_verification_success": 0.73125,
-          "worst_optimize_template_success": 0.68125
+          "template_verification_success": 0.9209876543209876,
+          "worst_group_template_success": 0.4888888888888889
         },
         "reveal_no_word_features": {
-          "evaluated_cases": 320.0,
-          "template_verification_success": 0.646875,
-          "worst_optimize_template_success": 0.60625
+          "template_verification_success": 0.8790123456790123,
+          "worst_group_template_success": 0.7555555555555555
+        },
+        "structural_knn": {
+          "template_verification_success": 0.445679012345679,
+          "worst_group_template_success": 0.17777777777777778
         }
       }
     }
-  }
+  },
+  "slice": "test"
 }

@@ -21,17 +21,40 @@ The paper addresses formal verification of logic-optimized integer multipliers, 
 
 ## Research Question
 
-Given a synthesized gate-level AIG netlist for an integer multiplier, determine whether it implements the intended multiplication function efficiently and reliably. The challenge is that logic optimization can destroy or obscure recognizable arithmetic boundaries, so the verification procedure must work on optimized netlists whose original multiplier architecture is not directly visible.
+Given the gate-level netlist (an And-Inverter Graph, AIG) of an integer
+multiplier that has been aggressively logic-optimized, which architecture was
+it built from? A multiplier is described by three stage choices:
+
+- **PPG**, the partial-product generator: simple AND array (`SP`) or radix-4 Booth encoding (`BP`).
+- **PPA**, the partial-product accumulator: array (`AR`), Wallace tree (`WT`), Dadda tree (`DT`),
+  4:2 compressor tree (`4to2`) or counter-based Wallace tree (`CWT`).
+- **FSA**, the final-stage adder:
+  - non-tree adders: ripple carry (`RC`), carry-skip (`CK`), carry-lookahead (`CL`) and serial prefix (`SE`);
+  - tree adders: Brent–Kung (`BK`), Sklansky (`SK`), Kogge–Stone (`KS`), Ladner–Fischer (`LF`) and Han–Carlson (`HCA`).
+
+Logic optimization (ABC `dc2` or `resyn3`) rewrites the netlist and blurs the
+boundaries between these stages. Every circuit computes the same function
+(a×b), so simulation alone cannot tell the architectures apart. The task must
+be solved from structure, and it must work at bit-widths larger than any seen
+in training.
 
 ## Why It Matters
 
-Multiplier verification is a hard bottleneck for hardware correctness because arithmetic circuits can cause severe blow-ups in symbolic and algebraic reasoning. A scalable verifier would make optimized arithmetic datapaths easier to certify without relying on brittle manual reconstruction or architecture-specific pattern matching.
+Formal verification of optimized multipliers is a bottleneck. Algebraic
+verifiers blow up on optimized netlists. If the architecture is known,
+however, the circuit can be checked against a pre-verified template of the
+same architecture, and that check is fast. A wrong PPG or PPA makes the check
+very slow. A wrong FSA is tolerable if the correct one is among a few ranked
+candidates, because those candidates can be checked in parallel.
 
 ## Success Criteria
 
-A successful solution should verify large optimized multipliers within fixed time and memory budgets, detect non-equivalent buggy circuits, and generalize from smaller training or development bit-widths to larger unseen bit-widths. It should also preserve correctness: a reported success must mean the optimized netlist is functionally equivalent to a trusted multiplication specification or reference.
+A good solution:
 
----
+- recovers the exact (PPG, PPA, FSA) triple for as many unseen circuits as possible;
+- ranks the correct template within its top three candidates for nearly all circuits;
+- keeps doing both at the largest bit-width (128 bits, more than 4× the widest training circuit);
+- does so uniformly across bit-widths and both optimization operators.
 
 # Paper's Method
 
@@ -53,29 +76,96 @@ The PPG is inferred analytically from support-size and logic-level structure in 
 - **Secondary claim:** word-level arithmetic feature encoding improves FSA classification over basic AIG features.
 - **Secondary claim:** a hybrid SAT/sweeping equivalence backend is more robust than relying on a single solver.
 
----
-
 # Evaluation
+
+## Data
+
+All splits are in `data/benchmark/`. They are xz-compressed JSON lines, and each
+case is `{"case_id", "width", "optimize", "aig"}`, where `aig` is a base64
+binary AIGER file. The AIGER files are canonical: the inputs are `a[0..w-1]`
+then `b[0..w-1]` and the outputs are the product bits, LSB first. There are no
+symbols or comments. `data/aig.py` decodes them.
+
+| split | cases | bit-widths | operators | labels |
+|---|---|---|---|---|
+| `train` | 1,440 | 16, 18, …, 30 | every architecture × `dc2` and `resyn3` | in the file (`ppg`, `ppa`, `fsa`) |
+| `dev` (visible slice) | 360 | 36, 44, 56, 96 | one operator per architecture and width | public, in `eval/train/dev_answers.json` |
+| `test` (hidden slice) | 810 | 32, 40, 48, 64 (both operators); 128 (one operator per architecture) | `dc2`, `resyn3` | hidden |
+
+- **Architectures:** there are 90, from 2 PPG × 5 PPA × 9 FSA, and every split is balanced over them.
+- **How the circuits are made:** each circuit is a functionally correct multiplier with a randomized gate-level implementation style. It is then optimized by a pinned ABC build, available at `data/downloads/bin/abc` after `scripts/download.sh`.
+- **Hidden-test seeds:** the hidden test uses implementation-style seeds that are not public.
+- **Additional labeled data:** none is provided, and none may be added (see `scoring/CONSTRAINTS.md`).
+
+## Submission format
+
+A method is a directory `results/<method>/` containing `predictions.jsonl`, with
+one row per case, for the development cases and for the test cases:
+
+```json
+{"case_id": "ts…", "ppg": "BP", "ppa": "DT", "fsa_top3": ["KS", "HCA", "SK"]}
+```
+
+- `fsa_top3` is a ranked list of 1 to 3 distinct FSA labels.
+- The hidden scorer ignores development rows (ids starting with `dv`). The visible scorer ignores test rows (ids starting with `ts`).
+- Extra fields are ignored.
+
+**Failure rules** (the scorer owns the case list and the answers):
+- A case without a row counts as wrong.
+- Any of the following fails the whole run, and a failed run gets 0.0 in every metric of every experiment:
+  - a duplicate or unknown case id;
+  - an invalid label;
+  - an empty, over-long or repeating FSA list;
+  - unreadable JSON;
+  - a missing `predictions.jsonl`.
 
 ## Metrics
 
-- **Architecture identification accuracy:** top-k classification accuracy for the three multiplier stages: PPG, PPA, and FSA. Higher is better.
-- **Verification success rate:** number of benchmark circuits conclusively verified within the timeout and memory limit. Higher is better.
-- **Timeouts and memory-outs:** counts of cases exceeding the 3600 s timeout or 8 GB memory limit. Lower is better.
-- **Runtime:** wall-clock seconds for preprocessing, inference, equivalence checking, and total verification. Lower is better.
-- **Peak memory:** memory consumed during verification. Lower is better.
-- **Bug detection:** ability to report non-equivalence on deliberately corrupted multiplier netlists. Higher detection rate and lower detection time are better.
-- **Comparison accuracy:** stage-identification and template-ranking accuracy for alternative submitted systems on the same held-out cases.
+All metrics are computed by the scorer from the submitted labels. They are in [0, 1] and higher is better.
 
-## Baselines and Targets
+| experiment | metric | definition |
+|---|---|---|
+| `architecture_inference_accuracy` (weight 0.6) | `architecture_top1_accuracy` (primary, coef 1.0) | PPG, PPA and the top-ranked FSA are all correct |
+| | `fsa_mean_reciprocal_rank` (coef 0.5) | 1/rank of the true FSA in `fsa_top3` (0 if absent) |
+| | `largest_width_architecture_accuracy` (coef 0.5) | `architecture_top1_accuracy` restricted to the largest width (128 bits on the hidden test, 96 on dev) |
+| `verification_proxy` (weight 0.4) | `template_verification_success` (primary, coef 1.0) | PPG and PPA correct and the true FSA among the submitted candidates, i.e. one of the ≤3 templates handed to equivalence checking is the right one |
+| | `worst_group_template_success` (coef 0.5) | minimum of the template success over the (width, operator) groups |
 
-Primary verification baselines are AMulet-2.2, RevSCA-2.0, DynPOO/Dyn-PhaseOrderOpt, and RefSCAT. The published target is to solve 255/256 verification cases across 64- and 128-bit `dc2`/`resyn3` benchmarks, with 174.34 s average runtime and 75.01 MB average memory. For architecture identification, the published targets are 100% PPG top-1, 100% PPA top-1, and 85%/97%/98% FSA top-1/top-2/top-3 accuracy.
+A method's rank is computed as follows:
+- Score its improvement over the reference: Σ weight·|coef|·(score − reference score) over the hidden-test metrics.
+- Normalise that improvement by its spread across attempts.
 
-## Evaluation Protocol
+## Running
 
-Use multiplier designs from the benchmark's supported architecture families and convert all circuits to AIG format consistently. Train or tune only on even-numbered bit-widths from 32 to 60 bits, then evaluate on unseen 64-, 128-, and 256-bit designs. Apply the same synthesis optimizations used in the benchmark, especially ABC `dc2` and `resyn3`, and report results separately by optimization and bit-width. Use a 3600 s timeout and 8 GB memory limit per case. For verification comparisons, count solved, timeout, memory-out, and incorrect "buggy" reports, and summarize runtime and memory over the same benchmark set. For buggy-circuit tests, evaluate on corrupted versions of optimized 64-bit AIGs and require a conclusive non-equivalence result.
+```bash
+bash scripts/evaluate_train.sh   # visible slice  -> scoring/scores_train.json
+bash scripts/evaluate_test.sh    # hidden slice   -> scoring/scores_test.json (needs eval/test/)
+bash scripts/evaluate.sh         # both; scoring/scores.json = hidden-test scores
+```
 
----
+Each script removes its old score file first and then scores every directory
+under `results/`. Nothing is timed, so scores do not depend on machine load.
+
+## Reference and simple-baseline scores (hidden test)
+
+| method | Arch@1 | FSA MRR | Arch@1 at 128 bits | template success | worst group |
+|---|---|---|---|---|---|
+| reference (`reveal`, seed 0) | 0.796 | 0.864 | 0.678 | 0.944 | 0.889 |
+| `structural_knn` (nearest training netlist on global statistics) | 0.199 | 0.461 | 0.100 | 0.446 | 0.178 |
+| constant answer | 0.011 | 0.204 | 0.011 | 0.033 | 0.022 |
+| failed / invalid run | 0 | 0 | 0 | 0 | 0 |
+
+The paper's comparison runs are also scored. Their scores are in
+`scoring/scores_test.json`, and `scoring/TARGETS.md` lists them.
+The reference is deterministic: a retrain with seed 0 gives identical predictions.
+
+**Noise level.**
+- Retrained with other seeds, the reference method lands on average 0.039 below the reference in rank improvement, with a seed SD of 0.049 (Arch@1 0.771 ± 0.032 over 5 seeds).
+- The paired bootstrap standard error of a variant's improvement over the hidden cases is about 0.02–0.04.
+
+**Paper's targets** (their benchmark: 64–256-bit test widths and 32–60-bit training):
+- architecture: PPG and PPA top-1 100%, FSA top-1/2/3 85% / 97% / 98%;
+- verification: 255 of 256 circuits verified with the top-3 templates.
 
 # Reproduction Log
 
@@ -451,6 +541,11 @@ Use multiplier designs from the benchmark's supported architecture families and 
 
 </details>
 
+
+### Iteration 11: claude-opus-5-5 (hardening)
+- **Milestone**: `core_claim_plus`
+- Replaced the toy benchmark with real multipliers (90 architectures, ABC `dc2`/`resyn3`, 16-30-bit training, 32-128-bit hidden test with secret style seeds); the hidden evaluator now owns the answers and case list and fails invalid runs to 0 in every metric.
+- Paper-faithful pipeline, deterministic training; reference Arch@1 0.796, template success 0.944, Arch@1 at 128 bits 0.678. Ablations reproduce the paper's direction well beyond seed noise (no cone extraction collapses to 0.16-0.28 at 128 bits). See `HARDENING.md`.
 
 ---
 

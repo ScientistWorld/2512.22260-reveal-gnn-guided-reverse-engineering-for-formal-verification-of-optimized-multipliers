@@ -1,0 +1,9 @@
+{
+  "ensemble_of": [
+    "results/reveal",
+    "redteam/hardening/runs/reveal_seed1",
+    "redteam/hardening/runs/reveal_seed2",
+    "redteam/hardening/runs/reveal_seed3",
+    "redteam/hardening/runs/reveal_seed4"
+  ]
+}

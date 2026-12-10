@@ -1,0 +1,4 @@
+{"run": "reveal_seed0_retrain", "device": "cuda", "train": 0, "eval": 1170, "node_dim": 11, "load_s": 1.6}
+{"group": "dc2", "predicted": 585, "model": "model_dc2.pt"}
+{"group": "resyn3", "predicted": 585, "model": "model_resyn3.pt"}
+{"wrote": "redteam/hardening/runs/reveal_seed0_retrain/predictions.jsonl", "cases": 1170}

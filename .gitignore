@@ -180,6 +180,7 @@ lightning_logs/
 ray_results/
 tb_logs/
 runs/
+!redteam/hardening/runs/
 events.out.tfevents.*
 catboost_info/
 .aim/

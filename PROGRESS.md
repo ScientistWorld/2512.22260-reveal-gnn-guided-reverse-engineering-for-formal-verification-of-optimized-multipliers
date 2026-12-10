@@ -1,3 +1,5 @@
+> **Historical (pre-hardening).** This file describes the earlier toy benchmark (`data/circuit_graph.py`, `eval/evaluate.py`) and its metrics, which no longer exist. The current benchmark, evaluators and results are described in `HARDENING.md`, `briefing/evaluation.md` and `scoring/TARGETS.md`.
+
 # Progress
 
 ## What Works

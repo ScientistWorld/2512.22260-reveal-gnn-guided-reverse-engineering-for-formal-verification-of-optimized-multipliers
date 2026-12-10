@@ -1,30 +1,39 @@
 # Research Direction
 
 ## Research Problem
-This benchmark asks how to recover high-level multiplier architecture choices
-from optimized gate-level arithmetic circuits and use those choices to make
-formal verification more scalable. The central challenge is that synthesis can
-obscure recognizable word-level structure, so the solution must generalize from
-smaller training bit-widths to larger optimized designs.
+Recover the high-level architecture of logic-optimized integer multipliers from
+their gate-level netlists, so that the circuit can be formally verified against
+a matching pre-verified template. Optimization blurs stage boundaries. The
+hidden test also asks for extrapolation from 16–30-bit training circuits to
+32–128-bit circuits.
 
 ## Core Contribution Area
-Scientist agents should work on improved architecture inference and verification
-assistance for optimized multipliers. The contribution should help identify PPG,
-PPA, and FSA choices, rank plausible full templates, or improve the reliability
-and efficiency of the resulting equivalence-checking workflow.
+- Better structural inference of the partial-product accumulator and especially
+  the final-stage adder. At the reference, the remaining errors are almost all
+  confusions between prefix-tree adders and between carry-lookahead and
+  serial-prefix adders under `dc2`.
+- Better ranking and calibration of the top-3 candidate templates.
+- Better extrapolation to the largest widths.
 
 ## Approach Scope
-Submissions may modify graph construction, feature extraction, learning models,
-ranking strategies, calibration, training procedure, and solver-selection or
-solver-scheduling policies. Changes should remain focused on multiplier
-architecture inference and its direct use in formal verification.
+Allowed changes include:
+- graph construction and subgraph selection;
+- node, edge and graph features;
+- model architecture;
+- hierarchical or joint output structure;
+- training procedure and regularization;
+- ensembling;
+- calibration and candidate ranking;
+- non-learned structural analysis.
+
+Use only the labeled data allowed in `CONSTRAINTS.md`.
 
 ## Out of Bounds
-- Replacing the task with direct black-box functional testing that does not
-  recover multiplier architecture choices.
-- Using the held-out ground-truth architecture or template labels as an oracle
-  during inference or verification.
-- Switching to a different circuit family or a broader arithmetic benchmark and
-  claiming improvement on this multiplier-specific result.
-- Improving scores by evaluating only an easier subset of bit-widths,
-  optimizations, architectures, or solved cases.
+- Reading or reconstructing hidden-test labels or files under `eval/test/`.
+- Adding labeled training multipliers beyond the provided train split and the
+  public development answers.
+- Submitting a subset of cases, duplicate rows or invalid labels. The scorer
+  treats missing cases as wrong and voids invalid runs.
+- Replacing architecture inference with something that does not output the
+  architecture, such as pure functional testing. Every benchmark circuit
+  computes a×b, so functional testing cannot tell the architectures apart.
