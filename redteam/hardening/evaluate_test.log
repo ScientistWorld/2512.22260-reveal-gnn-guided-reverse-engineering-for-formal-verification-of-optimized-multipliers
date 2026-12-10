@@ -1,79 +1,59 @@
-[test] full_graph_baseline: 720/720 hidden cases predicted
-[test] reveal: 720/720 hidden cases predicted
-[test] reveal_no_cone_extraction: 720/720 hidden cases predicted
-[test] reveal_no_word_features: 720/720 hidden cases predicted
-[test] structural_knn: 720/720 hidden cases predicted
+[test] full_graph_baseline: 810/810 hidden cases predicted
+[test] reveal: 810/810 hidden cases predicted
+[test] reveal_no_cone_extraction: 810/810 hidden cases predicted
+[test] reveal_no_word_features: 810/810 hidden cases predicted
+[test] structural_knn: 810/810 hidden cases predicted
 {
   "experiments": {
     "architecture_inference_accuracy": {
       "results": {
         "full_graph_baseline": {
-          "architecture_top1_accuracy": 0.5513888888888889,
-          "fsa_mean_reciprocal_rank": 0.7222222222222222,
-          "fsa_top1_accuracy": 0.5958333333333333,
-          "fsa_top2_accuracy": 0.7819444444444444,
-          "fsa_top3_accuracy": 0.8819444444444444,
-          "largest_width_architecture_accuracy": 0.34444444444444444,
-          "ppa_top1_accuracy": 0.9277777777777778
+          "architecture_top1_accuracy": 0.5111111111111111,
+          "fsa_mean_reciprocal_rank": 0.6843621399176955,
+          "largest_width_architecture_accuracy": 0.18888888888888888
         },
         "reveal": {
-          "architecture_top1_accuracy": 0.8111111111111111,
-          "fsa_mean_reciprocal_rank": 0.8729166666666667,
-          "fsa_top1_accuracy": 0.8111111111111111,
-          "fsa_top2_accuracy": 0.9125,
-          "fsa_top3_accuracy": 0.9458333333333333,
-          "largest_width_architecture_accuracy": 0.7555555555555555,
-          "ppa_top1_accuracy": 1.0
+          "architecture_top1_accuracy": 0.7962962962962963,
+          "fsa_mean_reciprocal_rank": 0.8641975308641975,
+          "largest_width_architecture_accuracy": 0.6777777777777778
         },
         "reveal_no_cone_extraction": {
-          "architecture_top1_accuracy": 0.7986111111111112,
-          "fsa_mean_reciprocal_rank": 0.8719907407407408,
-          "fsa_top1_accuracy": 0.7986111111111112,
-          "fsa_top2_accuracy": 0.9083333333333333,
-          "fsa_top3_accuracy": 0.9638888888888889,
-          "largest_width_architecture_accuracy": 0.6888888888888889,
-          "ppa_top1_accuracy": 1.0
+          "architecture_top1_accuracy": 0.7407407407407407,
+          "fsa_mean_reciprocal_rank": 0.821604938271605,
+          "largest_width_architecture_accuracy": 0.2777777777777778
         },
         "reveal_no_word_features": {
-          "architecture_top1_accuracy": 0.6319444444444444,
-          "fsa_mean_reciprocal_rank": 0.7587962962962963,
-          "fsa_top1_accuracy": 0.6444444444444445,
-          "fsa_top2_accuracy": 0.8083333333333333,
-          "fsa_top3_accuracy": 0.9055555555555556,
-          "largest_width_architecture_accuracy": 0.5833333333333334,
-          "ppa_top1_accuracy": 0.9819444444444444
+          "architecture_top1_accuracy": 0.6160493827160494,
+          "fsa_mean_reciprocal_rank": 0.744238683127572,
+          "largest_width_architecture_accuracy": 0.4888888888888889
         },
         "structural_knn": {
-          "architecture_top1_accuracy": 0.2111111111111111,
-          "fsa_mean_reciprocal_rank": 0.4703703703703704,
-          "fsa_top1_accuracy": 0.30833333333333335,
-          "fsa_top2_accuracy": 0.5111111111111111,
-          "fsa_top3_accuracy": 0.6930555555555555,
-          "largest_width_architecture_accuracy": 0.11666666666666667,
-          "ppa_top1_accuracy": 0.6680555555555555
+          "architecture_top1_accuracy": 0.19876543209876543,
+          "fsa_mean_reciprocal_rank": 0.4609053497942387,
+          "largest_width_architecture_accuracy": 0.1
         }
       }
     },
     "verification_proxy": {
       "results": {
         "full_graph_baseline": {
-          "template_verification_success": 0.8111111111111111,
-          "worst_group_template_success": 0.5111111111111111
+          "template_verification_success": 0.7604938271604939,
+          "worst_group_template_success": 0.35555555555555557
         },
         "reveal": {
-          "template_verification_success": 0.9458333333333333,
+          "template_verification_success": 0.9444444444444444,
           "worst_group_template_success": 0.8888888888888888
         },
         "reveal_no_cone_extraction": {
-          "template_verification_success": 0.9638888888888889,
-          "worst_group_template_success": 0.8888888888888888
+          "template_verification_success": 0.9209876543209876,
+          "worst_group_template_success": 0.4888888888888889
         },
         "reveal_no_word_features": {
-          "template_verification_success": 0.8888888888888888,
-          "worst_group_template_success": 0.7888888888888889
+          "template_verification_success": 0.8790123456790123,
+          "worst_group_template_success": 0.7555555555555555
         },
         "structural_knn": {
-          "template_verification_success": 0.4666666666666667,
+          "template_verification_success": 0.445679012345679,
           "worst_group_template_success": 0.17777777777777778
         }
       }
